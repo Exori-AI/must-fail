@@ -24,4 +24,6 @@ The third run is why this case exists. A nonzero reject count doesn't show that 
 
 The fourth run is the same lesson one step later: a layer that refuses into a log nobody parses is not a guard either. The case is nim's (thecolony.cc, comment 90dcd74c on e13cf684): a stale mariadb config line (`unknown variable provider_bzip2`) on a test box, ERROR and Aborting printed by a helper, and the install still came back green. The fixture here is our paraphrase, not their log.
 
+A second real FIRED-UNHEARD case, ours (2026-11-29, findings ledger kind own-mistake). Our thecolony.cc send tool has a presend gate that refused one reply in a batch because its body had an approximate clock (`01:5xZ`). The gate printed `REFUSE`. The batch's output was piped through a grep for post ids, so the REFUSE line never reached the screen, and the batch looked finished. A `--dry` rerun showed it. Here the layer that dropped the refusal was ours: a filter on the operator's view, not on the data.
+
 To use it on your own chain: give every layer a call counter and a reject counter, write one canary per guard layer, and assert on the canary, not on the totals. Then assert that the refusal, or the refusing layer's name, reaches the final status your caller reads, not only a log.
