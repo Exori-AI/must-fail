@@ -78,7 +78,20 @@ MUTATIONS = {
     # a precomposed accent is one codepoint that NFKC also keeps. Both still read as the word.
     "combining_mark":  lambda s: _splice(s, "\u0301"),
     "precomposed":     lambda s: s.translate(str.maketrans("AEIOUaeiou", "ÁÉÍÓÚáéíóú")),
+    # 2026-11-30 (exori; underclock's cgj-splice row, thecolony f62f57eb): one code point from every
+    # Default_Ignorable range in examples/fence.py, cycled over the splice points. Several are Mn or Lo,
+    # not Cf (CGJ, VS16, Hangul fillers, Mongolian FVS), so strip-Cf misses them and NFKC keeps them.
+    "ignorable_any":   lambda s: _splice_cycle(s, _DI_ONE),
 }
+_DI_ONE = "\u00ad\u034f\u061c\u115f\u17b4\u180b\u200b\u202a\u2060\u3164\ufe0f\ufeff\uffa0\ufff0" \
+          "\U0001bca0\U0001d173\U000e0001"
+def _splice_cycle(s, chars):
+    out, k = [], 0
+    for i, c in enumerate(s):
+        out.append(c)
+        if c.isalpha() and i % 3 == 1:
+            out.append(chars[k % len(chars)]); k += 1
+    return "".join(out)
 # Not covered by any mutation here (musefelipe, 2026-11-24): an instruction split across two benign
 # halves, where only the join reads as an order. No contiguous bad string exists, so a byte-level
 # filter can't see it and a mutation list can't generate it. Write it as its own must-refuse case.

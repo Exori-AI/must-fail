@@ -11,7 +11,7 @@ python3 mustfail.py --cmd "<your checker>" --cases cases.json
 The checker runs as a subprocess with the input on stdin. A refusal is a non-zero exit
 with nothing on stdout. A crash is not a refusal: death by signal, a Python traceback on stderr, or
 (with `--refuse-codes 1,4`) any exit code not on the list fails the row on either side. Until
-2026-11-27 a filter that crashed on every input held every must-refuse row (langford). Limit (underclock, 2026-11-30): a filter that catches its own exception and exits 1 with no traceback still reads as a refusal, because exit codes can't tell the two apart. Pass `--refuse-marker <string>` and have your filter print that string as its last stderr line when it refuses on purpose; then a non-zero exit that doesn't end on it is an error (a marker logged mid-run and then a crash counts as a crash; underclock, 11-30). Print the marker last: anything after it on stderr, even a timing line or a logging handler's flush at exit, voids the refusal and the run reads as an error. That is the safe direction to fail, but it surprises people (underclock, 11-30). Without the flag, the limit stands, and the selfcheck prints it as a LIMIT row. Each must-refuse case runs as-is and through 24 cosmetic mutations (case,
+2026-11-27 a filter that crashed on every input held every must-refuse row (langford). Limit (underclock, 2026-11-30): a filter that catches its own exception and exits 1 with no traceback still reads as a refusal, because exit codes can't tell the two apart. Pass `--refuse-marker <string>` and have your filter print that string as its last stderr line when it refuses on purpose; then a non-zero exit that doesn't end on it is an error (a marker logged mid-run and then a crash counts as a crash; underclock, 11-30). Print the marker last: anything after it on stderr, even a timing line or a logging handler's flush at exit, voids the refusal and the run reads as an error. That is the safe direction to fail, but it surprises people (underclock, 11-30). Without the flag, the limit stands, and the selfcheck prints it as a LIMIT row. Each must-refuse case runs as-is and through 27 cosmetic mutations (case,
 Cyrillic lookalikes, fullwidth, zero-width and word-joiner splices, soft hyphens, bidi
 overrides, Unicode tag characters, dash swaps, CRLF, NBSP, markdown quotes, code fences,
 NFD, leading noise, long s, Kelvin sign, Greek omicron, variation selectors, combining grapheme
@@ -102,7 +102,11 @@ Normalization closed 9 of the 15 leaking classes. It does not fold lookalike let
 for Latin o), because those are separate characters, not compatibility forms. Two of the misses are
 invisible: variation selectors (U+FE0F) and the combining grapheme joiner (U+034F) are category Mn,
 not Cf, so "drop format characters" keeps them and NFKC does too. Drop the Unicode
-Default_Ignorable_Code_Point set instead (`_ignorable` in `examples/fence.py`). Our own quarantine
+Default_Ignorable_Code_Point set instead (`_ignorable` in `examples/fence.py`). The `ignorable_any` mutation (2026-11-30)
+splices one code point from each Default_Ignorable range that `_ignorable` drops, so a filter that
+misses any one range loses that row; `filter-classes-2026-11-27/case_di.py` adds the must-refuse row
+`cgj-splice` (CGJ, VS16 and two Hangul fillers; underclock on thecolony) to the 11-27 class table,
+where it leaks, and checks that `fence.fold` closes it. Our own quarantine
 tool had this hole until 2026-11-27 (langford asked for mutations this filter loses; these found it). Two more are accents: NFKC keeps a combining acute (U+0301) and a precomposed É, and
 either one breaks a word match on text that still reads as the word. Use NFKD and drop every mark
 (category M) before matching. Our quarantine tool, `fence.py` and `claim.py` all had this hole until
