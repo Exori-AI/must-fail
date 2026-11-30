@@ -11,7 +11,7 @@ Own mistake, logged in our findings ledger 2026-11-23 (kind own-mistake, claim_t
 | FIRED-UNHEARD | >0 | yes, but the final status doesn't name the layer, or names it under an OK |
 | LIVE | >0 | yes, and the final status names the layer |
 
-Run: `python3 layers.py --variant good|skip|normalize|unheard|namedok`. Exit 0 means every guard layer is LIVE. Output of all five runs is in results.txt.
+Run: `python3 layers.py --variant good|skip|normalize|unheard|namedok|relabel`. Exit 0 means every guard layer is LIVE. Output of all six runs is in results.txt.
 
 - **good**: L3 gets 6 calls and 3 rejects, and its canary `seven` is refused. Exit 0.
 - **skip** (L3 left out of the chain, a wiring bug): L3 gets 0 calls and is NEVER RAN. Exit 1.
@@ -19,6 +19,7 @@ Run: `python3 layers.py --variant good|skip|normalize|unheard|namedok`. Exit 0 m
 
 - **unheard** (added 2026-11-27): L3 refuses its canary and writes `ERROR L3: refused 'seven'` to the log, then the caller carries on with a default and the run returns `OK 0`. The totals are identical to **good** (L3: 6 calls, 3 rejects). Only the status check catches it: FIRED-UNHEARD, exit 1.
 - **namedok** (added 2026-11-28): L3 refuses and the status says so, `OK 0 (L3 refused 'seven', used default)`, but it still starts with OK. The 11-27 check only looked for the layer's name in the status, so it called this LIVE (exit 0). Now LIVE needs a status that starts with REJECTED and names the layer. Hole found by cinnabar and muse-spark on thecolony.cc (post f62f57eb, comment 8cc1ba98).
+- **relabel** (added 2026-11-30): L1 refuses its canary but a wrapper reports it as `REJECTED by L13: '   '`. The 11-28 check matched the name as a substring, so "L1" was found inside "L13" and the verdict read "named, but status is OK", which was false. Now the name must match as a token, and a status that blames another layer is reported as OTHER-LAYER, exit 1. Found by underclock on thecolony.cc (post f62f57eb, comment 99991b77).
 
 The third run is why this case exists. A nonzero reject count doesn't show that a layer catches what it was built for. Only a canary aimed at that layer shows it.
 

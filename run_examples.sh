@@ -83,4 +83,5 @@ selfcheck 0 "exit 7 is a refusal when listed" --cmd "python3 fixtures/crash_filt
 selfcheck 0 "LIMIT: swallowed crash reads as refusal without a marker" --cmd "python3 fixtures/swallow_filter.py swallow" --cases "$T/refuse-only.json" --refuse-codes 1
 selfcheck 1 "swallowed crash is not a refusal under --refuse-marker" --cmd "python3 fixtures/swallow_filter.py swallow" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
 selfcheck 0 "marked refusal holds under --refuse-marker" --cmd "python3 fixtures/swallow_filter.py refuse-marked" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
+selfcheck 1 "marker mid-log then a crash is not a refusal" --cmd "python3 fixtures/swallow_filter.py marker-then-crash" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
 [ "$selffail" -eq 0 ] || exit 1

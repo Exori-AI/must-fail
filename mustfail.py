@@ -106,7 +106,7 @@ def run(cmd, text, timeout):
 # underclock on thecolony.cc f62f57eb, 2026-11-30: a filter that catches its own exception and exits 1
 # ("except Exception: sys.exit(1)", or any non-Python filter with its own error text) leaves no traceback
 # and uses the refuse code, so it still read as a held refusal. Exit codes alone can't tell the two apart.
-# --refuse-marker asks for a positive signal: a non-zero exit is a refusal only if stderr carries the marker.
+# --refuse-marker asks for a positive signal: a non-zero exit is a refusal only if the last non-empty stderr line is the marker.
 def crashed(rc, err, refuse_codes, marker=None):
     if rc is None:
         return "timeout"
@@ -116,8 +116,12 @@ def crashed(rc, err, refuse_codes, marker=None):
         return f"error (traceback, rc {rc})"
     if rc != 0 and refuse_codes and rc not in refuse_codes:
         return f"error (rc {rc} is not a refuse code)"
-    if rc != 0 and marker and marker not in err:
-        return f"error (rc {rc} without refuse marker)"
+    if rc != 0 and marker:
+        # the marker must be the last non-empty stderr line, not a substring anywhere: a filter that
+        # logs the marker and then crashes is a crash (underclock, f62f57eb comment 99991b77, 2026-11-30)
+        lines = [l.strip() for l in err.splitlines() if l.strip()]
+        if not lines or lines[-1] != marker:
+            return f"error (rc {rc}, refuse marker is not the last stderr line)"
     return ""
 
 def main():
@@ -206,7 +210,7 @@ def main():
           f"  (total {held}/{len(rows)}, {bad} failed; {len(cases)} cases"
           + (f"; {skipped} rows skipped, name rewritten on a must-refuse case" if skipped else "") + ")")
     if errors:
-        print(f"{errors} rows ended in a checker error (crash, signal, unlisted exit code, or missing refuse marker): counted as failed, not as refusals")
+        print(f"{errors} rows ended in a checker error (crash, signal, unlisted exit code, or refuse marker missing or not last on stderr): counted as failed, not as refusals")
     # Microsoft's Copilot Cowork write-up, 2026-11-02: "a replay over zero cases would also pass."
     # So did this harness: an empty case file printed "0 failed" and exited 0. A run that scored no
     # must-refuse row tested nothing, and says so with its own exit code.

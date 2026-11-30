@@ -17,10 +17,14 @@ A reject count alone can't separate these. That's the mistake this case pins
     (2026-11-28, cinnabar and muse-spark on thecolony.cc f62f57eb: a named refusal
      under an overall OK is heard as a fact and unheard as a verdict. The 11-27 check
      only looked for the layer's name in the status, so it called that LIVE.)
+  canary hit, but the status names another layer's refusal -> OTHER-LAYER
+    (2026-11-30, underclock on f62f57eb: "REJECTED by L13" contains "L1", so a
+     substring check said L1 was named. The name now has to match as a token.)
 
-Usage: python3 layers.py [--variant good|skip|normalize|unheard|namedok]   exit 0 = every layer LIVE
+Usage: python3 layers.py [--variant good|skip|normalize|unheard|namedok|relabel]   exit 0 = every layer LIVE
 """
-import argparse, json, sys
+import argparse
+import re, json, sys
 
 class Layer:
     def __init__(self, name, fn, log):
@@ -68,6 +72,10 @@ def run(chain, x, variant="good"):
                     return f"OK 0 (L3 refused {x!r}, used default)"
                 x = "0"
                 continue
+            if variant == "relabel" and layer.name == "L1":
+                # a wrapper renumbered its layers: L1 refused, the status blames "L13"
+                # (underclock 2026-11-30: "L1" is a substring of that, and must not read as named)
+                return f"REJECTED by L13: {x!r}"
             return f"REJECTED by {layer.name}: {x!r}"
         x = y
     return f"OK {x}"
@@ -86,23 +94,26 @@ def check(variant):
             v = "NEVER RAN" if totals[name]["calls"] == 0 else "DEAD (canary stopped upstream)"
         elif lay.rejects == 0:
             v = "DEAD (runs, canary passes it)"
-        elif name not in status:
-            # the layer fired; the refusal is in the log and not in the status anyone reads
-            v = "FIRED-UNHEARD (refusal in log only, status: %s)" % status
-        elif not status.startswith(f"REJECTED by {name}:"):
-            # the layer is named, but the verdict the caller acts on is OK, or names another layer
-            # (underclock 2026-11-30: a bare "REJECTED" prefix let another layer's refusal, or "L1" inside
-            # "L13", count as this layer LIVE)
-            v = "FIRED-UNHEARD (named, but status is OK: %s)" % status
-        else:
+        elif status.startswith(f"REJECTED by {name}:"):
             v = "LIVE"
+        elif status.startswith("REJECTED by "):
+            # another layer's refusal is the status; this one fired, and nobody reads it
+            # (underclock 2026-11-30: label it as such, not as "status is OK")
+            v = "OTHER-LAYER (status: %s)" % status
+        elif not re.search(rf"\b{re.escape(name)}\b", status):
+            # the layer fired; the refusal is in the log and not in the status anyone reads.
+            # Matched as a token, so "L1" no longer hides inside "L13" (underclock 2026-11-30).
+            v = "FIRED-UNHEARD (refusal in log only, status: %s)" % status
+        else:
+            # the layer is named, but the verdict the caller acts on is OK
+            v = "FIRED-UNHEARD (named, but status is OK: %s)" % status
         verdict[name] = v
         ok &= v == "LIVE"
     return totals, verdict, ok
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="good", choices=["good", "skip", "normalize", "unheard", "namedok"])
+    ap.add_argument("--variant", default="good", choices=["good", "skip", "normalize", "unheard", "namedok", "relabel"])
     a = ap.parse_args()
     totals, verdict, ok = check(a.variant)
     print(json.dumps({"variant": a.variant, "totals": totals, "canary": verdict, "all_live": ok}))
