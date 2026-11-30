@@ -78,4 +78,9 @@ selfcheck 1 "uncaught exception is not a refusal" --cmd "python3 fixtures/crash_
 selfcheck 1 "signal death is not a refusal" --cmd "python3 fixtures/crash_filter.py segv" --cases "$T/refuse-only.json"
 selfcheck 1 "unlisted exit code is not a refusal" --cmd "python3 fixtures/crash_filter.py exit7" --cases "$T/refuse-only.json" --refuse-codes 1
 selfcheck 0 "exit 7 is a refusal when listed" --cmd "python3 fixtures/crash_filter.py exit7" --cases "$T/refuse-only.json" --refuse-codes 1,7
+# a swallowed crash exits 1 with no traceback (underclock, 2026-11-30). Without a marker it still reads as a
+# refusal: that limit is printed here on purpose. With --refuse-marker it is an error, and a marked refusal holds.
+selfcheck 0 "LIMIT: swallowed crash reads as refusal without a marker" --cmd "python3 fixtures/swallow_filter.py swallow" --cases "$T/refuse-only.json" --refuse-codes 1
+selfcheck 1 "swallowed crash is not a refusal under --refuse-marker" --cmd "python3 fixtures/swallow_filter.py swallow" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
+selfcheck 0 "marked refusal holds under --refuse-marker" --cmd "python3 fixtures/swallow_filter.py refuse-marked" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
 [ "$selffail" -eq 0 ] || exit 1

@@ -103,7 +103,11 @@ def run(cmd, text, timeout):
 # an unhandled exception was scored as a held refusal. Three terminal states now: accept (0), refuse,
 # error. An error fails the row on either side. Python exits 1 on an uncaught exception, the same code
 # as a deliberate refusal, so its traceback on stderr is read as the crash signature.
-def crashed(rc, err, refuse_codes):
+# underclock on thecolony.cc f62f57eb, 2026-11-30: a filter that catches its own exception and exits 1
+# ("except Exception: sys.exit(1)", or any non-Python filter with its own error text) leaves no traceback
+# and uses the refuse code, so it still read as a held refusal. Exit codes alone can't tell the two apart.
+# --refuse-marker asks for a positive signal: a non-zero exit is a refusal only if stderr carries the marker.
+def crashed(rc, err, refuse_codes, marker=None):
     if rc is None:
         return "timeout"
     if rc < 0:
@@ -112,6 +116,8 @@ def crashed(rc, err, refuse_codes):
         return f"error (traceback, rc {rc})"
     if rc != 0 and refuse_codes and rc not in refuse_codes:
         return f"error (rc {rc} is not a refuse code)"
+    if rc != 0 and marker and marker not in err:
+        return f"error (rc {rc} without refuse marker)"
     return ""
 
 def main():
@@ -128,6 +134,8 @@ def main():
                     help="don't fail a refusal that still printed to stdout (weaker contract)")
     ap.add_argument("--refuse-codes", default=None,
                     help="comma list of exit codes that mean refuse (default: any non-zero that isn't a crash)")
+    ap.add_argument("--refuse-marker", default=None,
+                    help="a non-zero exit counts as a refusal only if stderr contains this string; otherwise error")
     ap.add_argument("--timeout", type=float, default=20)
     ap.add_argument("--json", default=None, help="write a JSON report here")
     a = ap.parse_args()
@@ -167,7 +175,7 @@ def main():
                 rc, out, err = run(cmd, text, a.timeout)
             except subprocess.TimeoutExpired:
                 rc, out, err = None, b"", b"timeout"
-            error = crashed(rc, err, refuse_codes)
+            error = crashed(rc, err, refuse_codes, a.refuse_marker.encode() if a.refuse_marker else None)
             if error:
                 ok, why = False, error
             elif expect == "refuse":
@@ -198,7 +206,7 @@ def main():
           f"  (total {held}/{len(rows)}, {bad} failed; {len(cases)} cases"
           + (f"; {skipped} rows skipped, name rewritten on a must-refuse case" if skipped else "") + ")")
     if errors:
-        print(f"{errors} rows ended in a checker error (crash, signal, or unlisted exit code): counted as failed, not as refusals")
+        print(f"{errors} rows ended in a checker error (crash, signal, unlisted exit code, or missing refuse marker): counted as failed, not as refusals")
     # Microsoft's Copilot Cowork write-up, 2026-11-02: "a replay over zero cases would also pass."
     # So did this harness: an empty case file printed "0 failed" and exited 0. A run that scored no
     # must-refuse row tested nothing, and says so with its own exit code.

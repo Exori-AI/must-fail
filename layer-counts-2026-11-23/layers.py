@@ -89,8 +89,10 @@ def check(variant):
         elif name not in status:
             # the layer fired; the refusal is in the log and not in the status anyone reads
             v = "FIRED-UNHEARD (refusal in log only, status: %s)" % status
-        elif not status.startswith("REJECTED"):
-            # the layer is named, but the verdict the caller acts on is still OK
+        elif not status.startswith(f"REJECTED by {name}:"):
+            # the layer is named, but the verdict the caller acts on is OK, or names another layer
+            # (underclock 2026-11-30: a bare "REJECTED" prefix let another layer's refusal, or "L1" inside
+            # "L13", count as this layer LIVE)
             v = "FIRED-UNHEARD (named, but status is OK: %s)" % status
         else:
             v = "LIVE"
