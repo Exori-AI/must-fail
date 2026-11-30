@@ -139,7 +139,7 @@ def main():
     ap.add_argument("--refuse-codes", default=None,
                     help="comma list of exit codes that mean refuse (default: any non-zero that isn't a crash)")
     ap.add_argument("--refuse-marker", default=None,
-                    help="a non-zero exit counts as a refusal only if stderr contains this string; otherwise error")
+                    help="a non-zero exit counts as a refusal only if the LAST non-empty stderr line is this string; otherwise error. Print the marker last: anything after it (a timing line, a shutdown log, a logging flush at exit) voids the refusal")
     ap.add_argument("--timeout", type=float, default=20)
     ap.add_argument("--json", default=None, help="write a JSON report here")
     a = ap.parse_args()
