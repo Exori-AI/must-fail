@@ -145,7 +145,7 @@ def crashed(rc, err, refuse_codes, marker=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    if "--list-mutations" in sys.argv[1:]:          # the README count is checked against this (underclock)
+    if "--list-mutations" in sys.argv[1:]:          # run_examples.sh checks the README count against this (underclock)
         print(f"{len(MUTATIONS) - 1} mutations (+ identity)")
         for n in MUTATIONS: print(n)
         return 0

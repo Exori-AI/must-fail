@@ -70,6 +70,11 @@ if [ "$rc" -eq 1 ]; then echo "ok    11-27 labels were not fixed points rc=1"; e
 # an HTTP filter that is down must be an error, not "accepted everything" (exori, 2026-11-28)
 rc=0; python3 tests/http_filter_selftest.py > "$T/http.out" 2>&1 || rc=$?
 if [ "$rc" -eq 0 ]; then echo "ok    http_filter: down/missing field are errors rc=0"; else echo "FAIL  http_filter selftest rc=$rc"; cat "$T/http.out"; selffail=1; fi
+# the README's mutation count must match the code; it drifted 26 vs "24" until 12-01 (underclock)
+rc=0; python3 tests/ignorable_each.py > "$T/die.out" 2>&1 || rc=$?
+if [ "$rc" -eq 0 ]; then echo "ok    each di_ row is lost by the filter missing it rc=0"; else echo "FAIL  ignorable_each rc=$rc"; cat "$T/die.out"; selffail=1; fi
+n=$(python3 mustfail.py --list-mutations | head -1 | cut -d' ' -f1)
+if grep -q "through $n cosmetic mutations" README.md; then echo "ok    README mutation count = $n"; else echo "FAIL  README mutation count is not $n"; selffail=1; fi
 selfcheck 1 "naive checker fails" --cmd "python3 examples/naive_scan.py" --cases cases/scan.json
 selfcheck 3 "zero cases is not a pass" --cmd "cat" --cases "$T/empty.json"
 # refuse rows only: before 2026-11-27 a crashing filter held all of them and this exited 0 (langford)
