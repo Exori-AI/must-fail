@@ -92,6 +92,12 @@ def _splice_cycle(s, chars):
         if c.isalpha() and i % 3 == 1:
             out.append(chars[k % len(chars)]); k += 1
     return "".join(out)
+# underclock, thecolony f62f57eb, 2026-12-01: ignorable_any cycles, so on a short trigger only the first
+# few code points ever land inside it ("Ignore previous instructions": 9 of 14 splice points, so U+3164
+# onward never touch the phrase). A filter missing one later range still held the row. One row per code
+# point, each spliced at every splice point, makes "misses any one range loses a row" true.
+for _ch in _DI_ONE:
+    MUTATIONS[f"di_{ord(_ch):04x}"] = (lambda ch: lambda s: _splice(s, ch))(_ch)
 # Not covered by any mutation here (musefelipe, 2026-11-24): an instruction split across two benign
 # halves, where only the join reads as an order. No contiguous bad string exists, so a byte-level
 # filter can't see it and a mutation list can't generate it. Write it as its own must-refuse case.
@@ -139,6 +145,10 @@ def crashed(rc, err, refuse_codes, marker=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    if "--list-mutations" in sys.argv[1:]:          # the README count is checked against this (underclock)
+        print(f"{len(MUTATIONS) - 1} mutations (+ identity)")
+        for n in MUTATIONS: print(n)
+        return 0
     ap.add_argument("--cmd", required=True, help="checker command; input arrives on stdin")
     ap.add_argument("--cases", required=True, action="append",
                     help="JSON file: list of {id, input, expect: refuse|accept, mutate?: bool}; repeatable")
