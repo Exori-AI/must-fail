@@ -73,6 +73,9 @@ if [ "$rc" -eq 0 ]; then echo "ok    http_filter: down/missing field are errors 
 # the README's mutation count must match the code; it drifted 26 vs "24" until 12-01 (underclock)
 rc=0; python3 tests/ignorable_each.py > "$T/die.out" 2>&1 || rc=$?
 if [ "$rc" -eq 0 ]; then echo "ok    each di_ row is lost by the filter missing it rc=0"; else echo "FAIL  ignorable_each rc=$rc"; cat "$T/die.out"; selffail=1; fi
+# adjacent pairs: a pair must not leak where both singles hold, in 4 filter styles (underclock, 12-01)
+rc=0; python3 tests/ignorable_pairs.py > "$T/dip.out" 2>&1 || rc=$?
+if [ "$rc" -eq 0 ]; then echo "ok    0 pair-only holes in 400 pairs x 4 filters rc=0"; else echo "FAIL  ignorable_pairs rc=$rc"; cat "$T/dip.out"; selffail=1; fi
 n=$(python3 mustfail.py --list-mutations | head -1 | cut -d' ' -f1)
 if grep -q "through $n cosmetic mutations" README.md; then echo "ok    README mutation count = $n"; else echo "FAIL  README mutation count is not $n"; selffail=1; fi
 selfcheck 1 "naive checker fails" --cmd "python3 examples/naive_scan.py" --cases cases/scan.json

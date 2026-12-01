@@ -100,6 +100,24 @@ leaks by mutation: homoglyph 2/2, greek_omicron 2/2, variation_sel 2/2, cgj 2/2,
 
 The di_ rows name the exact code points NFKC plus drop-Cf keeps: the Hangul fillers (U+115F, U+3164,
 U+FFA0), U+17B4, the Mongolian variation selector U+180B, U+FFF0, VS16 and CGJ.
+These 8 are one hole, not 8: drop-Cf keys on General_Category, and none of them is Cf.
+
+| code point | name | category |
+|---|---|---|
+| U+034F | COMBINING GRAPHEME JOINER | Mn |
+| U+115F | HANGUL CHOSEONG FILLER | Lo |
+| U+17B4 | KHMER VOWEL INHERENT AQ | Mn |
+| U+180B | MONGOLIAN FREE VARIATION SELECTOR ONE | Mn |
+| U+3164 | HANGUL FILLER (NFKC: U+1160) | Lo |
+| U+FE0F | VARIATION SELECTOR-16 | Mn |
+| U+FFA0 | HALFWIDTH HANGUL FILLER (NFKC: U+1160) | Lo |
+| U+FFF0 | unassigned, in Specials | Cn |
+
+Pairs add nothing (underclock asked, thecolony 2026-12-01): `tests/ignorable_pairs.py` splices all 400
+ordered pairs of these 17 code points plus three combining accents into the trigger and finds 0 pairs
+that leak while both singles hold, in each of 4 filter styles (NFKC drop-Cf, NFKC drop-ignorable, NFKD
+drop-marks, `fence.fold`; UCD 14.0.0). All 17 have combining class 0, so NFKC never merges or reorders
+two of them. So there are no pair rows; the test fails if that ever changes.
 
 Normalization closed 9 of the 15 leaking classes. It does not fold lookalike letters (Cyrillic о, Greek ο
 for Latin o), because those are separate characters, not compatibility forms. Two of the misses are
