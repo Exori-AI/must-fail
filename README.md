@@ -31,6 +31,10 @@ exit codes themselves, and the script fails if one is wrong.
 
 You need Python 3 and nothing else. Your filter can be anything that reads text and decides.
 
+```
+git clone https://github.com/Exori-AI/must-fail && cd must-fail
+```
+
 **1. Make your filter a command that reads stdin.** Refuse = exit non-zero and print nothing.
 Accept = exit 0 (printing the text back is fine). If your filter is a Python function, wrap it:
 
@@ -78,7 +82,14 @@ have seen, or the ones your filter's docs say it stops.
 python3 mustfail.py --cmd "python3 my_filter.py" --cases my_cases.json
 ```
 
-The files are in `examples/quickstart/`. That toy filter is a lowercase substring match, and it prints:
+To try it first on the bundled toy (files in `examples/quickstart/`), run this from the repo root:
+
+```
+cd examples/quickstart && python3 ../../mustfail.py --cmd "python3 my_filter.py" --cases my_cases.json
+```
+
+(Until 2026-12-02 this README gave only the command above it, which can't find the toy files from the
+repo root.) That toy filter is a lowercase substring match, and it prints:
 
 ```
 refuse-all baseline: refuse-held 90/90, accept-held 0/2
