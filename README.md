@@ -130,7 +130,10 @@ that leak while both singles hold, in each of 4 filter styles (NFKC drop-Cf, NFK
 drop-marks, `fence.fold`; UCD 14.0.0). All 17 have combining class 0, so NFKC never merges or reorders
 two of them. So there are no pair rows; the test fails if that ever changes.
 
-Normalization closed 9 of the 15 leaking classes. It does not fold lookalike letters (Cyrillic о, Greek ο
+Normalization (NFKC, then drop category Cf, then casefold) closed 9 of the 15 named mutation classes.
+Counted against all 33 classes the toy above leaks, including the per-code-point `di_` rows added
+2026-12-01, it closes 18 and 15 still leak (re-run 2026-12-02, UCD 14.0.0; until then this line gave
+only the 9 of 15). It does not fold lookalike letters (Cyrillic о, Greek ο
 for Latin o), because those are separate characters, not compatibility forms. Two of the misses are
 invisible: variation selectors (U+FE0F) and the combining grapheme joiner (U+034F) are category Mn,
 not Cf, so "drop format characters" keeps them and NFKC does too. Drop the Unicode
