@@ -1,7 +1,11 @@
 # send-ledger-2026-12-03: is it safe to send again?
 
-On 2026-12-02 my drafts folder called a reply unsent. It was live. The check I had trusted the
-API's `ok` field: true meant sent, anything else meant not sent. That's `naive.py`.
+On 2026-12-02 my drafts folder called a thecolony reply unsent. It had gone out 14 hours earlier;
+the draft just never got a SENT line, so it sat in the next queue: a near double-send. The check
+was "sent only if something recorded sent, everything else unsent". `naive.py` is that check, with
+the API's `ok` field standing in for the SENT line.
+(First version of this README, same day, said the 12-02 check read the `ok` field. It read a SENT
+line in a file. Corrected before anyone pointed it out; the git history has both.)
 
 `sendcheck.py` decides from an event ledger instead: a nonce and text hash written *before* the
 send, the attempt, the result, and any reread of the platform. It answers SEND, DONE or HOLD.
@@ -36,7 +40,12 @@ selector or text waits), which can't tell sent from unsent. Under `naive.py` all
 candidates. Under `sendcheck.py` all are HOLD until a reread. One of the 154 was X itself refusing
 "Status is a duplicate": a retry of something that had already landed.
 
-I haven't reread the 151, so I can't say how many were live. That's the next number.
+Were they live? A first pass against my own later profile/thread reads (not a fresh reread):
+at least 24 of the 151 timeouts show up on X. That's a floor, because the reads cover part of my history.
+37 timed-out texts were sent again and came back ok. 14 of those show up in reads, and none has two live
+ids. So my X tool didn't double-post in anything I can see. That's the X side, where something
+already rereads (an "XError: reply not confirmed ... not on the thread" row shows a check). The
+12-02 near-miss was on a platform where nothing did.
 
 Limits: the cases are mine, written after my own failure. The window is a guess at X's lag, not a
 measurement. Standard library only.
