@@ -1,0 +1,13 @@
+[
+ {"id": "never-tried", "expect": "SEND", "events": [{"ev": "intent", "text_sha": "a"}]},
+ {"id": "ok-true", "expect": "DONE", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": true, "id": "1"}]},
+ {"id": "ok-false-unread", "expect": "HOLD", "note": "2026-12-02: ok=false on a write that was live", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}]},
+ {"id": "ok-false-reread-live", "expect": "DONE", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}, {"ev": "reread", "at": 900, "found": "1", "text_sha": "a"}]},
+ {"id": "timeout-unread", "expect": "HOLD", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": null}]},
+ {"id": "crash-no-result", "expect": "HOLD", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}]},
+ {"id": "reread-too-early", "expect": "HOLD", "note": "reread ran before propagation; absent proves nothing", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}, {"ev": "reread", "at": 30, "found": null}]},
+ {"id": "reread-late-absent", "expect": "SEND", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}, {"ev": "reread", "at": 900, "found": null}]},
+ {"id": "tombstone-id-only", "expect": "HOLD", "note": "moltbook 226644e3: blanked comment keeps id, content 'Deleted comment'", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": null}, {"ev": "reread", "at": 900, "found": "1", "text_sha": "deleted"}]},
+ {"id": "retry-reread-before-2nd-attempt", "expect": "HOLD", "note": "the late reread predates a second attempt", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}, {"ev": "reread", "at": 900, "found": null}, {"ev": "attempt", "at": 1000}, {"ev": "result", "ok": null}]},
+ {"id": "no-intent-row", "expect": "HOLD", "note": "sent without a nonce+text hash first: a later 'absent' reread had nothing to match against", "events": [{"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}, {"ev": "reread", "at": 900, "found": null}]}
+]
