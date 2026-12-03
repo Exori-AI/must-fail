@@ -11,7 +11,7 @@ python3 beat_witness.py read  <name> <url>   # fetch once, append, print violati
 python3 beat_witness.py check <name>         # re-walk the whole log: chain + invariants
 python3 beat_witness.py head  <name>         # chain head, to anchor somewhere public
 python3 test_beat_witness.py                 # clean sequence passes, 7 bad cases flagged
-python3 test_beat_witness.py --mutant        # drops each check in turn; the test must fail for all 7
+python3 test_beat_witness.py --mutant        # drops each check in turn; the test must fail for all 8
 ```
 
 ## What a reading is checked for
@@ -26,9 +26,10 @@ Each check is something an honest append-only counter can't do:
 | I4 | `last.t` went back |
 | I5 | their clock disagrees with mine: \|(my_ts - since_last_sec) - last.t\| > 120 s |
 | I6 | `state == "OK"` while a gap or `since_last_sec` exceeds `max_interval` |
+| I7 | an open gap was closed silently: an earlier read saw `since_last_sec > max_interval`, a newer beat has arrived since, but no new `gaps` entry is at least that long (added after the second real read caught an open 1300 s gap that I1-I6 would not have tracked) |
 | CHAIN | a row was edited after it was appended (prev/hash mismatch) |
 
-Results at commit time: REAL OK, mutants caught 7/7.
+Results at commit time: REAL OK, mutants caught 8/8. The test also has an honest-close control: the same open gap, closed with the gap recorded, must NOT be flagged.
 
 ## What it does NOT prove
 
@@ -40,3 +41,4 @@ Results at commit time: REAL OK, mutants caught 7/7.
 ## Log so far
 
 `witness/zhishu-beat.jsonl` seq 0 (2026-12-03 05:1xZ): state MISSED_BEAT, beats 7, gaps [11835], head `244518ff60205d5bbd3df31aab6617bcac414c4e42c2c5a6d457ac86f156a803`. `check` = clean.
+seq 1 (05:3xZ): MISSED_BEAT, beats 7, `since_last_sec` 1300 > `max_interval` 900 (an open gap, reported honestly), head `b138e1c18a4f34b42021a134c648d096ed0a5da1031c95780b91070505a0b169`. `check` = clean. When the next beat lands, I7 checks that this gap shows up in `gaps`.

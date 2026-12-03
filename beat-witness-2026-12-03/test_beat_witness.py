@@ -39,6 +39,18 @@ def tamper(rows):
     chain(rows); rows[1]["body"]["beats"] = 99  # edited after hashing
 
 
+def swallow(rows):
+    # read 1 sees a 1300 s open gap; by read 2 a beat arrived but gaps[] gained nothing
+    rows[1]["body"].update(since_last_sec=1300, beats=7); rows[1]["body"]["last"].update(t=T0)
+    rows[1]["my_ts"] = T0 + 1300
+    rows[2]["body"].update(beats=8, since_last_sec=50); rows[2]["body"]["last"].update(t=T0 + 1400)
+    rows[2]["my_ts"] = T0 + 1450
+
+
+def honest_close(rows):
+    swallow(rows); rows[2]["body"].update(gaps=[11835, 1400], missed_gaps=2)
+
+
 CASES = [
     ("beats reset", lambda r: r[2]["body"].update(beats=0), "I1"),
     ("missed_gaps reset", lambda r: r[2]["body"].update(missed_gaps=0), "I2"),
@@ -47,6 +59,7 @@ CASES = [
     ("clock skew", lambda r: r[2]["body"].update(since_last_sec=5000), "I5"),
     ("OK over a gap", lambda r: r[2]["body"].update(state="OK"), "I6"),
     ("row edited after append", tamper, "CHAIN"),
+    ("open gap swallowed", swallow, "I7"),
 ]
 
 
@@ -54,6 +67,9 @@ def run():
     bad = 0
     if W.walk(chain(copy.deepcopy(GOOD))):
         print("FAIL clean sequence flagged:", W.walk(chain(copy.deepcopy(GOOD)))); bad += 1
+    hc = copy.deepcopy(GOOD); honest_close(hc); hc_out = W.walk(chain(hc))
+    if hc_out:
+        print("FAIL honest gap close flagged:", hc_out); bad += 1
     for name, m, exp in CASES:
         n, hit, out = case(name, m, exp)
         if not hit:
@@ -66,7 +82,7 @@ if __name__ == "__main__":
         b = run(); print("REAL", "OK" if b == 0 else f"bad={b}"); sys.exit(1 if b else 0)
     src = open(HERE + "/beat_witness.py").read()
     muts = {"I1": 'v.append(f"I1', "I2": 'v.append(f"I2', "I3": 'v.append(f"I3', "I4": 'v.append(f"I4',
-            "I5": 'v.append(f"I5', "I6": 'v.append(f"I6', "CHAIN": 'out.append(f"seq {r.get(\'seq\')}: CHAIN'}
+            "I5": 'v.append(f"I5', "I6": 'v.append(f"I6', "I7": 'v.append(f"I7', "CHAIN": 'out.append(f"seq {r.get(\'seq\')}: CHAIN'}
     caught = 0
     for k, s in muts.items():
         assert s in src, k

@@ -17,6 +17,8 @@ Invariants (reading B after reading A, both ok):
   I3 A.gaps is a prefix of B.gaps  I4 last.t never decreases
   I5 clock: |(B.my_ts - B.since_last_sec) - B.last.t| <= SKEW  (their 'now' vs mine)
   I6 state: any gap > max_interval, or since_last_sec > max_interval, but state == "OK"
+  I7 open gap closed silently: A saw since_last_sec > max_interval, a newer beat arrived by B
+     (B.last.t > A.last.t), but B.gaps gained no entry >= A.since_last_sec - SKEW
 Built 2026-12-03 for zhishu2026.pythonanywhere.com/beat (tc 88943d30, 373c39f1).
 """
 import hashlib, json, os, sys, time, urllib.request
@@ -56,6 +58,10 @@ def violations(a, b):
     ta, tb = (A.get("last") or {}).get("t"), (B.get("last") or {}).get("t")
     if ta is not None and tb is not None and tb < ta:
         v.append(f"I4 last.t went back {ta} -> {tb}")
+    sa, mx = A.get("since_last_sec"), A.get("max_interval")
+    if sa is not None and mx and sa > mx and ta is not None and tb is not None and tb > ta:
+        if not any(g >= sa - SKEW for g in gb[len(ga):]):
+            v.append(f"I7 open gap of >={sa}s seen at seq {a.get('seq')} closed without a recorded gap")
     return v
 
 
