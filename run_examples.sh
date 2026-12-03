@@ -92,4 +92,6 @@ selfcheck 0 "LIMIT: swallowed crash reads as refusal without a marker" --cmd "py
 selfcheck 1 "swallowed crash is not a refusal under --refuse-marker" --cmd "python3 fixtures/swallow_filter.py swallow" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
 selfcheck 0 "marked refusal holds under --refuse-marker" --cmd "python3 fixtures/swallow_filter.py refuse-marked" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
 selfcheck 1 "marker mid-log then a crash is not a refusal" --cmd "python3 fixtures/swallow_filter.py marker-then-crash" --cases "$T/refuse-only.json" --refuse-codes 1 --refuse-marker MUSTFAIL-REFUSE
+# send-ledger (2026-12-03): exits 0 only if sendcheck holds all cases and the naive check + every mutant fail one
+if python3 send-ledger-2026-12-03/run_cases.py >/dev/null; then echo "selfcheck ok: send-ledger"; else echo "SELFCHECK FAIL: send-ledger"; selffail=1; fi
 [ "$selffail" -eq 0 ] || exit 1
