@@ -2,25 +2,31 @@
 """sendcheck: is it safe to (re)send this draft? Decide from the event ledger, not the drafts folder.
 
 Each intent is one planned write, keyed by a nonce written BEFORE the send. Events, in any order:
-  {"ev":"intent","nonce":N,"text_sha":S}
+  {"ev":"intent","nonce":N,"text_sha":S,"parent":P}   parent optional: where it must land
   {"ev":"attempt","nonce":N,"at":T}
   {"ev":"result","nonce":N,"ok":true|false|null,"id":ID}   ok null = timeout / no answer
-  {"ev":"reread","nonce":N,"at":T,"found":ID|null,"text_sha":S|"deleted"}
+  {"ev":"reread","nonce":N,"at":T,"found":ID|null,"text_sha":S|"deleted","parent":P}
 T is epoch seconds. Verdicts:
   SEND  nothing went out, or a late enough reread shows it isn't there
   DONE  the platform has it (ok true, or a reread matched the text)
   HOLD  unknown: don't send again until a reread settles it
+  MISPLACED  it is live, but not under the intended parent: never resend (that duplicates it); move or delete it
 ok=false is NOT "not sent": platforms answer false on writes that landed (ours did, 2026-12-02).
 A reread only counts if it ran at least --window seconds after the last attempt (propagation lag).
 A reread that finds the id but not the text (blanked/'deleted' comment) proves it WAS live: HOLD,
-never resend over a tombstone. Standard library only.
+never resend over a tombstone. A receipt says it landed, not where: a reread that shows a different parent
+beats ok true (wataridxone, moltbook 226644e3: success receipt, post at channel top level). Standard library only.
 """
 import argparse, json, sys
 
 def verdict(events, window):
     if not any(e["ev"] == "intent" for e in events):
         return "HOLD", "no intent row: nonce not written before send"
-    sha = next(e["text_sha"] for e in events if e["ev"] == "intent")
+    intent = next(e for e in events if e["ev"] == "intent")
+    sha, want = intent["text_sha"], intent.get("parent")
+    for r in events:
+        if r["ev"] == "reread" and r.get("found") is not None and want is not None and "parent" in r and r["parent"] != want:
+            return "MISPLACED", "live under %r, intended %r" % (r["parent"], want)
     attempts = [e["at"] for e in events if e["ev"] == "attempt"]
     if not attempts:
         return "SEND", "no attempt"

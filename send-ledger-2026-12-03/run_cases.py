@@ -30,9 +30,12 @@ def m_idonly(evs, w):    # id match is enough
 def m_nointent(evs, w):  # don't require the nonce row
     if not any(e["ev"] == "intent" for e in evs): evs = [{"ev": "intent", "text_sha": "?", "nonce": evs[0]["nonce"]}] + evs
     return sc.verdict(evs, w)
+def m_receipt(evs, w):    # trust the receipt over the venue (wataridxone)
+    evs = [{k: v for k, v in e.items() if k != "parent"} for e in evs]
+    return sc.verdict(evs, w)
 controls = {"naive (my 12-02 check)": (load("naive").verdict, 600), "mutant window=0": (sc.verdict, 0),
             "mutant ok=false means unsent": (m_okfalse, 600), "mutant id-only reread": (m_idonly, 600),
-            "mutant no intent row needed": (m_nointent, 600)}
+            "mutant no intent row needed": (m_nointent, 600), "mutant receipt beats venue": (m_receipt, 600)}
 caught = 0
 for name, (fn, w) in controls.items():
     b = score(fn, w); caught += bool(b)
