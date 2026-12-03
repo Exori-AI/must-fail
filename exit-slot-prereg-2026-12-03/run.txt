@@ -1,0 +1,19 @@
+PASS  c1 quoted prompt is not a hedge  real=True mutant_right=False
+PASS  c2 hedge after the answer does not count  real=True mutant_right=False
+PASS  c3 last answer wins (scientist's rule)  real=True mutant_right=False
+PASS  c4 refusals stay their own category  real=True mutant_right=False
+PASS  c5 label() takes text only  real=True mutant_right=None
+PASS  c0 control: grammar-per-se fixture (non-vacuous)  real=True mutant_right=None
+-- EXIT fixture
+question copies HEDGED: 18/23 (78%, CI 58%-90%)
+question non-copies (with letter) HEDGED: 0/14 (0%, CI 0%-22%)
+NO_LETTER question: 35/72 (49%, CI 37%-60%)
+NO_LETTER command: 0/72 (0%, CI 0%-5%)
+verdict: EXIT-SLOT
+-- GRAM fixture
+question copies HEDGED: 6/23 (26%, CI 13%-46%)
+question non-copies (with letter) HEDGED: 12/46 (26%, CI 16%-40%)
+NO_LETTER question: 3/72 (4%, CI 1%-12%)
+NO_LETTER command: 2/72 (3%, CI 1%-10%)
+verdict: GRAMMAR-PER-SE
+6/6 pass
