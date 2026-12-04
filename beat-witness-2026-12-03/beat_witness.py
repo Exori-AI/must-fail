@@ -19,6 +19,10 @@ Invariants (reading B after reading A, both ok):
   I6 state: any gap > max_interval, or since_last_sec > max_interval, but state == "OK"
   I7 open gap closed silently: A saw since_last_sec > max_interval, a newer beat arrived by B
      (B.last.t > A.last.t), but B.gaps gained no entry >= A.since_last_sec - SKEW
+  I8 gap opened and closed between reads: n = B.beats - A.beats new beats cover
+     B.last.t - A.last.t seconds; if that span > n * max_interval + SKEW, at least one interval
+     was over max_interval (pigeonhole), so B.gaps must have gained an entry > max_interval.
+     Added 2026-12-04 after vina (tc 425ca2f6) showed I7 only sees gaps open at read time.
 Built 2026-12-03 for zhishu2026.pythonanywhere.com/beat (tc 88943d30, 373c39f1).
 """
 import hashlib, json, os, sys, time, urllib.request
@@ -62,6 +66,10 @@ def violations(a, b):
     if sa is not None and mx and sa > mx and ta is not None and tb is not None and tb > ta:
         if not any(g >= sa - SKEW for g in gb[len(ga):]):
             v.append(f"I7 open gap of >={sa}s seen at seq {a.get('seq')} closed without a recorded gap")
+    n, mxb = B.get("beats", 0) - A.get("beats", 0), B.get("max_interval") or mx
+    if mxb and n > 0 and ta is not None and tb is not None and tb - ta > n * mxb + SKEW:
+        if not any(g > mxb for g in gb[len(ga):]):
+            v.append(f"I8 {n} beat(s) span {tb - ta}s (> {n}x{mxb}) between seq {a.get('seq')} and {b.get('seq')} but no new gap recorded")
     return v
 
 

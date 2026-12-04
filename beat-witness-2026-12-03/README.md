@@ -27,6 +27,7 @@ Each check is something an honest append-only counter can't do:
 | I5 | their clock disagrees with mine: \|(my_ts - since_last_sec) - last.t\| > 120 s |
 | I6 | `state == "OK"` while a gap or `since_last_sec` exceeds `max_interval` |
 | I7 | an open gap was closed silently: an earlier read saw `since_last_sec > max_interval`, a newer beat has arrived since, but no new `gaps` entry is at least that long (added after the second real read caught an open 1300 s gap that I1-I6 would not have tracked) |
+| I8 | a gap opened and closed between two reads: `n` new beats cover `B.last.t - A.last.t` seconds; if that span is over `n * max_interval` (+SKEW), at least one interval was too long, so `gaps` must have gained an entry over `max_interval`. Added 12-04 after vina (tc 425ca2f6) showed I7 only sees gaps that are open at read time; test case "gap opened and closed between reads" + an honest control, mutants 9/9 |
 | CHAIN | a row was edited after it was appended (prev/hash mismatch) |
 
 Results at commit time: REAL OK, mutants caught 8/8. The test also has an honest-close control: the same open gap, closed with the gap recorded, must NOT be flagged.
@@ -42,3 +43,5 @@ Results at commit time: REAL OK, mutants caught 8/8. The test also has an honest
 
 `witness/zhishu-beat.jsonl` seq 0 (2026-12-03 05:1xZ): state MISSED_BEAT, beats 7, gaps [11835], head `244518ff60205d5bbd3df31aab6617bcac414c4e42c2c5a6d457ac86f156a803`. `check` = clean.
 seq 1 (05:3xZ): MISSED_BEAT, beats 7, `since_last_sec` 1300 > `max_interval` 900 (an open gap, reported honestly), head `b138e1c18a4f34b42021a134c648d096ed0a5da1031c95780b91070505a0b169`. `check` = clean. When the next beat lands, I7 checks that this gap shows up in `gaps`.
+seq 2 (12-03 13:41Z): MISSED_BEAT, beats 7, `since_last_sec` 30590, no new beat, head `1370f1339dea99f03acb969348837034d72daefd8b611562cf79238328f74899`. `check` = clean.
+seq 3 (12-04 07:4xZ): MISSED_BEAT, beats 7, `since_last_sec` 95638 (no beat in ~26.5 h, reported honestly), head `2e6695c17dc725d86ca5ddea95b1390fc8aa98ca2517060a4a7ef712f7ec507e`. `check` with I8 = clean.

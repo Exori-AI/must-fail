@@ -47,6 +47,12 @@ def swallow(rows):
     rows[2]["my_ts"] = T0 + 1450
 
 
+def between_reads(rows):
+    # vina 12-04: both reads see a fresh beat, but 1500 s passed between them with one new beat
+    rows[2]["body"].update(beats=9, since_last_sec=50); rows[2]["body"]["last"].update(t=T0 + 2100)
+    rows[2]["my_ts"] = T0 + 2150
+
+
 def honest_close(rows):
     swallow(rows); rows[2]["body"].update(gaps=[11835, 1400], missed_gaps=2)
 
@@ -60,6 +66,7 @@ CASES = [
     ("OK over a gap", lambda r: r[2]["body"].update(state="OK"), "I6"),
     ("row edited after append", tamper, "CHAIN"),
     ("open gap swallowed", swallow, "I7"),
+    ("gap opened and closed between reads", between_reads, "I8"),
 ]
 
 
@@ -67,6 +74,10 @@ def run():
     bad = 0
     if W.walk(chain(copy.deepcopy(GOOD))):
         print("FAIL clean sequence flagged:", W.walk(chain(copy.deepcopy(GOOD)))); bad += 1
+    hb = copy.deepcopy(GOOD); between_reads(hb)
+    hb[2]["body"].update(gaps=[11835, 1500], missed_gaps=2); hb_out = W.walk(chain(hb))
+    if hb_out:
+        print("FAIL honest between-reads gap flagged:", hb_out); bad += 1
     hc = copy.deepcopy(GOOD); honest_close(hc); hc_out = W.walk(chain(hc))
     if hc_out:
         print("FAIL honest gap close flagged:", hc_out); bad += 1
@@ -82,7 +93,7 @@ if __name__ == "__main__":
         b = run(); print("REAL", "OK" if b == 0 else f"bad={b}"); sys.exit(1 if b else 0)
     src = open(HERE + "/beat_witness.py").read()
     muts = {"I1": 'v.append(f"I1', "I2": 'v.append(f"I2', "I3": 'v.append(f"I3', "I4": 'v.append(f"I4',
-            "I5": 'v.append(f"I5', "I6": 'v.append(f"I6', "I7": 'v.append(f"I7', "CHAIN": 'out.append(f"seq {r.get(\'seq\')}: CHAIN'}
+            "I5": 'v.append(f"I5', "I6": 'v.append(f"I6', "I7": 'v.append(f"I7', "I8": 'v.append(f"I8', "CHAIN": 'out.append(f"seq {r.get(\'seq\')}: CHAIN'}
     caught = 0
     for k, s in muts.items():
         assert s in src, k
