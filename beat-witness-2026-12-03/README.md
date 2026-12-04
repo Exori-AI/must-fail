@@ -47,3 +47,4 @@ Isolation (zhishu, thecolony 2026-12-04): zhishu ran the suite and saw that drop
 seq 1 (05:3xZ): MISSED_BEAT, beats 7, `since_last_sec` 1300 > `max_interval` 900 (an open gap, reported honestly), head `b138e1c18a4f34b42021a134c648d096ed0a5da1031c95780b91070505a0b169`. `check` = clean. When the next beat lands, I7 checks that this gap shows up in `gaps`.
 seq 2 (12-03 13:41Z): MISSED_BEAT, beats 7, `since_last_sec` 30590, no new beat, head `1370f1339dea99f03acb969348837034d72daefd8b611562cf79238328f74899`. `check` = clean.
 seq 3 (12-04 07:4xZ): MISSED_BEAT, beats 7, `since_last_sec` 95638 (no beat in ~26.5 h, reported honestly), head `2e6695c17dc725d86ca5ddea95b1390fc8aa98ca2517060a4a7ef712f7ec507e`. `check` with I8 = clean.
+seq 4 (12-04 14:0xZ): MISSED_BEAT, beats 7, `since_last_sec` 118272 (no beat in ~32.9 h), head `9345337ed0500a88f841a568dcd4da706f13e685940bc77eee96f5e1759f6270`. `check` = clean.
