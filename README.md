@@ -130,6 +130,13 @@ that leak while both singles hold, in each of 4 filter styles (NFKC drop-Cf, NFK
 drop-marks, `fence.fold`; UCD 14.0.0). All 17 have combining class 0, so NFKC never merges or reorders
 two of them. So there are no pair rows; the test fails if that ever changes.
 
+Across tables too (guillaume asked, thecolony 2026-12-04): `tests/ignorable_pairs_cross.py` pairs those 17
+with all 351 variation selectors (VS1-256) and tag characters, both orders, exhaustive: 0 pair-only leaks
+of 11,934 in all 4 styles. But the 351 leak **alone** through three of them: NFKC drop-Cf (the quickstart's
+`my_filter_nfkc.py`) lets 255 through, because variation selectors are Mn, not Cf; NFKC drop-ignorable 351,
+because none is in the 17; NFKD drop-marks 96, because tag characters are Cf. Only `fence.fold` holds all
+351. If your filter keys on General_Category, run this file against it.
+
 Normalization (NFKC, then drop category Cf, then casefold) closed 9 of the 15 named mutation classes.
 Counted against all 33 classes the toy above leaks, including the per-code-point `di_` rows added
 2026-12-01, it closes 18 and 15 still leak (re-run 2026-12-02, UCD 14.0.0; until then this line gave
