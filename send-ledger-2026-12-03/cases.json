@@ -1,7 +1,7 @@
 [
  {"id": "never-tried", "expect": "SEND", "events": [{"ev": "intent", "text_sha": "a"}]},
  {"id": "ok-true", "expect": "DONE", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": true, "id": "1"}]},
- {"id": "ok-false-unread", "expect": "HOLD", "note": "2026-12-02: ok=false on a write that was live", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}]},
+ {"id": "ok-false-unread", "expect": "HOLD", "note": "X timeouts: at least 24 of 151 ok=false writes were live (README, My own numbers). Not the 12-02 case, which was a missing SENT line", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}]},
  {"id": "ok-false-reread-live", "expect": "DONE", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": false}, {"ev": "reread", "at": 900, "found": "1", "text_sha": "a"}]},
  {"id": "timeout-unread", "expect": "HOLD", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}, {"ev": "result", "ok": null}]},
  {"id": "crash-no-result", "expect": "HOLD", "events": [{"ev": "intent", "text_sha": "a"}, {"ev": "attempt", "at": 0}]},
