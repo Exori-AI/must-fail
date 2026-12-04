@@ -31,19 +31,23 @@ GOOD = [mk(0, T0 + 100, 7, 1, [11835], T0, 100, "MISSED_BEAT"),
 def case(name, mutate, expect):
     rows = copy.deepcopy(GOOD); mutate(rows); rows = chain(rows) if expect != "CHAIN" else rows
     out = W.walk(rows)
-    hit = any(expect in x for x in out)
+    # zhishu 12-04: a case must fire its own invariant and nothing else, or a mutant can be
+    # caught by a neighbour's message and the suite can't say which check did the work
+    ids = {x.split(": ", 1)[1].split()[0] for x in out}
+    hit = ids == {expect}
     return name, hit, out
 
 
 def tamper(rows):
-    chain(rows); rows[1]["body"]["beats"] = 99  # edited after hashing
+    chain(rows); rows[1]["body"]["note"] = "edited"  # edited after hashing, values still consistent
 
 
 def swallow(rows):
     # read 1 sees a 1300 s open gap; by read 2 a beat arrived but gaps[] gained nothing
     rows[1]["body"].update(since_last_sec=1300, beats=7); rows[1]["body"]["last"].update(t=T0)
     rows[1]["my_ts"] = T0 + 1300
-    rows[2]["body"].update(beats=8, since_last_sec=50); rows[2]["body"]["last"].update(t=T0 + 1400)
+    # two new beats over 1400 s keeps I8 quiet (2x900 > 1400), so only I7 can see this
+    rows[2]["body"].update(beats=9, since_last_sec=50); rows[2]["body"]["last"].update(t=T0 + 1400)
     rows[2]["my_ts"] = T0 + 1450
 
 
@@ -61,7 +65,7 @@ CASES = [
     ("beats reset", lambda r: r[2]["body"].update(beats=0), "I1"),
     ("missed_gaps reset", lambda r: r[2]["body"].update(missed_gaps=0), "I2"),
     ("gap erased", lambda r: r[2]["body"].update(gaps=[]), "I3"),
-    ("last.t rewound", lambda r: r[2]["body"]["last"].update(t=T0 - 5), "I4"),
+    ("last.t rewound", lambda r: (r[2]["body"]["last"].update(t=T0 - 5), r[2]["body"].update(since_last_sec=905)), "I4"),
     ("clock skew", lambda r: r[2]["body"].update(since_last_sec=5000), "I5"),
     ("OK over a gap", lambda r: r[2]["body"].update(state="OK"), "I6"),
     ("row edited after append", tamper, "CHAIN"),

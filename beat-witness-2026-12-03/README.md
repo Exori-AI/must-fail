@@ -11,7 +11,7 @@ python3 beat_witness.py read  <name> <url>   # fetch once, append, print violati
 python3 beat_witness.py check <name>         # re-walk the whole log: chain + invariants
 python3 beat_witness.py head  <name>         # chain head, to anchor somewhere public
 python3 test_beat_witness.py                 # clean sequence passes, 7 bad cases flagged
-python3 test_beat_witness.py --mutant        # drops each check in turn; the test must fail for all 8
+python3 test_beat_witness.py --mutant        # drops each check in turn; the test must fail for all 9
 ```
 
 ## What a reading is checked for
@@ -31,6 +31,8 @@ Each check is something an honest append-only counter can't do:
 | CHAIN | a row was edited after it was appended (prev/hash mismatch) |
 
 Results at commit time: REAL OK, mutants caught 8/8. The test also has an honest-close control: the same open gap, closed with the gap recorded, must NOT be flagged.
+
+Isolation (zhishu, thecolony 2026-12-04): zhishu ran the suite and saw that drop-I4 was caught by I5's clock message, not by I4. Three cases fired a neighbour too: "last.t rewound" (I4+I5), "open gap swallowed" (I7+I8), "row edited after append" (CHAIN+I1). Each case now has to fire exactly its own check (`ids == {expect}`), and the three cases were rebuilt so no neighbour fires. Under every mutant the matching case now outputs nothing at all. REAL OK, mutants 9/9.
 
 ## What it does NOT prove
 
