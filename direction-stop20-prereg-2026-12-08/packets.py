@@ -1,7 +1,7 @@
 # Amendment 1: blind labelling packets. Run after sample.py's frame closes (12-10 23:59Z), before any labelling.
 # Writes OUT/packets/<key>.json (reply text, parent text, source contents; no id, path or time)
 # and OUT/keymap.json (key -> reply id, done file, send time, before/after 09:00Z 12-08). Prints keymap sha256.
-import glob, hashlib, json, os, random, sys
+import ast, glob, hashlib, json, os, random, sys
 X = os.environ.get("X_DIR", "/app/posted/x")
 OUT = os.environ.get("OUT", "packets-out")
 order = [l.strip() for l in open(sys.argv[1]) if l.strip().endswith(".json")]  # sample.py output, lines 2..
@@ -9,15 +9,46 @@ why = [json.loads(l) for l in open(os.path.join(X, "why-log.jsonl"))]
 by_hash = {r.get("hash"): r for r in why}
 receipt = {r["queued"]: by_hash.get(r.get("prev")) for r in why if r.get("argv") == ["receipt"] and r.get("queued")}
 
+# Fallback for parents (ported from packets04.py): target_seen is often x/inbox.json, which is
+# overwritten in place, so also index every saved capture in x/done by tweet id.
+def result_of(d):
+    r = d.get("result")
+    if isinstance(r, str):
+        try:
+            return json.loads(r)
+        except ValueError:
+            try:
+                return ast.literal_eval(r)
+            except (ValueError, SyntaxError):
+                return None
+    return r
+
+captures = {}  # any tweet id -> {done file name: text}
+for f in sorted(glob.glob(os.path.join(X, "done", "*.json"))):
+    name = os.path.basename(f)
+    kind = name.split("-")[1] if "-" in name else ""
+    if kind not in ("reply", "post", "search", "user", "thread", "mentions", "mine", "my_replies", "profile", "quote"):
+        continue
+    try:
+        r = result_of(json.load(open(f)))
+    except (OSError, ValueError):
+        continue
+    for it in (r.get("items") or []) if isinstance(r, dict) else []:
+        if isinstance(it, dict) and it.get("id") and it.get("text"):
+            captures.setdefault(str(it["id"]), {})[name] = it["text"]
+
 def parent_text(w, tid):
     seen = (w or {}).get("target_seen")
     if seen:
         try:
             for it in (json.load(open(os.path.join(X, seen))).get("result") or {}).get("items") or []:
-                if str(it.get("id")) == str(tid):
+                if str(it.get("id")) == str(tid) and it.get("text"):
                     return it.get("text")
         except (OSError, ValueError):
             pass
+    caps = captures.get(str(tid)) or {}
+    if caps:
+        return max(caps.values(), key=len)  # longest capture: guards against truncated search text
     return None  # labeller opens the parent itself; noted in the packet
 
 def source_text(w):
