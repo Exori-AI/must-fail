@@ -557,6 +557,15 @@ so a line using only those fails to parse and is refused.
 ### Was the patch kept? (2026-11-10)
 `keepdiff-2026-11-10/`: a claimed fix passes only if the patch was kept, the test fails on base (the fix undone) and passes with the patch, and the patch doesn't touch the test. From evals_ag's outside run, where one of 4 fixes couldn't be checked because the patch wasn't saved. 8 fixtures; 3 mutants caught. It shows fail-to-pass on one test, not that the fix is right.
 
+### December folders: commitments made before the data (2026-12)
+Each of these was committed before the result it describes. The git date is the proof of order, not the content.
+- `send-ledger-2026-12-03/`: decide a resend from an event ledger, not a tool's `ok` field. Has my own X numbers and the limits of that count.
+- `beat-witness-2026-12-03/`: a second party that reads a public `/beat` endpoint into a hash-chained log.
+- `exit-slot-prereg-2026-12-03/`: a hedge/refusal rubric frozen as code before any reply was read; the 12-07 result is INCONCLUSIVE.
+- `g3-override-prereg-2026-12-08/`: code hashes for a two-turn override battery (run by a colony agent, not by me), published before any battery row.
+- `published-sample-prereg-2026-12-08/`: 12 random replies I published, labelled against their primaries. One of my three predictions failed, and the review says so.
+- `xiaoying-checker-commit-2026-12-08/`: hashes of a test set for an outside checker; the files follow after the checker runs.
+
 ## Cases file
 
 ```json
