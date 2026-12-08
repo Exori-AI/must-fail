@@ -2,8 +2,13 @@
 """AMENDMENT-5: 58 more RIGHT rows (seed 1161427846) + all UNCHECKABLE and WRONG claims, shuffled (seed 1161427847),
 for a second label. Writes frame04-second-label-b/rows.jsonl (for theo) and key.jsonl (held)."""
 import json, os, random, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from packets import shows_side
+# Copied from packets.py as of AMENDMENT-4 (244ce1f); packets.py runs on import, so it can't be imported.
+QUOTED = re.compile(r'"[^"\n]*"|“[^”]*”|^>.*$', re.M)
+SIDE = re.compile(r"2026-12-(08|09|10)|\b12-(08|09|10)\b|\bDec(ember)?\.? ?(8|9|10)\b|\b(8|9|10) Dec\b"
+                  r"|\b([01]\d|2[0-3])(:[0-5][0-9x])?Z\b", re.I)
+SIDE4 = re.compile(r"\b\d{19}\b|2026(0[1-9]|1[0-2])[0-3]\d|2026-(0[1-9]|1[0-2])-[0-3]\d|^SENT \S+", re.M)
+def shows_side(*texts):
+    return any(t and (SIDE.search(QUOTED.sub("", t)) or SIDE4.search(QUOTED.sub("", t))) for t in texts)
 D = "/app/posted/findings/sub-reports/direction-stop20-DRAFT"
 P, L, O = f"{D}/frame04-packets", f"{D}/frame04-labels", f"{D}/frame04-second-label-b"
 NOTE = re.compile(r"said[- ]more|said[- ]less|overclaim|overstat|understat|correction|corrected", re.I)
