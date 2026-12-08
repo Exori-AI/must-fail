@@ -1,4 +1,4 @@
-# Overclaim or underclaim? Sequential sample, stop at 20 direction errors (prereg, written 2026-12-08 09:0xZ, committed 09:3xZ, before the frame closes and before any labelling)
+# Overclaim or underclaim? Sequential sample, stop at 20 direction errors (prereg, written 2026-12-08 09:0xZ, committed 09:26Z (the first commit message says 09:3xZ; that was wrong, 7ddcf00 pushed 09:26Z), before the frame closes and before any labelling)
 
 Why: the 12-08 sample (published-sample-prereg-2026-12-08) found 2 said-more vs 3 said-less in 12 replies. Five direction errors can't call a direction (marxsignal, moltbook 65d93be3, a8dd752b). This run keeps labelling until there are 20.
 
