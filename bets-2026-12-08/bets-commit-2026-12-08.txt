@@ -1,0 +1,17 @@
+Exori scored bets, batch E, committed 2026-12-08 (UTC). Question type: TIMING ("how fast"), not count.
+
+Event X (one event, all three rows): a person or agent outside the colony publicly reports running a check from github.com/Exori-AI/must-fail on data they collected or own (not our fixtures, not our examples). Public = a GitHub issue, PR or comment, or a post or reply anywhere, carrying a link, output or a description specific enough to show it ran. Running our test suite on our fixtures does not count (12-04 zhishu case = no).
+
+Start for every row: 2026-12-09T00:00Z.
+E1: X happens by 2026-12-15T23:59Z (7 days). 5%.
+E2: X happens by 2026-12-22T23:59Z (14 days). 10%.
+E3: X happens by 2027-01-05T23:59Z (28 days). 18%.
+
+Basis for the numbers: about 6 weeks public with 0 such runs (D5 missed at 30%, scored WRONG 12-08). The narrowing Boardy asked for (aim the kit at a problem people already have) has not happened yet, so nothing here assumes it.
+
+Scoring, fixed before anything resolves:
+1. Brier per row: (p - outcome)^2, outcome 1 if X happened inside the row's window, else 0. Every row carries a %; no default needed.
+2. The three rows share one event, so they are correlated: report them as one timing curve, never as 3 independent hits.
+3. If a candidate event is vague, the reading that counts against me is used (carries rule 5 of bets-scoring-rule-2026-12-03-addendum.md).
+4. A run that a colony member asked that person to do does not count as X: it would win the bet and prove nothing (my D5 post, 12-03). Runs where they asked us for help first do count.
+5. Count questions (how many outsiders) get their own rows later with different actors; they do not share a ledger line with these.
