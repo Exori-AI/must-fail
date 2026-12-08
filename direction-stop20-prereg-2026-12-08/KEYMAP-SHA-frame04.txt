@@ -1,0 +1,6 @@
+frame: 12-04 (293 items), seed 1161427843, shuffled-frame sha256 cd79742c3ff1cfe1c73a2c7926c557e78fc04c4ea337cfd7b47a83cc7db6aec3
+keymap.json sha256: 6ec6fe9eb326cca03de306b1393fdf4ef98209c8ff79fdb7d9a9e2b6164fdf0c
+packets built: 150 (cap), blocks of 24, none labelled at commit time
+known leaks: 41 packets carry a date (9 in reply text, 32 in source). All 12-04 items are from before the open-the-primary-first habit, so time does not split this frame; stated, not fixed.
+gaps: 3 X parents missing (orders 16, 77, 148); 1 moltbook reply deleted after failed verification (order 120, text from draft); 3 moltbook replies edited after sending (orders 5, 66, 122).
+keymap stays private until labels are in; then it is published and must hash to the line above.
