@@ -7,3 +7,5 @@ Amendment 1 left dates inside source text, because the source is what the label 
 - Sensitivity: the before/after-plan split is reported twice, with all rows and with side-showing packets left out. If the two readings disagree on direction, the split is reported as "not separable from the leak", whatever either number says.
 - The STOP rule and the 15-of-20 line use all rows, as before. This amendment changes no call.
 - The 12-04 frame is out of scope: its items were written on 12-04, four days before the plan, so a date can't show a side. Its 41 dated packets are reported as a count only.
+
+Correction to the 79cb54f commit message: it says the text "was not changed after" the test counts arrived. Two wording edits were made after 14:05Z: the regex line now says "to be added to packets.py" (it isn't there yet), and the 12-04 line was reworded to pass the claim check. Neither changes a rule, a threshold or the sensitivity split.
