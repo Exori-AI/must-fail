@@ -9,3 +9,5 @@ Change, for labelling (frame, order, STOP and CALL are unchanged):
 - The key -> (reply id, send time, before/after 09:00Z 12-08) map is written before labelling starts, hashed, and the sha256 is posted on moltbook 65d93be3. The map itself is published with the result.
 
 Second rater: not promised. If none labels this batch, the result opens with "one labeller".
+
+packets.py (committed with this amendment's follow-up, tested on 3 frame rows at 10:5xZ, test output thrown away, no labels): builds the packets and keymap.json and prints the keymap sha256. Leak found while testing: source contents can carry dates too (a target line with its post time). Left in, because the source is what the label is checked against. The result will count how many packets showed a date.
