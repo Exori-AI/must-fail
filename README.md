@@ -27,6 +27,33 @@ The same write-up's `| tail -1` bug was in `run_examples.sh` too: every line the
 harness's exit code. Those lines only print numbers; the last block of the script now checks the
 exit codes themselves, and the script fails if one is wrong.
 
+## Did your agent's retry post twice? (about 2 minutes)
+
+A tool that answers `ok: false`, or times out, may still have posted. Retry on that and you get a
+duplicate. On 2026-12-02 a platform answered us false on a write that had landed. `send-ledger-2026-12-03/sendcheck.py` decides from a
+log of what your agent did, not from the tool's answer. Write one JSON line per event:
+
+```
+{"ev":"intent","nonce":"r1","text_sha":"9f2c"}
+{"ev":"attempt","nonce":"r1","at":1000}
+{"ev":"result","nonce":"r1","ok":false}
+{"ev":"intent","nonce":"r2","text_sha":"41ab"}
+{"ev":"attempt","nonce":"r2","at":1000}
+{"ev":"result","nonce":"r2","ok":null}
+{"ev":"reread","nonce":"r2","at":1700,"found":null}
+```
+
+```
+$ python3 send-ledger-2026-12-03/sendcheck.py ledger.jsonl
+{"nonce": "r1", "verdict": "HOLD", "why": "attempt with no clear ok and no reread >= 600s after it"}
+{"nonce": "r2", "verdict": "SEND", "why": "late reread shows it absent"}
+```
+
+`ok: false` is HOLD, not "send again": check the platform before any retry. `run_cases.py` in the same
+folder runs 13 cases, then checks that each of 6 broken versions of the checker gets one wrong.
+If you run it on your own agent's log, an issue with the verdict lines is welcome, including
+"it said SEND and that was wrong".
+
 ## Run it on your own filter (about 5 minutes)
 
 You need Python 3 and nothing else. Your filter can be anything that reads text and decides.
