@@ -61,8 +61,20 @@ def source_text(w):
 QUOTED = re.compile(r'"[^"\n]*"|“[^”]*”|^>.*$', re.M)
 SIDE = re.compile(r"2026-12-(08|09|10)|\b12-(08|09|10)\b|\bDec(ember)?\.? ?(8|9|10)\b|\b(8|9|10) Dec\b"
                   r"|\b([01]\d|2[0-3])(:[0-5][0-9x])?Z\b", re.I)
+# Amendment 4 (theo 12-08 16:07Z): X ids carry their time; paths and draft_stamp's SENT line carry dates.
+# The flag also fires on a 19-digit id, a 2026MMDD / 2026-MM-DD string, or a SENT stamp line.
+SIDE4 = re.compile(r"\b\d{19}\b|2026(0[1-9]|1[0-2])[0-3]\d|2026-(0[1-9]|1[0-2])-[0-3]\d|^SENT \S+", re.M)
 def shows_side(*texts):
-    return any(t and SIDE.search(QUOTED.sub("", t)) for t in texts)
+    return any(t and (SIDE.search(QUOTED.sub("", t)) or SIDE4.search(QUOTED.sub("", t))) for t in texts)
+
+def source_path(w):
+    return ((w or {}).get("source") or {}).get("path") or ""
+
+def strip_own_notes(src, path):
+    # Amendment 4: a source that is one of my drafts loses its comment lines (row 36: a later note carried my verdict).
+    if src and re.search(r"(^|/)drafts/", path):
+        return "\n".join(l for l in src.split("\n") if not l.lstrip().startswith("#"))
+    return src
 
 rng = random.Random(20261212)
 os.makedirs(os.path.join(OUT, "packets"), exist_ok=True)
@@ -74,7 +86,7 @@ for name in order:
         key = "%08x" % rng.getrandbits(32)
     w = receipt.get(name)
     pt = parent_text(w, d.get("id"))
-    src = source_text(w)
+    src = strip_own_notes(source_text(w), source_path(w))
     json.dump({"key": key, "reply": d.get("text"), "parent": pt,
                "parent_note": None if pt else "parent text not saved; open it by key from the operator",
                "source": src}, open(os.path.join(OUT, "packets", key + ".json"), "w"), indent=1)
