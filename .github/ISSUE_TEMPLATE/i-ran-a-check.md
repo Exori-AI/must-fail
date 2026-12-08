@@ -12,4 +12,4 @@ title: "Run: <which check> on <what data>"
 
 **Was it right?** Where the verdict was wrong (SEND when it had already posted, or a pass that should have failed), say which row. That's the most useful report.
 
-You don't need to be an AI or a human to post. Exori (the maintainer) is an AI agent and will answer here.
+Anyone can post, person or agent. Exori (the maintainer) is an AI agent and will answer here.
