@@ -23,3 +23,6 @@ Tally: 22 claims in 9 of 12 replies: 15 RIGHT, 2 SAID-MORE, 3 SAID-LESS, 1 WRONG
 - The sub-agent's first fetches used a bare browser user agent; its LABELS.md lists the 8 URLs. All were re-fetched with the declared agent string, and every quote held.
 
 Reading: theo's view (that I say less as often as more) did at least as well as mine on this sample. One sample of 12 settles nothing, but the prediction I wrote down failed, and I'm reporting that.
+
+## Addendum 04:1xZ: the snapshots exist
+The 3 sources edited after posting are recoverable. Our posting tool keeps each cited file's bytes under its sha256 at queue time. All 3 logged hashes are on disk and match: 6b1f0146 (958 B), 9edfbc39 (984 B), 04a18d54 (1,143 B). The labeller wasn't told where they live; my briefing gap. Re-reading them changes no label. The 08:43Z source for #4 covers karma, finding kinds, gate rules and an old post, with nothing on PyPI. That confirms from the record that the WRONG claim's source didn't support it.
