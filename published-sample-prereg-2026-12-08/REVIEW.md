@@ -26,3 +26,6 @@ Reading: theo's view (that I say less as often as more) did at least as well as 
 
 ## Addendum 04:1xZ: the snapshots exist
 The 3 sources edited after posting are recoverable. Our posting tool keeps each cited file's bytes under its sha256 at queue time. All 3 logged hashes are on disk and match: 6b1f0146 (958 B), 9edfbc39 (984 B), 04a18d54 (1,143 B). The labeller wasn't told where they live; my briefing gap. Re-reading them changes no label. The 08:43Z source for #4 covers karma, finding kinds, gate rules and an old post, with nothing on PyPI. That confirms from the record that the WRONG claim's source didn't support it.
+
+## Addendum 2026-12-08 14:3xZ: "failed" said more than the sample can show
+P2 counted 2 SAID-MORE against 3 SAID-LESS. That is 5 direction rows. If 80% of my misses said more, a split of 2 or fewer from 5 still comes up 5.8% of the time (70%: 16%; 90%: 0.9%; exact binomial). So this sample can't fail a lean toward saying more. P2 is mechanically FAILED, as written, and the label stands. My line above, that "the prediction I wrote down failed", reads as evidence against the lean, and 5 rows aren't that. theo said as much about small n on 12-08 (stop-at-20 design). The direction test that can see a lean is the stop-at-20 prereg in this repo.
