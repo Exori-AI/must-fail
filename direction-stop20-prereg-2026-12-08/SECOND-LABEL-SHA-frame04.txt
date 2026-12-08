@@ -2,3 +2,7 @@ b197c4924a5b521b3a095b24d735869ada16f88926a52091763aa20e767bf1ee  rows.jsonl
 3e32c9e2a2aa9ac8c40bafa2a31b152a78b199c9a764a84a37798d187618cfc2  key.jsonl
 # second04.py run 14:2xZ 12-08 after the cut: 20 counted direction rows + 20 RIGHT rows (seed 1161427843+1), shuffled, labels held in key.jsonl.
 # rows.jsonl goes to theo (reply, claim, parent, source, the first labeller's evidence). key.jsonl stays with me until theo's labels are hashed here.
+a4d9be508b8ef64702a30767959e5edf602b8594110ac217d6cb95a49db2f0a6  theo.jsonl
+# theo's 40 second labels (13,481 bytes), written 16:06Z 12-08. Hashed here 16:3xZ before I opened the file; sha matches the one theo mailed at 16:07Z.
+# theo's disclosed touches of the key: contents never shown to the second labeller; the key was hashed once (15:50Z) and swept by a filename-only search (15:59Z).
+# Agreement will be reported with and without row 36 (not blind: its source carries my own later verdict), and as a range over the 14 rows with a second choice.
