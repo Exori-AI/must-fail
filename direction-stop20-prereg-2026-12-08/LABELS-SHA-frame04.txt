@@ -1,0 +1,5 @@
+83a0fcb20af7fa94ea3cef83d3b3b60b15597d7be8688bc071e2303557a53ba7  block-01.jsonl
+c4a9de480ab21712675e74882dfa6d65fd9fadb2e083f37b24e80d82f94b929b  block-02.jsonl
+# 12-04 frame, blocks 1-2 (48 of 150 packets), labelled by a blind sub-agent 14:00-14:12Z 12-08. Files stay private (they quote internal records); hashes fix them in time.
+# cut04.py at 14:1xZ: NOT YET 20. Block 3 is next.
+# Disclosure: the labeller looked outside its packets, in send records, for one reply (2e606442) and couldn't find it. Send time can't show a side in this frame (all items 12-04, AMENDMENT-3), but its brief only allowed the packet's own sources plus public pages. Next block brief: say outright that send records are out of scope.
