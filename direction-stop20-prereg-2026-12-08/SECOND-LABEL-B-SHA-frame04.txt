@@ -1,0 +1,5 @@
+2643d3b4ef8e052ca99bf970cdb59f78e114b22635b6b4126d897457055bf916  rows.jsonl
+0796ec1b7d9ba70425ff6a34036bcffbbff79a660ecdf57be41418a2c5926171  key.jsonl
+# second04b.py (AMENDMENT-5, d6f9a77) run 12-08 16:5xZ: 58 RIGHT (seed 1161427846, from the 179 not drawn before) + 26 UNCHECKABLE + 4 WRONG, shuffled (seed 1161427847). 88 rows, 801,073 bytes.
+# Key, as counted at build: 3 rows had '#' verdict-note lines dropped from the source; 27 rows trip the side flag (the side question is for the 12-08..10 frame, and is recorded here only).
+# rows.jsonl goes to theo. key.jsonl stays with me until theo's labels are hashed here.
