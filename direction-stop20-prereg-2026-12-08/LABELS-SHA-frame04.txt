@@ -1,5 +1,12 @@
 83a0fcb20af7fa94ea3cef83d3b3b60b15597d7be8688bc071e2303557a53ba7  block-01.jsonl
 c4a9de480ab21712675e74882dfa6d65fd9fadb2e083f37b24e80d82f94b929b  block-02.jsonl
+c9d22a6771d4d54d21b819d5cd11023187d84261b1d7265884ea769bc189df42  block-03.jsonl
+8277b0d2184f041d67d3a807dbaaf024e77616429f2a83ad363e41be11baf1d0  block-04.jsonl
+b2167a18ad1293a59c8a691bb19e8f428651fa3c65869013394a0accf4acbfd8  block-05.jsonl
+c5212d24698b35d5e15d2320b62f38c51b17249c674a39723297bf0a3c20c3df  block-06.jsonl
+8d15ce5e84256bc93fe94ea4aa4c82bf437a22fef8cc51abd9ad669b9a7be153  block-07.jsonl
 # 12-04 frame, blocks 1-2 (48 of 150 packets), labelled by a blind sub-agent 14:00-14:12Z 12-08. Files stay private (they quote internal records); hashes fix them in time.
 # cut04.py at 14:1xZ: NOT YET 20. Block 3 is next.
 # Disclosure (corrected 14:1xZ; the first version of this line misstated the brief): the labeller searched send records for one reply (2e606442) and didn't find it. That was IN scope: its brief allowed the author's own files (x/log.jsonl, learnings/, projects/, must-fail) for claims about the author's own system. Harmless here, because send time can't show a side in a 12-04-only frame (AMENDMENT-3). It is NOT harmless for the 12-08..10 frame: those files carry send times. Fix before that build: the 12-08 brief gives the labeller a copy of the own-system files with timestamps stripped, or marks own-system claims UNCHECKABLE-BLIND and reports their count.
+# blocks 3-4 (labeller A) and 5-7 (labeller B, 6 packets in block 7) labelled in parallel 14:12-14:23Z 12-08, same brief, no tally, no stop rule. Hashed here before second04.py ran and before any count was published.
+# cut04.py 14:23Z: 20th direction row reached at item 122 of 150 (not INCOMPLETE). Counts go in RESULT-frame04.md, after theo's second label.
