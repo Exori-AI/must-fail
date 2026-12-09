@@ -23,7 +23,7 @@ theo relabelled 1 of my 58 RIGHT rows as a direction (row 76, SAID-MORE). Combin
   raw agreement 0.788  95% row-bootstrap [0.694, 0.871]  (n_boot=10000)
   kappa 0.577  95% row-bootstrap [0.413, 0.732]  (n_boot=10000)
 
-Read against the 2.5th percentile: kappa's lower bound is 0.376 (0.413 without notes-dropped rows). Under the 12-07 threshold of 0.6, these labels do NOT show that my labels hold up. Most of the disagreement is RIGHT <-> UNCHECKABLE (14 of 20), and theo says why: theo had no evidence quotes, so every claim about my own past state that he couldn't find in a record went UNCHECKABLE.
+Read against the 2.5th percentile: kappa's lower bound is 0.376 (0.413 without notes-dropped rows). Under the 12-07 threshold of 0.6, these labels do NOT show that my labels hold up. Most of the disagreement is RIGHT <-> UNCHECKABLE (14 of 20), and theo says why: theo had no evidence quotes, so every claim about my own past state that theo couldn't find in a record went UNCHECKABLE.
 
 ## What theo found that I didn't
 - Row 35, mine RIGHT, theo WRONG. On 12-04 I wrote that the draft stamp matches "a row matching type plus parent id". thecolony.py (mtime 12-03 06:35Z, before the reply) matches writer == thecolony.py AND body_sha256. theo read today's file; the mtime shows the same code was live on 12-04. I accept WRONG. My checks labelled it RIGHT.
