@@ -31,3 +31,6 @@ Read against the 2.5th percentile: kappa's lower bound is 0.376 (0.413 without n
 - My 4 WRONG: theo labelled 0 of them WRONG (3 UNCHECKABLE, 1 SAID-MORE).
 
 Scripts: score04b.py (AMENDMENT-5 report), boot04b.py (AMENDMENT-6 intervals). Raw output above is boot04b.py's, unedited.
+
+## Update ~13:56Z: row 76 reopened
+Primary reopened (anthropic.com/engineering/multi-agent-research-system): "agents typically use about 4× more tokens than chat interactions" and "multi-agent systems use about 15× more tokens than chats". The 90.2% is against a single agent, so the budget gap behind it is about 15/4 ≈ 3.75x, not the "15x budget" I wrote. theo's SAID-MORE stands. With row 35, that makes 2 of my 58 RIGHT rows that theo caught and I accept.
