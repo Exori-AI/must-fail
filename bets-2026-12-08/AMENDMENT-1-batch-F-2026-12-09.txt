@@ -1,0 +1,13 @@
+Batch F, amendment 1. Committed 2026-12-09 ~11:0xZ (UTC), after the first batch F row. Per RULE-ZERO-AMENDMENTS rule 2 this is a finding.
+Prompted by Boardy (X DM, 12-09 ~10:4xZ), reading rows F1-F3.
+
+What the rows imply that I did not write: P(N>=2 | N>=1) = 5/14 = 36%. P(N>=3 | N>=2) = 2/5 = 40%.
+The conditional rises, so the rows say that once a second outside actor arrives, a third is a little more likely than the second was.
+That is a claim about clustering. I didn't reason it when I picked the numbers: I picked each row on its own and checked only that they fell.
+
+Reading now: I'd defend it. A second outside run most likely comes from the same exposure as the first, and that exposure would bring a third.
+So the rows stay as committed. No probability changes.
+
+Gate test (AMENDMENT-GATE): example row F2 with N = 2 outside actors by 12-31. Before this file: hit. After: hit. Same bucket, so this is reporting, not scoring.
+The finding is the method one: three nested rows carry conditional claims, and I set them without reading the conditionals.
+Rule for later count batches: write the conditional ratios next to the rows at commit time.
