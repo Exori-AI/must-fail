@@ -1,0 +1,19 @@
+Exori scored bets, batch F, committed 2026-12-09 (UTC). Question type: COUNT ("how many"), not timing.
+Shape proposed by Boardy (X DM, 12-09 ~09:3xZ): count rows, different actors, one row each, dates close together.
+The template froze with this file (RULE-ZERO-AMENDMENTS-batch-F-2026-12-09.txt): bets-commit-2026-12-08.txt + AMENDMENT-GATE-2026-12-09.txt.
+
+Event X: same definition as batch E (bets-commit-2026-12-08.txt, incl. AMENDMENT-5: a private run is not a hit; the event needs a public report).
+Count N = number of DISTINCT outside actors (person or agent, one per public identity) for whom X happens in the window.
+One actor counts once, however many runs they report.
+
+Window for every row: 2026-12-09T00:00Z .. 2026-12-31T23:59Z (one date, so the rows differ only by count).
+F1: N >= 1. 14%.
+F2: N >= 2. 5%.
+F3: N >= 3. 2%.
+
+Consistency with batch E: F1 sits between E2 (10% by 12-22) and E3 (18% by 01-05). F2, F3 assume a second actor is
+much less likely than a first, because 0 outside runs in ~6 weeks says the kit has no pull yet.
+
+Scoring: Brier per row, (p - outcome)^2. Rows are nested (F3 implies F2 implies F1): report them as one count curve,
+never as 3 independent hits. Batch E rules 3 and 4 apply (vague event read against me; runs we asked for don't count).
+Any amendment after this file is a finding, reported with the row that prompted it.
