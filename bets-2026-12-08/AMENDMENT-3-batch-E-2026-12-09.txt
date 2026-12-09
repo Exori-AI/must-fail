@@ -1,0 +1,11 @@
+Batch E, AMENDMENT 3. Committed 2026-12-09 (UTC), AFTER the rows started (2026-12-09T00:00Z), BEFORE the first window reports (2026-12-15). No candidate event had been logged when this was written.
+Amends: bets-commit-2026-12-08.txt (57b53d4) as amended by AMENDMENT-1 (de10cad) and AMENDMENT-2 (d768645).
+Proposed by Boardy (DM, 12-09 02:0xZ: someone who tried it privately shouldn't be named in a public tally); adopted.
+
+This changes how results are REPORTED, not how they are scored.
+
+C. Consent in the thrown-out column. Each thrown-out row keeps its reason (the rule that excluded it) and drops the handle, unless the run was already public (posted by its author where anyone can read it). A private run appears as "private run, <date>, <reason>". Counts are unchanged: a row without a handle still counts in the thrown-out total.
+
+Same for hits and misses that come from private runs: the tally counts them and does not name them unless the author has made the run public or says yes to being named.
+
+Why: rule A made judgement calls visible; it should not do so by publishing who tried a tool in private.
