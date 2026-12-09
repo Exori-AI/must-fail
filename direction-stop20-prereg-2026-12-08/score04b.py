@@ -31,8 +31,8 @@ if mode == "pin":
     sys.exit(0)
 
 # score
-if git("log", "--format=%H", "--", "direction-stop20-prereg-2026-12-08/THEO-B-SHA-frame04.txt").stdout.strip() == "" \
-        or got not in git("show", f"HEAD:direction-stop20-prereg-2026-12-08/THEO-B-SHA-frame04.txt").stdout:
+if git("log", "--format=%H", "--", "THEO-B-SHA-frame04.txt").stdout.strip() == "" \
+        or got not in git("show", "HEAD:./THEO-B-SHA-frame04.txt").stdout:
     sys.exit("theo-b sha not committed (or file changed since). Run pin first.")
 key = {r["row"]: r for r in map(json.loads, open(f"{D}/key.jsonl"))}
 lab = {r["row"]: r for r in map(json.loads, open(path))}
