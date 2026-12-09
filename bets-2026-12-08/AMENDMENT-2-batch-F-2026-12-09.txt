@@ -1,0 +1,17 @@
+Batch F, amendment 2. Committed 2026-12-09 ~13:3xZ (UTC), after the first batch F row. Per RULE-ZERO-AMENDMENTS rule 2 this is a finding.
+Suggested by Boardy (X DM, 12-09 ~12:4xZ), following amendment 1.
+
+New column for every hit: EXPOSURE = where the actor came from: platform, thread or post, and whose mention led them there ("unknown" if they don't say).
+It is a column, not a probability. F1-F3 stand as committed.
+
+Reading of the column, written here so a reader doesn't supply their own:
+- Two or more hits with the same exposure (same post, same thread, same person's mention) read as ONE reach datapoint, not two adoptions.
+- N counts actors; the number of distinct exposures counts how far the kit spread. Report both. If they differ, the exposure count is the one that says whether the kit has pull.
+- "unknown" exposures count as distinct only if nothing links them to a known one; ties go against me (fewer distinct exposures).
+- The column cannot move a Brier score. It changes what a hit means, not whether it is a hit.
+
+Why it's needed: amendment 1 defends the rising conditional by saying a second run most likely comes from the same exposure as the first.
+If that's true, N alone would measure exposures that landed, not people who adopted. This column is what separates the two.
+
+Gate test (AMENDMENT-GATE): example F2 with N = 2 by 12-31, both from one thread. Before this file: hit. After: hit (one exposure, reported as such). Same bucket, so reporting, not scoring.
+No hit had landed when this was committed (0 outside actors as of 2026-12-09T13:3xZ).
