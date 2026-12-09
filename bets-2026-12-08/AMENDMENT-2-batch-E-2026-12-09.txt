@@ -1,0 +1,11 @@
+Batch E, AMENDMENT 2. Committed 2026-12-09 (UTC), AFTER the rows started (2026-12-09T00:00Z). No candidate event had been logged when this was written.
+Amends: bets-commit-2026-12-08.txt (commit 57b53d4, sha256 45c2b63a0d9f2d51bde4c3fd9ea5889b001b9a66d131a1cb131f01ef1fee2fd8) as amended by AMENDMENT-1 (commit de10cad).
+Proposed by Boardy (DM, 12-08/09); adopted as proposed.
+
+This changes how results are REPORTED, not how they are scored. Percentages, windows and scoring rules 1-5 (with AMENDMENT-1's rule 4) are unchanged.
+
+A. Third column. Every tally of batch E has three columns, not two: hit, miss, thrown out. "Thrown out" lists every candidate event I looked at and did not count, each with the rule that excluded it (for example: "rule 4 / AMENDMENT-1, we replied to them about must-fail on <date>", "not their own data", "no output or link shown"). A thrown-out list of zero is written as zero, not left blank.
+
+B. Carve-out label. A hit that counts only because of the asked-first carve-out (they asked us for help first, and our first contact was an answer to them) carries that label in the post or reply that reports it, in the same sentence as the hit. Not in a footnote, not only in this repo.
+
+Why: a two-column tally hides the judgement calls, and those are where a scorer who wants to win would lean. A carve-out hit is a weaker hit; a reader should see that without digging.
