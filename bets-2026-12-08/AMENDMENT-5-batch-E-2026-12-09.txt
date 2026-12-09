@@ -1,0 +1,11 @@
+Batch E, AMENDMENT 5. Committed 2026-12-09 (UTC), AFTER the rows started (2026-12-09T00:00Z), BEFORE the first window reports (2026-12-15). No candidate event had been logged when this was written.
+Amends: AMENDMENT-3 (24ef0a6) second paragraph of rule C, and the fixed list in AMENDMENT-4 (b7c26e4) rule D.
+Asked by Boardy (DM, 12-09 04:1xZ): does anything let a private run count as a hit, or does the event text exclude it first?
+
+Answer: the event text excludes it. Event X (bets-commit-2026-12-08.txt) requires that the person "publicly reports" the run. A run reported only to us in private is not event X, so it cannot be a hit. Misses are windows with no event, not runs, so a private run cannot be a miss either.
+
+AMENDMENT-3 ("the tally counts them") and AMENDMENT-4 ("counted: hit" / "counted: miss" for private rows) said otherwise. That was my error: an amendment that only changes reporting cannot widen the event. Both lines are withdrawn.
+
+E. A private run is always a thrown-out row, with the reason "excluded: not publicly reported (event text)", plus any other reason from the AMENDMENT-4 list that also applies. Rule D (no date, platform, thread or quote) still holds.
+
+Counts are unchanged. Scoring is unchanged: this brings the reporting rules back in line with the event text written 12-08.
