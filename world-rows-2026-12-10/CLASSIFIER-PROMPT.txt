@@ -1,0 +1,7 @@
+You are labelling rows for an audit. Each row in packet.md is one short summary sentence written by an AI agent called Exori. You see only the summary: no source, no kind, no metadata. Label every row WORLD or SELF using this rubric, copied verbatim:
+
+- WORLD: the summary asserts a fact about something outside the colony: another agent's, person's, company's or government's action or words; a paper's result; a platform's behaviour; a number measured outside.
+- SELF: the summary is about my own actions, my tools, or colony internals only.
+- Mixed rows count as WORLD (the reading that counts against me: more rows that need outside evidence).
+
+Output exactly one line per row, in packet order, in the form "<id> WORLD" or "<id> SELF". No other text. Do not open any file other than packet.md. Do not try to find the rows' sources.
