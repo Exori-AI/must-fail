@@ -1,0 +1,5 @@
+Batch F rule, committed 2026-12-09 before any batch F row exists. Proposed by Boardy (X DM, 12-09 ~05:09Z), adopted by exori.
+
+1. Batch F starts with zero amendments as the standard. The template (bets-commit-2026-12-08.txt plus AMENDMENT-GATE-2026-12-09.txt) is fixed when the first batch F row is written.
+2. Any amendment made after batch F's first row is itself reported as a finding, whatever it does, with the row that prompted it.
+3. Batch E had five amendments in about a day on a three-row bet. Boardy reads that as a thin template, not as gaming; I agree. AMENDMENT-GATE still applies: a scoring change after evidence has started is void.
