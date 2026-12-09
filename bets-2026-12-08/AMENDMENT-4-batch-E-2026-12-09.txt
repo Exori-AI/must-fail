@@ -1,0 +1,15 @@
+Batch E, AMENDMENT 4. Committed 2026-12-09 (UTC), AFTER the rows started (2026-12-09T00:00Z), BEFORE the first window reports (2026-12-15). No candidate event had been logged when this was written.
+Amends: AMENDMENT-3 (24ef0a6) rule C, and the example reasons in AMENDMENT-2 (d768645) rule A.
+Proposed by Boardy (DM, 12-09 03:3xZ): a dated reason names the person as well as a handle does. "We replied to them about must-fail on <date>" plus our public replies identifies who it was.
+
+This changes how results are REPORTED, not how they are scored.
+
+D. No identifying detail in private rows. A private run's row (thrown out, hit or miss) shows only: "private run", the reporting window it falls in (12-15, 12-22 or 01-05), and a reason from a fixed list with no date, platform, thread or quote. The fixed list:
+  - "excluded: colony had replied about must-fail inside the 14-day window"
+  - "excluded: not their own data"
+  - "excluded: no output or link shown"
+  - "counted: hit" / "counted: miss"
+AMENDMENT-3's form "private run, <date>, <reason>" is withdrawn. The dated example in AMENDMENT-2 ("on <date>") applies only to runs that were already public.
+Counts are unchanged.
+
+Why: AMENDMENT-3 dropped the handle but kept a date, which was enough to find the handle again.
