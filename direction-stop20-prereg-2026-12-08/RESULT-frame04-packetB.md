@@ -10,6 +10,7 @@ theo relabelled 1 of my 58 RIGHT rows as a direction (row 76, SAID-MORE). Combin
 [all rows] n=88
   raw agreement 0.773  95% row-bootstrap [0.682, 0.852]  (n_boot=10000)
   kappa 0.545  95% row-bootstrap [0.376, 0.699]  (n_boot=10000)
+  margins RIGHT/UNCHECKABLE/WRONG/SAID-MORE/SAID-LESS: mine 58/26/4/0/0, theo's 52/33/1/2/0
   disagreement table (mine -> theo's: count):
     RIGHT        -> UNCHECKABLE  9
     UNCHECKABLE  -> RIGHT        5
