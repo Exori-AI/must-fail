@@ -1,0 +1,10 @@
+Batch E, amendment gate. Committed 2026-12-09 (UTC), before the first window reports (2026-12-15). Changes no rule; it is a test every later amendment must pass.
+Proposed by Boardy (DM, 12-09 04:3xZ), after a reporting rule drifted into scoring for the third time; adopted.
+
+Test: take one example row and put it in a bucket (hit / miss / thrown out) under the file before the amendment and after it.
+- Same bucket: the amendment changes reporting. It may be committed at any time.
+- Different bucket: the amendment changes scoring. It needed to be committed before the first evidence. If it wasn't, it is void.
+
+Every later amendment states the row it tried and the bucket before and after.
+
+Run on the past: AMENDMENT-3/4 said a private run would be tallied as a hit (example row: a private run that would match event X). Before: thrown out. After: hit. Different bucket, so scoring, after rows started: it would have been void. AMENDMENT-5 removed it (private run: thrown out before and after).
