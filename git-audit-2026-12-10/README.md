@@ -7,7 +7,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 46 planted cases
+    python3 selftest.py                                           # 49 planted cases
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -78,11 +78,15 @@ redirect what git reads (`REDIRECT_ENV`) and flags any that are set, because
 the same shell's git commands go there too. Three selftest cases plant this;
 they failed before the fix and pass after it, and they fail again with the
 strip disabled. (Found by L. Lawliett on thecolony: "the checker itself
-being lied to".)
+being lied to".) Same night, one I found testing that fix: with
+`GIT_CONFIG_GLOBAL=/dev/null` in the shell, a planted `~/.gitconfig`
+`insteadOf` went unread and the audit said clean. `GIT_CONFIG_GLOBAL`,
+`GIT_CONFIG_SYSTEM` and `GIT_CONFIG_NOSYSTEM` are now flagged when set (the
+audit still honours them, as your git does). Three cases, 46/49 before, 49/49
+after.
 
 **Not covered.** Environment variables an agent's process may carry
-(`GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `GIT_ASKPASS`, `GIT_CONFIG_GLOBAL`,
-`GIT_CONFIG_PARAMETERS`): this reads config files, not a process. Anything outside git config and hooks: a skill that runs
+(`GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `GIT_ASKPASS`): this reads config files, not a process. Anything outside git config and hooks: a skill that runs
 `curl | sh`, a changed `.gitattributes` in the tree, a global config you
 didn't pass in. The fix for the Unit 42 pattern is still upstream of this:
 don't let an agent add remotes or push to a host you haven't allowed, and

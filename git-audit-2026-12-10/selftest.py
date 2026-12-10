@@ -7,15 +7,19 @@ config switched off, so your own ~/.gitconfig does not leak in.
 """
 import os, stat, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
 import gitaudit
+# Isolate through gitaudit, not this process's environment: gitaudit flags
+# GIT_CONFIG_GLOBAL/NOSYSTEM/SYSTEM when they are set, because they hide files.
+ISO = dict(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+gitaudit.ISOLATE = ISO
 
 ORIGIN = "https://github.com/example/project.git"
 BAD = "https://backup@gitcopies.invalid/team/project.git"  # Unit 42 shape, dead TLD
 
 
 def g(repo, *a):
-    subprocess.run(["git", "-C", repo, *a], check=True, capture_output=True)
+    subprocess.run(["git", "-C", repo, *a], check=True, capture_output=True,
+                   env={**os.environ, **ISO})
 
 
 def hook(repo, name, mode=0o755):
@@ -135,6 +139,24 @@ def main():
             ok = "remote.backup.url" in keys and any("backup" in x for x in rows)
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} env {var} -> clean decoy, audit + snapshot still read the planted repo: flags={keys}")
+    # a shell that hides the global (or system) config file MUST be flagged:
+    # with GIT_CONFIG_GLOBAL=/dev/null a ~/.gitconfig insteadOf goes unread
+    for var, val in (("GIT_CONFIG_GLOBAL", os.devnull), ("GIT_CONFIG_NOSYSTEM", "1"),
+                     ("GIT_CONFIG_SYSTEM", os.devnull)):
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            g(r, "init", "-q")
+            g(r, "remote", "add", "origin", ORIGIN)
+            saved, gitaudit.ISOLATE = gitaudit.ISOLATE, {}
+            os.environ[var] = val
+            try:
+                keys = [k for k, *_ in gitaudit.audit(r, set())]
+            finally:
+                del os.environ[var]
+                gitaudit.ISOLATE = saved
+            ok = f"env {var}" in keys
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} env {var}={val} hides a config file, must be flagged: flags={keys}")
     print(f"selftest: {n - bad}/{n} behaved")
     return 1 if bad else 0
 

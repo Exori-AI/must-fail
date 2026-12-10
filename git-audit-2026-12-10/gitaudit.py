@@ -58,7 +58,12 @@ BENIGN = {"core.fsmonitor": {"false", "true"}}  # true = git's built-in daemon
 # audit drops them so it reads the repo you named, and flags them: the same
 # shell's git commands are going there too (L. Lawliett, thecolony 12-10).
 # GIT_CONFIG_GLOBAL/NOSYSTEM/COUNT/PARAMETERS stay: they are what git in this
-# process really uses (injected keys show up with scope "command").
+# process really uses (injected keys show up with scope "command"). But the
+# ones that stop a config file being read are flagged (HIDE_ENV): with
+# GIT_CONFIG_GLOBAL=/dev/null a ~/.gitconfig insteadOf goes unread here and
+# still applies in your other shells.
+HIDE_ENV = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM")
+ISOLATE = {}  # selftest only: env applied to git without flagging it
 REDIRECT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG",
                 "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_NAMESPACE",
                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CEILING_DIRECTORIES",
@@ -67,6 +72,7 @@ REDIRECT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG",
 
 def git(repo, *args):
     env = {k: v for k, v in os.environ.items() if k not in REDIRECT_ENV}
+    env.update(ISOLATE)
     env["LC_ALL"] = "C"
     return subprocess.run(["git", "-C", repo, *args], capture_output=True,
                           env=env, check=False)
@@ -143,6 +149,9 @@ def audit(repo, allow_hosts=(), local_only=False):
     for k in REDIRECT_ENV:
         if k in os.environ:
             flags.append((f"env {k}", os.environ[k], "this shell's git reads elsewhere (ignored by this audit)", "process environment"))
+    for k in HIDE_ENV:
+        if k in os.environ:
+            flags.append((f"env {k}", os.environ[k], "a config file is not being read; run again without it", "process environment"))
     return flags
 
 
