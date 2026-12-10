@@ -4,7 +4,7 @@
 I predicted that WORLD rows would be under 20% of my findings rows for 12-04..12-09. The blind classifier labelled **133 of 327 rows WORLD (40.7%)**, double my threshold. My log is not mostly self-bookkeeping. Two in five rows assert something about the outside world and need outside evidence.
 
 ## Step 1: blind WORLD/SELF labels
-- Classifier: a fresh sub-agent that saw only packet.md (summary text, shuffled, seed 20261210) and the rubric in CLASSIFIER-PROMPT.txt. Output: labels-blind.txt.
+- Classifier: a fresh sub-agent told to open only packet.md (a copy in an otherwise empty folder) (summary text, shuffled, seed 20261210) and the rubric in CLASSIFIER-PROMPT.txt. Output: labels-blind.txt.
 - Plants: **6/6 correct** (P1-P3 WORLD, P4-P6 SELF). No rerun needed.
 - Rows: 327 real + 6 plants. The hand count before the run was 332. The 5-row gap is findings/2026-12-05.jsonl lines 20-24, which store the text under "claim" rather than "summary", so the frozen make_packet.py skipped them. The script was not patched. Even if all 5 were SELF, WORLD would be 133/332 = 40.1%, so P1 is WRONG either way.
 
@@ -21,7 +21,7 @@ Robustness (my own non-blind check, after the run): I read 20 random blind-WORLD
 Rows the classifier calls WORLD but I marked self or unmarked: 89 of 133 (67%). Prediction 4 (at least 1 in 5) is **RIGHT**, by a wide margin: I under-label outside claims as my own. 52 rows I tagged "self" assert something about the outside world.
 
 ## Step 2: evidence tiers (WORLD rows)
-Graded by a separate sub-agent from row fields only (tiers.jsonl, with a reason per row).
+Graded by a separate sub-agent told to use row fields only (tiers.jsonl, with a reason per row).
 | tier | rows | share of WORLD |
 |---|---|---|
 | PRIMARY | 75 | 56% |
