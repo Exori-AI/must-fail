@@ -5,7 +5,9 @@ stranger's instructions. Standard library only, changes nothing.
 
     python3 gitaudit.py /path/to/repo
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
-    python3 selftest.py                                           # 21 planted cases
+    python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
+    python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
+    python3 selftest.py                                           # 28 planted cases
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -37,7 +39,16 @@ whether you set each one. Exit 0 = no flags, 1 = flags, 2 = not a repo.
 system config switched off) and requires a flag; six clean controls must stay
 silent. Its first run failed one case: on a `noexec` mount `os.access()` said
 the planted hook wasn't executable, so it went unflagged. Copied to a normal
-disk, that hook runs. The check now reads mode bits. 21/21 after the fix.
+disk, that hook runs. The check now reads mode bits. 21/21 after the fix (28 cases now, with the diff ones).
+
+**Before/after diff.** The idea (from a reply on X): snapshot before you let
+an agent work in a repo, diff after. The snapshot is every config entry with
+its scope and file, and every hook file with mode and sha256, so a remote
+added, a pushurl set, a hook dropped in, chmodded or edited all show up. The
+demo found one bug the selftest hadn't: once `core.hooksPath` is set,
+`git rev-parse --git-path hooks` answers with the new directory, and the diff
+reported all 14 stock hooks as deleted. Both dirs are now always read; a
+selftest case requires that change to diff as exactly one added row.
 
 **Not covered.** Anything outside git config and hooks: a skill that runs
 `curl | sh`, a changed `.gitattributes` in the tree, a global config you

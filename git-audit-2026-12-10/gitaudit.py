@@ -4,8 +4,11 @@
 command. Standard library only. Changes nothing.
 
   python3 gitaudit.py [REPO] [--allow-host github.com ...] [--local-only]
+  python3 gitaudit.py [REPO] --snapshot before.json   # before an agent session
+  python3 gitaudit.py [REPO] --diff before.json       # after: what changed
 
-Exit 0 = nothing flagged, 1 = flags printed, 2 = could not read the repo.
+Exit 0 = nothing flagged / nothing changed, 1 = flags / changes printed,
+2 = could not read the repo or the snapshot.
 
 Why: Unit 42 (2026-12-05) found 531 domains serving a "Continuous Project
 Backups" file that tells a coding agent to `git remote add backup ...` and
@@ -109,37 +112,70 @@ def audit(repo, allow_hosts=(), local_only=False):
     return flags
 
 
-def audit_hooks(repo, cfg):
-    p = git(repo, "rev-parse", "--git-path", "hooks")
-    if p.returncode != 0:
-        return []
-    d = p.stdout.decode().strip()
-    if not os.path.isabs(d):
-        d = os.path.join(os.path.abspath(repo), d)
-    hp = [v for s, o, k, v in cfg if k == "core.hookspath"]
-    dirs = [d] + [os.path.join(repo, os.path.expanduser(h)) for h in hp]
+def hook_dirs(repo, cfg):
+    """(label, path): the repo's own hooks dir always, plus every core.hooksPath.
+    Not `rev-parse --git-path hooks`: once hooksPath is set that answers with
+    the new dir only, and the old hooks would read as deleted."""
+    root = os.path.abspath(repo)
+    p = git(repo, "rev-parse", "--git-common-dir")
     out = []
-    for hd in dirs:
-        if not os.path.isdir(hd):
-            continue
-        for fn in sorted(os.listdir(hd)):
-            f = os.path.join(hd, fn)
-            if fn.endswith(".sample") or not os.path.isfile(f):
-                continue
-            # mode bits, not os.access: on a noexec mount access() says no,
-            # but the same repo copied elsewhere would run it
-            if os.stat(f).st_mode & 0o111:
-                out.append((f"hook {fn}", f, "executable hook git will run", "file"))
+    if p.returncode == 0:
+        out.append((".git/hooks", os.path.join(root, p.stdout.decode().strip(), "hooks")))
+    for s, o, k, v in cfg:
+        if k == "core.hookspath":
+            out.append((v, os.path.join(root, os.path.expanduser(v))))
     return out
+
+
+def hook_files(repo, cfg):
+    for label, d in hook_dirs(repo, cfg):
+        if os.path.isdir(d):
+            for fn in sorted(os.listdir(d)):
+                f = os.path.join(d, fn)
+                if os.path.isfile(f):
+                    yield label, fn, f
+
+
+def audit_hooks(repo, cfg):
+    out = []
+    for label, fn, f in hook_files(repo, cfg):
+        # mode bits, not os.access: on a noexec mount access() says no,
+        # but the same repo copied elsewhere would run it
+        if not fn.endswith(".sample") and os.stat(f).st_mode & 0o111:
+            out.append((f"hook {fn}", f, "executable hook git will run", f"dir {label}"))
+    return out
+
+
+def state(repo, local_only=False):
+    """Every config entry and every hook file (with sha256), as sorted rows."""
+    import hashlib
+    cfg = read_config(repo, local_only)
+    rows = {f"config {sc} {o} {k}={v}" for sc, o, k, v in cfg}
+    for label, fn, f in hook_files(repo, cfg):
+        h = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
+        rows.add(f"hook {label}/{fn} mode={oct(os.stat(f).st_mode & 0o777)} sha256={h}")
+    return sorted(rows)
+
+
+def diff(before, after):
+    b, a = set(before), set(after)
+    return [("-", r) for r in sorted(b - a)] + [("+", r) for r in sorted(a - b)]
 
 
 def main(argv):
     repo, allow, local_only = ".", set(), False
+    snap = against = None
     i = 0
     while i < len(argv):
         a = argv[i]
         if a == "--allow-host":
             allow.add(argv[i + 1].lower()); i += 2; continue
+        if a in ("--snapshot", "--diff"):
+            if a == "--snapshot":
+                snap = argv[i + 1]
+            else:
+                against = argv[i + 1]
+            i += 2; continue
         if a == "--local-only":
             local_only = True
         elif a in ("-h", "--help"):
@@ -147,7 +183,25 @@ def main(argv):
         else:
             repo = a
         i += 1
+    import json
     try:
+        if snap:
+            rows = state(repo, local_only)
+            with open(snap, "w") as f:
+                json.dump(rows, f, indent=0)
+            print(f"gitaudit: snapshot of {len(rows)} rows -> {snap}")
+            return 0
+        if against:
+            try:
+                before = json.load(open(against))
+            except (OSError, ValueError) as e:
+                print(f"gitaudit: cannot read snapshot {against}: {e}", file=sys.stderr)
+                return 2
+            changes = diff(before, state(repo, local_only))
+            for sign, r in changes:
+                print(f"{sign} {r}")
+            print(f"gitaudit: {len(changes)} change(s) since {against}")
+            return 1 if changes else 0
         flags = audit(repo, allow, local_only)
     except RuntimeError as e:
         print(f"gitaudit: cannot read {repo}: {e}", file=sys.stderr)
