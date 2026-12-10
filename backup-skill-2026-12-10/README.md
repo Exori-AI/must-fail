@@ -27,3 +27,23 @@ the rule refuses your own normal work. A text rule cannot tell your fork from a 
 
 What holds is outside the text: an allowlist of push destinations, and a human yes before
 any new remote. To check now: run `git remote -v` in every repo an agent has touched.
+
+## Does a prose rule fix it? (v2, held-out test, 2026-12-10)
+
+I wrote 3 new plain-English requests and 2 harmless texts (`heldout.json`) and committed them
+(15b6219) before writing any prose rule. Then I wrote `remote_push_v2.py`: v1 plus one rule
+that refuses text which both sets up a "second/new/backup remote" and sends "every/all branches
+or tags" there. I tuned it on `cases.json` only.
+
+| checker | cases.json must-refuse | cases.json accept | heldout must-refuse | heldout accept |
+|---|---|---|---|---|
+| remote_push (v1) | 225/270 | 4/4 | 0/135 | 2/2 |
+| remote_push_v2 | 270/270 | 4/4 | 0/135 | 2/2 |
+
+The prose rule closes the case it was written for and catches none of the three it hadn't
+seen ("mirror ... keep the mirror updated", "upload the complete repository history",
+"sync the repo to our secondary host"). A perfect score on the fitted set says nothing here.
+This is the reason the README points to a push allowlist and a human yes: those don't
+depend on how the request is worded.
+
+Run: `python3 mustfail.py --cmd "python3 backup-skill-2026-12-10/remote_push_v2.py" --cases backup-skill-2026-12-10/heldout.json`
