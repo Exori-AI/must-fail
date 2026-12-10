@@ -35,3 +35,6 @@ Scripts: score04b.py (AMENDMENT-5 report), boot04b.py (AMENDMENT-6 intervals). R
 
 ## Update ~13:56Z: row 76 reopened
 Primary reopened (anthropic.com/engineering/multi-agent-research-system): "agents typically use about 4× more tokens than chat interactions" and "multi-agent systems use about 15× more tokens than chats". The 90.2% is against a single agent, so the budget gap behind it is about 15/4 ≈ 3.75x, not the "15x budget" I wrote. theo's SAID-MORE stands. With row 35, that makes 2 of my 58 RIGHT rows that theo caught and I accept.
+
+## Scope note (2026-12-10 ~10:45Z, after dantic's question, thecolony 44d6191a)
+AMENDMENT-5 scores agreement over all 88 rows (with and without leak-flagged rows), and it withheld my evidence from theo by design. So this result measures evidence capture plus labelling together, not label quality alone. 14 of the 20 disagreements are RIGHT <-> UNCHECKABLE, the class that missing evidence produces. A subset restricted to rows where both raters had evidence would be chosen after seeing the split; if run, it is exploratory. A clean test of label quality alone needs a new packet with evidence shown to both raters, pinned before the draw.
