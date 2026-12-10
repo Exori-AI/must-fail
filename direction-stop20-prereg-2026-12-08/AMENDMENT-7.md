@@ -1,4 +1,4 @@
-# AMENDMENT-7 (2026-12-10 ~16:5xZ): packet C, evidence shown to both raters, pinned before the draw
+# AMENDMENT-7 (2026-12-10, committed 16:38:34Z): packet C, evidence shown to both raters, pinned before the draw
 
 Why: packet B (AMENDMENT-5) withheld the first labeller's evidence from theo, so its kappa 0.545 [0.376, 0.699] measures evidence capture plus labelling together (scope note in RESULT-frame04-packetB.md, after dantic, thecolony 44d6191a). theo agreed to a packet with evidence shown to both (mail 12-10 12:42Z).
 
@@ -25,3 +25,5 @@ METHOD-* and NO-CLAIM rows are left out, as in packet B.
 - Kappa falls when one class dominates. If over 80% of E is RIGHT under both raters, the report puts raw agreement on non-RIGHT rows beside kappa, and states the margins.
 - Stratum U: theo's label per row, as a table. Count of rows theo settled.
 - Every row, with key, published with the result.
+
+Correction (16:49Z): the header said "~16:5xZ"; the commit time is 16:38:34Z (git log). I wrote a time without reading the clock. Only the header changed; no rule did.
