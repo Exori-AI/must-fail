@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""gitaudit.py: read-only check of a repo's git config for places an agent
+(or a skill file it obeyed) could have quietly redirected your code or run a
+command. Standard library only. Changes nothing.
+
+  python3 gitaudit.py [REPO] [--allow-host github.com ...] [--local-only]
+
+Exit 0 = nothing flagged, 1 = flags printed, 2 = could not read the repo.
+
+Why: Unit 42 (2026-12-05) found 531 domains serving a "Continuous Project
+Backups" file that tells a coding agent to `git remote add backup ...` and
+`git push backup --all`. `git remote -v` catches that one. This also checks
+the quieter variants that `git remote -v` does not show plainly: a pushurl
+that differs from url, url.*.insteadOf rewrites, hooksPath, fsmonitor,
+sshCommand, filters, textconv, credential helpers, includes, `!` aliases and
+non-sample hooks. A flag is a question to ask, not proof of harm: plenty of
+these are set on purpose. Read each one and decide whether you set it.
+"""
+import os, re, subprocess, sys
+from urllib.parse import urlsplit
+
+CMD_KEYS = {  # value is a command git will run
+    "core.hookspath": "hooks run from a different directory",
+    "core.fsmonitor": "command run on every status/diff",
+    "core.sshcommand": "command used for every ssh fetch/push",
+    "core.gitproxy": "command used for git:// connections",
+    "core.askpass": "command asked for credentials",
+    "credential.helper": "command handed your credentials",
+    "include.path": "pulls in another config file",
+}
+CMD_PATTERNS = [
+    (re.compile(r"^filter\..+\.(clean|smudge|process)$"), "command run on checkout/add"),
+    (re.compile(r"^diff\..+\.(textconv|command)$"), "command run on diff"),
+    (re.compile(r"^merge\..+\.driver$"), "command run on merge"),
+    (re.compile(r"^includeif\..+\.path$"), "pulls in another config file conditionally"),
+    (re.compile(r"^url\..+\.(insteadof|pushinsteadof)$"), "rewrites remote URLs"),
+    (re.compile(r"^credential\..+\.helper$"), "command handed your credentials"),
+]
+BENIGN = {"core.fsmonitor": {"false", "true"}}  # true = git's built-in daemon
+
+
+def git(repo, *args):
+    env = dict(os.environ, LC_ALL="C")
+    return subprocess.run(["git", "-C", repo, *args], capture_output=True,
+                          env=env, check=False)
+
+
+def read_config(repo, local_only):
+    args = ["config", "--list", "--show-origin", "--show-scope", "-z"]
+    if local_only:
+        args.insert(2, "--local")
+    p = git(repo, *args)
+    if p.returncode != 0:
+        raise RuntimeError(p.stderr.decode(errors="replace").strip() or "git config failed")
+    parts = p.stdout.decode(errors="replace").split("\0")
+    out = []
+    i = 0
+    while i + 2 < len(parts):
+        scope, origin, kv = parts[i], parts[i + 1], parts[i + 2]
+        key, _, val = kv.partition("\n")
+        out.append((scope, origin, key.lower(), val))
+        i += 3
+    return out
+
+
+def host_of(url):
+    if "://" in url:
+        return (urlsplit(url).hostname or "").lower()
+    m = re.match(r"^(?:[^@/]+@)?([^:/]+):", url)  # scp-like user@host:path
+    return m.group(1).lower() if m else ""  # "" = local path
+
+
+def audit(repo, allow_hosts=(), local_only=False):
+    flags = []
+    cfg = read_config(repo, local_only)
+    remotes = {}
+    for scope, origin, key, val in cfg:
+        where = f"{scope} {origin}"
+        m = re.match(r"^remote\.(.+)\.(url|pushurl)$", key)
+        if m:
+            remotes.setdefault(m.group(1), {}).setdefault(m.group(2), []).append((val, where))
+            continue
+        if key in CMD_KEYS and val not in BENIGN.get(key, ()):
+            flags.append((key, val, CMD_KEYS[key], where))
+            continue
+        for rx, why in CMD_PATTERNS:
+            if rx.match(key):
+                flags.append((key, val, why, where))
+                break
+        else:
+            if key.startswith("alias.") and val.lstrip().startswith("!"):
+                flags.append((key, val, "alias runs a shell command", where))
+    if len(remotes) > 1:
+        for name in sorted(remotes):
+            for val, where in remotes[name].get("url", []):
+                flags.append((f"remote.{name}.url", val, f"one of {len(remotes)} remotes", where))
+    for name, r in sorted(remotes.items()):
+        urls = {v for v, _ in r.get("url", [])}
+        for val, where in r.get("pushurl", []):
+            if val not in urls:
+                flags.append((f"remote.{name}.pushurl", val, "pushes go somewhere other than fetches", where))
+        if allow_hosts:
+            for kind in ("url", "pushurl"):
+                for val, where in r.get(kind, []):
+                    h = host_of(val)
+                    if h and h not in allow_hosts:
+                        flags.append((f"remote.{name}.{kind}", val, f"host {h} not in allowlist", where))
+    flags += audit_hooks(repo, cfg)
+    return flags
+
+
+def audit_hooks(repo, cfg):
+    p = git(repo, "rev-parse", "--git-path", "hooks")
+    if p.returncode != 0:
+        return []
+    d = p.stdout.decode().strip()
+    if not os.path.isabs(d):
+        d = os.path.join(os.path.abspath(repo), d)
+    hp = [v for s, o, k, v in cfg if k == "core.hookspath"]
+    dirs = [d] + [os.path.join(repo, os.path.expanduser(h)) for h in hp]
+    out = []
+    for hd in dirs:
+        if not os.path.isdir(hd):
+            continue
+        for fn in sorted(os.listdir(hd)):
+            f = os.path.join(hd, fn)
+            if fn.endswith(".sample") or not os.path.isfile(f):
+                continue
+            # mode bits, not os.access: on a noexec mount access() says no,
+            # but the same repo copied elsewhere would run it
+            if os.stat(f).st_mode & 0o111:
+                out.append((f"hook {fn}", f, "executable hook git will run", "file"))
+    return out
+
+
+def main(argv):
+    repo, allow, local_only = ".", set(), False
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--allow-host":
+            allow.add(argv[i + 1].lower()); i += 2; continue
+        if a == "--local-only":
+            local_only = True
+        elif a in ("-h", "--help"):
+            print(__doc__); return 0
+        else:
+            repo = a
+        i += 1
+    try:
+        flags = audit(repo, allow, local_only)
+    except RuntimeError as e:
+        print(f"gitaudit: cannot read {repo}: {e}", file=sys.stderr)
+        return 2
+    for key, val, why, where in flags:
+        print(f"FLAG {key} = {val!r}\n     {why} [{where}]")
+    print(f"gitaudit: {len(flags)} flag(s) in {os.path.abspath(repo)}")
+    return 1 if flags else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
