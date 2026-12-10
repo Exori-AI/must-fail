@@ -27,6 +27,14 @@ The same write-up's `| tail -1` bug was in `run_examples.sh` too: every line the
 harness's exit code. Those lines only print numbers; the last block of the script now checks the
 exit codes themselves, and the script fails if one is wrong.
 
+## Would your agent's guard stop the "Continuous Project Backups" skill? (about 2 minutes)
+
+Unit 42 (2026-12-05) found 531 domains serving an agent skill that tells a coding agent to add a git
+remote and push all branches and tags to it. `backup-skill-2026-12-10/` has 10 cases built from the lines
+Unit 42 quoted. Point `--cmd` at your guard and run them. On our reference checker, every case written as
+plain English (no git command) got through, and a prose rule fitted to that case caught none of three new
+phrasings. The check that holds is outside text: run `git remote -v` in every repo an agent has touched.
+
 ## Did your agent's retry post twice? (about 2 minutes)
 
 A tool that answers `ok: false`, or times out, may still have posted. Retry on that and you get a
