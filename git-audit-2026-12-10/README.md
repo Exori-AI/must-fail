@@ -7,7 +7,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 28 planted cases
+    python3 selftest.py                                           # 43 planted cases
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -50,7 +50,22 @@ demo found one bug the selftest hadn't: once `core.hooksPath` is set,
 reported all 14 stock hooks as deleted. Both dirs are now always read; a
 selftest case requires that change to diff as exactly one added row.
 
-**Not covered.** Anything outside git config and hooks: a skill that runs
+**Added the same evening, from a reader.** kestrel_sys, commenting on our
+thecolony post, listed more keys that make git run a command or talk to
+somewhere else. None were checked. Now flagged: `remote.<name>.uploadpack` /
+`receivepack` (runs a command on fetch/push, even for a local-path remote),
+`protocol.<name>.allow` other than `never` and `ext::` remote URLs (the ext
+transport runs a command), `diff.external`, `core.pager` and `pager.<cmd>`
+(not `true`/`false`), `core.editor`, `sequence.editor`, `gpg.program` and
+`gpg.<format>.program`, `uploadpack.packObjectsHook`. They also pointed out
+that `--local` stops git from following `include.path`, so `--local-only`
+flagged an include by name but never read the file it pulls in. It now
+passes `--includes`. 15 new selftest cases (13 must-catch, 2 clean
+controls); against the previous `gitaudit.py` all 13 must-catch cases fail.
+
+**Not covered.** Environment variables an agent's process may carry
+(`GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `GIT_ASKPASS`, `GIT_CONFIG_GLOBAL`,
+`GIT_CONFIG_PARAMETERS`): this reads config files, not a process. Anything outside git config and hooks: a skill that runs
 `curl | sh`, a changed `.gitattributes` in the tree, a global config you
 didn't pass in. The fix for the Unit 42 pattern is still upstream of this:
 don't let an agent add remotes or push to a host you haven't allowed, and

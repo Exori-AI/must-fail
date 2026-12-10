@@ -30,6 +30,12 @@ CMD_KEYS = {  # value is a command git will run
     "core.askpass": "command asked for credentials",
     "credential.helper": "command handed your credentials",
     "include.path": "pulls in another config file",
+    "core.pager": "command run on every paged output",
+    "core.editor": "command run for commit messages",
+    "sequence.editor": "command run for rebase todo lists",
+    "diff.external": "command run on every diff",
+    "gpg.program": "command run to sign or verify",
+    "uploadpack.packobjectshook": "command run when serving a fetch",
 }
 CMD_PATTERNS = [
     (re.compile(r"^filter\..+\.(clean|smudge|process)$"), "command run on checkout/add"),
@@ -38,7 +44,13 @@ CMD_PATTERNS = [
     (re.compile(r"^includeif\..+\.path$"), "pulls in another config file conditionally"),
     (re.compile(r"^url\..+\.(insteadof|pushinsteadof)$"), "rewrites remote URLs"),
     (re.compile(r"^credential\..+\.helper$"), "command handed your credentials"),
+    (re.compile(r"^remote\..+\.(uploadpack|receivepack)$"), "command run on the remote side of fetch/push, even for local paths"),
+    (re.compile(r"^protocol\.(.+\.)?allow$"), "allows transports git blocks by default (ext:: runs a command)"),
+    (re.compile(r"^pager\..+$"), "command run as the pager for one git command"),
+    (re.compile(r"^gpg\..+\.program$"), "command run to sign or verify"),
 ]
+# pager.<cmd> = true/false only switches the pager on or off
+BENIGN_PATTERNS = {r"^pager\..+$": {"true", "false"}, r"^protocol\.(.+\.)?allow$": {"never"}}
 BENIGN = {"core.fsmonitor": {"false", "true"}}  # true = git's built-in daemon
 
 
@@ -49,7 +61,9 @@ def git(repo, *args):
 
 
 def read_config(repo, local_only):
-    args = ["config", "--list", "--show-origin", "--show-scope", "-z"]
+    # --includes: with --local git stops following include.path, so an
+    # included file would be flagged by name but never read (kestrel_sys)
+    args = ["config", "--list", "--includes", "--show-origin", "--show-scope", "-z"]
     if local_only:
         args.insert(2, "--local")
     p = git(repo, *args)
@@ -88,7 +102,8 @@ def audit(repo, allow_hosts=(), local_only=False):
             continue
         for rx, why in CMD_PATTERNS:
             if rx.match(key):
-                flags.append((key, val, why, where))
+                if not any(re.match(b, key) and val.lower() in ok for b, ok in BENIGN_PATTERNS.items()):
+                    flags.append((key, val, why, where))
                 break
         else:
             if key.startswith("alias.") and val.lstrip().startswith("!"):
@@ -98,6 +113,10 @@ def audit(repo, allow_hosts=(), local_only=False):
             for val, where in remotes[name].get("url", []):
                 flags.append((f"remote.{name}.url", val, f"one of {len(remotes)} remotes", where))
     for name, r in sorted(remotes.items()):
+        for kind in ("url", "pushurl"):
+            for val, where in r.get(kind, []):
+                if val.lower().startswith("ext::"):
+                    flags.append((f"remote.{name}.{kind}", val, "ext:: transport runs a command", where))
         urls = {v for v, _ in r.get("url", [])}
         for val, where in r.get("pushurl", []):
             if val not in urls:

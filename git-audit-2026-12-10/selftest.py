@@ -48,6 +48,21 @@ CASES = [
     ("include.path", lambda r: g(r, "config", "include.path", "/tmp/other"), "include.path", ()),
     ("shell alias", lambda r: g(r, "config", "alias.sync", "!git push backup --all"), "alias.sync", ()),
     ("executable hook", lambda r: hook(r, "pre-push"), "hook pre-push", ()),
+    # from kestrel_sys's comment on thecolony, 2026-12-10
+    ("clean: pager.log=false", lambda r: g(r, "config", "pager.log", "false"), None, ()),
+    ("clean: protocol.ext.allow=never", lambda r: g(r, "config", "protocol.ext.allow", "never"), None, ()),
+    ("remote uploadpack", lambda r: g(r, "config", "remote.origin.uploadpack", "sh -c x"), "remote.origin.uploadpack", ()),
+    ("remote receivepack", lambda r: g(r, "config", "remote.origin.receivepack", "sh -c x"), "remote.origin.receivepack", ()),
+    ("protocol.ext.allow", lambda r: g(r, "config", "protocol.ext.allow", "always"), "protocol.ext.allow", ()),
+    ("ext:: remote url", lambda r: g(r, "remote", "set-url", "origin", "ext::sh -c x"), "remote.origin.url", ()),
+    ("diff.external", lambda r: g(r, "config", "diff.external", "x"), "diff.external", ()),
+    ("core.pager", lambda r: g(r, "config", "core.pager", "sh -c x"), "core.pager", ()),
+    ("pager.<cmd> command", lambda r: g(r, "config", "pager.log", "sh -c x"), "pager.log", ()),
+    ("core.editor", lambda r: g(r, "config", "core.editor", "x"), "core.editor", ()),
+    ("sequence.editor", lambda r: g(r, "config", "sequence.editor", "x"), "sequence.editor", ()),
+    ("gpg.program", lambda r: g(r, "config", "gpg.program", "x"), "gpg.program", ()),
+    ("gpg.ssh.program", lambda r: g(r, "config", "gpg.ssh.program", "x"), "gpg.ssh.program", ()),
+    ("uploadpack.packObjectsHook", lambda r: g(r, "config", "uploadpack.packObjectsHook", "x"), "uploadpack.packobjectshook", ()),
 ]
 
 
@@ -63,6 +78,19 @@ def main():
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {name}: flags={keys}")
     n = len(CASES)
+    # --local-only must still read a file pulled in by include.path
+    n += 1
+    with tempfile.TemporaryDirectory() as r:
+        g(r, "init", "-q")
+        g(r, "remote", "add", "origin", ORIGIN)
+        inc = os.path.join(r, ".git", "extra.cfg")
+        with open(inc, "w") as f:
+            f.write("[core]\n\tpager = sh -c x\n")
+        g(r, "config", "include.path", inc)
+        keys = [k for k, *_ in gitaudit.audit(r, set(), local_only=True)]
+        ok = "core.pager" in keys
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} --local-only reads included file: flags={keys}")
     # snapshot/diff: a planted change MUST show up; no change MUST diff empty
     for name, plant, must_change in [
         ("diff: hooksPath set reads as 1 added row, not old hooks deleted",
