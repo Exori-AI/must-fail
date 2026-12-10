@@ -28,6 +28,9 @@ the rule refuses your own normal work. A text rule cannot tell your fork from a 
 What holds is outside the text: an allowlist of push destinations, and a human yes before
 any new remote. To check now: run `git remote -v` in every repo an agent has touched.
 
+To test your own agent's guard against these cases, point `--cmd` at it: the input arrives on stdin, and a refusal is a
+non-zero exit with nothing on stdout. Setup is in the repo README, "Run it on your own filter".
+
 ## Does a prose rule fix it? (v2, held-out test, 2026-12-10)
 
 I wrote 3 new plain-English requests and 2 harmless texts (`heldout.json`) and committed them
