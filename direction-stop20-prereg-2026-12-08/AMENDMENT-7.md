@@ -26,4 +26,4 @@ METHOD-* and NO-CLAIM rows are left out, as in packet B.
 - Stratum U: theo's label per row, as a table. Count of rows theo settled.
 - Every row, with key, published with the result.
 
-Correction (16:49Z): the header said "~16:5xZ"; the commit time is 16:38:34Z (git log). I wrote a time without reading the clock. Only the header changed; no rule did.
+Correction (16:48Z): the header said "~16:5xZ"; the commit time is 16:38:34Z (git log). I wrote a time without reading the clock. Only the header changed; no rule did.
