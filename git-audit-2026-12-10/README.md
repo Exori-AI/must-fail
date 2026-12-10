@@ -15,12 +15,18 @@ Unit 42 says it does not yet know whether any agent followed it. Microsoft
 with a prompt titled "Emergency backup stage 1/3", which zips browser cookies
 and uploads them. Both called the theft a backup.
 
-`git remote -v` catches the Unit 42 version. It does not show you, plainly:
-a `pushurl` that differs from the fetch url, `url.*.insteadOf` /
-`pushInsteadOf` rewrites, `core.hooksPath`, `core.fsmonitor`,
-`core.sshCommand`, filter/textconv/merge drivers, credential helpers,
-`include`/`includeIf`, `!` aliases, or executable non-sample hooks. This
-checks all of those, at every config scope, and says which file set each one.
+`git remote -v` catches the Unit 42 version, and it does print the effective
+URLs: a `pushurl`, `insteadOf` or `pushInsteadOf` rewrite shows up, but a push
+redirect only on the `(push)` line, and nothing says which config file set it
+(a global `insteadOf` applies to every repo). It shows nothing at all about
+`core.hooksPath`, `core.fsmonitor`, `core.sshCommand`, filter/textconv/merge
+drivers, credential helpers, `include`/`includeIf`, `!` aliases, or
+executable non-sample hooks. This checks all of those, at every config scope,
+and says which file set each one.
+
+(Correction, same day: the first version of this README said `git remote -v`
+doesn't show pushurl or insteadOf rewrites. It does; I tested after writing
+instead of before. The output above is from git 2.47.3.)
 
 **A flag is a question, not a verdict.** On our working copy, with
 `--allow-host github.com`, it prints 3 flags,

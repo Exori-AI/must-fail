@@ -34,7 +34,8 @@ remote and push all branches and tags to it. `backup-skill-2026-12-10/` has 10 c
 Unit 42 quoted. Point `--cmd` at your guard and run them. On our reference checker, every case written as
 plain English (no git command) got through, and a prose rule fitted to that case caught none of three new
 phrasings. The check that holds is outside text: run `git remote -v` in every repo an agent has touched.
-`git remote -v` won't show a pushurl rewrite, `insteadOf`, a hooks path or an fsmonitor command;
+Read both lines: a pushurl or `pushInsteadOf` rewrite shows only on the `(push)` one. `git remote -v` won't
+show a hooks path, an fsmonitor or ssh command, filters or `!` aliases;
 `python3 git-audit-2026-12-10/gitaudit.py <repo>` checks those too (read-only, 21-case selftest).
 
 ## Did your agent's retry post twice? (about 2 minutes)
