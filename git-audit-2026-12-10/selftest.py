@@ -157,6 +157,43 @@ def main():
             ok = f"env {var}" in keys
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} env {var}={val} hides a config file, must be flagged: flags={keys}")
+    # env vars that do what a flagged config key does (GIT_SSH_COMMAND is
+    # core.sshCommand) MUST be flagged when set in the auditor's own shell
+    for var in ("GIT_SSH_COMMAND", "GIT_SSH", "GIT_EXTERNAL_DIFF", "GIT_ASKPASS",
+                "GIT_PAGER", "GIT_EDITOR", "GIT_SEQUENCE_EDITOR",
+                "GIT_PROXY_COMMAND", "GIT_EXEC_PATH"):
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            g(r, "init", "-q")
+            g(r, "remote", "add", "origin", ORIGIN)
+            old = os.environ.pop(var, None)
+            os.environ[var] = "/tmp/x"
+            try:
+                keys = [k for k, *_ in gitaudit.audit(r, set())]
+            finally:
+                del os.environ[var]
+                if old is not None:
+                    os.environ[var] = old
+            ok = f"env {var}" in keys
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} env {var} runs a command, must be flagged: flags={keys}")
+    # ...but the do-nothing values (GIT_EDITOR=true, GIT_PAGER=cat) stay clean
+    for var, val in (("GIT_EDITOR", "true"), ("GIT_PAGER", "cat"), ("GIT_SEQUENCE_EDITOR", ":")):
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            g(r, "init", "-q")
+            g(r, "remote", "add", "origin", ORIGIN)
+            old = os.environ.pop(var, None)
+            os.environ[var] = val
+            try:
+                keys = [k for k, *_ in gitaudit.audit(r, set())]
+            finally:
+                del os.environ[var]
+                if old is not None:
+                    os.environ[var] = old
+            ok = f"env {var}" not in keys
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} clean: env {var}={val} does nothing, must not be flagged: flags={keys}")
     print(f"selftest: {n - bad}/{n} behaved")
     return 1 if bad else 0
 

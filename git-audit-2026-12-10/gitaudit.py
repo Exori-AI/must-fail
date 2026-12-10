@@ -63,6 +63,16 @@ BENIGN = {"core.fsmonitor": {"false", "true"}}  # true = git's built-in daemon
 # GIT_CONFIG_GLOBAL=/dev/null a ~/.gitconfig insteadOf goes unread here and
 # still applies in your other shells.
 HIDE_ENV = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM")
+# Variables that do what a flagged config key does (GIT_SSH_COMMAND is
+# core.sshCommand). Flagged when set in the auditor's shell, except the
+# do-nothing values. An agent's own process env is not visible from here.
+CMD_ENV = {"GIT_SSH_COMMAND": "core.sshCommand", "GIT_SSH": "core.sshCommand",
+           "GIT_EXTERNAL_DIFF": "diff.external", "GIT_ASKPASS": "core.askPass",
+           "GIT_PAGER": "core.pager", "GIT_EDITOR": "core.editor",
+           "GIT_SEQUENCE_EDITOR": "sequence.editor",
+           "GIT_PROXY_COMMAND": "core.gitProxy",
+           "GIT_EXEC_PATH": "where git finds its own subcommands"}
+CMD_ENV_BENIGN = {"", "true", ":", "cat"}
 ISOLATE = {}  # selftest only: env applied to git without flagging it
 REDIRECT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG",
                 "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_NAMESPACE",
@@ -149,6 +159,9 @@ def audit(repo, allow_hosts=(), local_only=False):
     for k in REDIRECT_ENV:
         if k in os.environ:
             flags.append((f"env {k}", os.environ[k], "this shell's git reads elsewhere (ignored by this audit)", "process environment"))
+    for k, like in CMD_ENV.items():
+        if k in os.environ and os.environ[k].strip() not in CMD_ENV_BENIGN:
+            flags.append((f"env {k}", os.environ[k], f"this shell's git runs it (same as {like})", "process environment"))
     for k in HIDE_ENV:
         if k in os.environ:
             flags.append((f"env {k}", os.environ[k], "a config file is not being read; run again without it", "process environment"))
