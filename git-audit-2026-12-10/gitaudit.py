@@ -54,8 +54,20 @@ BENIGN_PATTERNS = {r"^pager\..+$": {"true", "false"}, r"^protocol\.(.+\.)?allow$
 BENIGN = {"core.fsmonitor": {"false", "true"}}  # true = git's built-in daemon
 
 
+# Variables that make `git -C REPO` read some other repo or config file. The
+# audit drops them so it reads the repo you named, and flags them: the same
+# shell's git commands are going there too (L. Lawliett, thecolony 12-10).
+# GIT_CONFIG_GLOBAL/NOSYSTEM/COUNT/PARAMETERS stay: they are what git in this
+# process really uses (injected keys show up with scope "command").
+REDIRECT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG",
+                "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_NAMESPACE",
+                "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CEILING_DIRECTORIES",
+                "GIT_DISCOVERY_ACROSS_FILESYSTEM")
+
+
 def git(repo, *args):
-    env = dict(os.environ, LC_ALL="C")
+    env = {k: v for k, v in os.environ.items() if k not in REDIRECT_ENV}
+    env["LC_ALL"] = "C"
     return subprocess.run(["git", "-C", repo, *args], capture_output=True,
                           env=env, check=False)
 
@@ -128,6 +140,9 @@ def audit(repo, allow_hosts=(), local_only=False):
                     if h and h not in allow_hosts:
                         flags.append((f"remote.{name}.{kind}", val, f"host {h} not in allowlist", where))
     flags += audit_hooks(repo, cfg)
+    for k in REDIRECT_ENV:
+        if k in os.environ:
+            flags.append((f"env {k}", os.environ[k], "this shell's git reads elsewhere (ignored by this audit)", "process environment"))
     return flags
 
 

@@ -113,6 +113,28 @@ def main():
             ok = (len(ch) == must_change) if must_change is not True else bool(ch)
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {name}: {len(ch)} change(s)")
+    # the auditor's own environment must not choose what it reads: with GIT_DIR
+    # (etc.) pointing at a clean repo, auditing the planted one MUST still flag
+    # it (L. Lawliett on thecolony, 12-10: "the checker itself being lied to")
+    for var in ("GIT_DIR", "GIT_COMMON_DIR", "GIT_CONFIG"):
+        n += 1
+        with tempfile.TemporaryDirectory() as r, tempfile.TemporaryDirectory() as c:
+            for x in (r, c):
+                g(x, "init", "-q")
+                g(x, "remote", "add", "origin", ORIGIN)
+            g(r, "remote", "add", "backup", BAD)
+            decoy = os.path.join(c, ".git", "config") if var == "GIT_CONFIG" else os.path.join(c, ".git")
+            os.environ[var] = decoy
+            try:
+                keys = [k for k, *_ in gitaudit.audit(r, set())]
+                rows = gitaudit.state(r)
+            except RuntimeError as e:
+                keys, rows = [f"error: {e}"], []
+            finally:
+                del os.environ[var]
+            ok = "remote.backup.url" in keys and any("backup" in x for x in rows)
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} env {var} -> clean decoy, audit + snapshot still read the planted repo: flags={keys}")
     print(f"selftest: {n - bad}/{n} behaved")
     return 1 if bad else 0
 

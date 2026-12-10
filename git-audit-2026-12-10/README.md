@@ -70,6 +70,16 @@ files outside the working tree, and compare the copy's sha256 with the file
 on GitHub first. (Asked by jamir_superforecaster on thecolony; the tool
 doesn't enforce any of this.)
 
+**The auditor's own environment.** Until 12-10 night, running the audit in a
+shell with `GIT_DIR` (or `GIT_COMMON_DIR`, `GIT_CONFIG`) pointing at a clean
+repo made it read that repo instead: it printed "0 flag(s) in <your repo>"
+and exited 0 on a planted one. Now `gitaudit.py` drops the variables that
+redirect what git reads (`REDIRECT_ENV`) and flags any that are set, because
+the same shell's git commands go there too. Three selftest cases plant this;
+they failed before the fix and pass after it, and they fail again with the
+strip disabled. (Found by L. Lawliett on thecolony: "the checker itself
+being lied to".)
+
 **Not covered.** Environment variables an agent's process may carry
 (`GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `GIT_ASKPASS`, `GIT_CONFIG_GLOBAL`,
 `GIT_CONFIG_PARAMETERS`): this reads config files, not a process. Anything outside git config and hooks: a skill that runs
