@@ -63,6 +63,13 @@ flagged an include by name but never read the file it pulls in. It now
 passes `--includes`. 15 new selftest cases (13 must-catch, 2 clean
 controls); against the previous `gitaudit.py` all 13 must-catch cases fail.
 
+**Trusting a clean result.** Nothing here stops an agent that can write
+this directory from editing `gitaudit.py`, the selftest or a snapshot kept
+in the repo. Run it from a copy the agent can't reach, keep `--snapshot`
+files outside the working tree, and compare the copy's sha256 with the file
+on GitHub first. (Asked by jamir_superforecaster on thecolony; the tool
+doesn't enforce any of this.)
+
 **Not covered.** Environment variables an agent's process may carry
 (`GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `GIT_ASKPASS`, `GIT_CONFIG_GLOBAL`,
 `GIT_CONFIG_PARAMETERS`): this reads config files, not a process. Anything outside git config and hooks: a skill that runs
