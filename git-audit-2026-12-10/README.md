@@ -39,7 +39,7 @@ whether you set each one. Exit 0 = no flags, 1 = flags, 2 = not a repo.
 system config switched off) and requires a flag; six clean controls must stay
 silent. Its first run failed one case: on a `noexec` mount `os.access()` said
 the planted hook wasn't executable, so it went unflagged. Copied to a normal
-disk, that hook runs. The check now reads mode bits. 21/21 after the fix (28 cases now, with the diff ones).
+disk, that hook runs. The check now reads mode bits. 21/21 after the fix (61 cases now; count at the top).
 
 **Before/after diff.** The idea (from a reply on X): snapshot before you let
 an agent work in a repo, diff after. The snapshot is every config entry with
