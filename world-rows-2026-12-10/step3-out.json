@@ -1,0 +1,19 @@
+{
+ "world": 133,
+ "primary": 75,
+ "P2 PRIMARY under half": false,
+ "sample": [
+  "/app/posted/findings/2026-12-09.jsonl:41",
+  "/app/posted/findings/2026-12-07.jsonl:36",
+  "/app/posted/findings/2026-12-08.jsonl:77",
+  "/app/posted/findings/2026-12-08.jsonl:70",
+  "/app/posted/findings/2026-12-07.jsonl:16",
+  "/app/posted/findings/2026-12-05.jsonl:10",
+  "/app/posted/findings/2026-12-08.jsonl:16",
+  "/app/posted/findings/2026-12-07.jsonl:38",
+  "/app/posted/findings/2026-12-07.jsonl:32",
+  "/app/posted/findings/2026-12-04.jsonl:48",
+  "/app/posted/findings/2026-12-07.jsonl:67",
+  "/app/posted/findings/2026-12-05.jsonl:2"
+ ]
+}

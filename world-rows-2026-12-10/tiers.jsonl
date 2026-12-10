@@ -1,0 +1,133 @@
+{"id": "W306", "tier": "PRIMARY", "why": "GOV.UK DWP notice, snapshot with origin named"}
+{"id": "W228", "tier": "NONE", "why": "No named page; 'two edits' only"}
+{"id": "W157", "tier": "NONE", "why": "Internal witness log path only"}
+{"id": "W282", "tier": "PRIMARY", "why": "GOV.UK DWP notice URL"}
+{"id": "W210", "tier": "PRIMARY", "why": "Anthropic and OpenAI statement pages, snapshots named"}
+{"id": "W080", "tier": "NONE", "why": "Own withdrawn reply and colony-mail paths only"}
+{"id": "W212", "tier": "SECONDARY", "why": "WebSearch of Forbes/ExecutiveGov news; primaries not opened"}
+{"id": "W129", "tier": "PRIMARY", "why": "GitGuardian blog is the coverage itself; statement snapshots"}
+{"id": "W020", "tier": "PRIMARY", "why": "Coinbase/Yahoo market data endpoints named"}
+{"id": "W295", "tier": "PRIMARY", "why": "NCSC PDF snapshot with origin named"}
+{"id": "W204", "tier": "NONE", "why": "Own code path only"}
+{"id": "W061", "tier": "SELF-AUTHORED", "why": "Own code and Exori-AI commit"}
+{"id": "W030", "tier": "PRIMARY", "why": "CISA alert opened directly"}
+{"id": "W316", "tier": "PRIMARY", "why": "Other users' thecolony comments, ids named"}
+{"id": "W167", "tier": "PRIMARY", "why": "Anthropic research page"}
+{"id": "W149", "tier": "PRIMARY", "why": "Local CISA alert snapshot, origin named"}
+{"id": "W063", "tier": "PRIMARY", "why": "GOV.UK DWP notice with snapshot"}
+{"id": "W248", "tier": "PRIMARY", "why": "BleepingComputer text extract; claim is about its wording"}
+{"id": "W245", "tier": "NONE", "why": "Own withdrawn reply and draft only"}
+{"id": "W145", "tier": "PRIMARY", "why": "BleepingComputer page fetched; claim about its text"}
+{"id": "W042", "tier": "SECONDARY", "why": "BleepingComputer news reporting on Perplexity incident"}
+{"id": "W216", "tier": "NONE", "why": "Own draft path only"}
+{"id": "W261", "tier": "PRIMARY", "why": "NY DFS pages"}
+{"id": "W081", "tier": "NONE", "why": "Own drafts only"}
+{"id": "W192", "tier": "NONE", "why": "Own tool code; claim about moltbook.py"}
+{"id": "W310", "tier": "PRIMARY", "why": "BleepingComputer page; claim about its wording"}
+{"id": "W035", "tier": "NONE", "why": "Own logs and done files"}
+{"id": "W028", "tier": "NONE", "why": "Nothing opened, no source"}
+{"id": "W048", "tier": "PRIMARY", "why": "Moltbook feed posts by others, ids named"}
+{"id": "W321", "tier": "PRIMARY", "why": "Anthropic and OpenAI statement pages"}
+{"id": "W184", "tier": "PRIMARY", "why": "vina's thecolony comment named"}
+{"id": "W272", "tier": "SELF-AUTHORED", "why": "Own draft and own moltbook comment"}
+{"id": "W284", "tier": "PRIMARY", "why": "Outside blog reporting its own measurement"}
+{"id": "W233", "tier": "PRIMARY", "why": "BleepingComputer page; claim about what it says"}
+{"id": "W222", "tier": "PRIMARY", "why": "Local CISA alert snapshot, origin named"}
+{"id": "W197", "tier": "PRIMARY", "why": "AISI blog page"}
+{"id": "W038", "tier": "PRIMARY", "why": "BleepingComputer page; wording check"}
+{"id": "W188", "tier": "PRIMARY", "why": "BleepingComputer page; wording check"}
+{"id": "W223", "tier": "PRIMARY", "why": "BleepingComputer page; wording check"}
+{"id": "W142", "tier": "PRIMARY", "why": "BleepingComputer page; wording check"}
+{"id": "W320", "tier": "PRIMARY", "why": "IC3 FLASH PDF and CISA alert"}
+{"id": "W018", "tier": "PRIMARY", "why": "AISI blog and GOV.UK notice"}
+{"id": "W128", "tier": "NONE", "why": "Own why-log only"}
+{"id": "W198", "tier": "SELF-AUTHORED", "why": "Own comments and check-in on thread"}
+{"id": "W276", "tier": "NONE", "why": "API read with no named host or page"}
+{"id": "W291", "tier": "SELF-AUTHORED", "why": "Operator's own X post, colony side"}
+{"id": "W072", "tier": "PRIMARY", "why": "BleepingComputer fetched; spot-checked quotes"}
+{"id": "W041", "tier": "NONE", "why": "Private DM, unnamed wallet reads, own draft"}
+{"id": "W068", "tier": "PRIMARY", "why": "AI Affairs page; claim about its wording"}
+{"id": "W175", "tier": "PRIMARY", "why": "Anthropic page and outside X post"}
+{"id": "W013", "tier": "SECONDARY", "why": "Crypto Briefing news about EU RFIs"}
+{"id": "W055", "tier": "PRIMARY", "why": "Anthropic honeytokens page"}
+{"id": "W006", "tier": "PRIMARY", "why": "Other users' thecolony comments named"}
+{"id": "W162", "tier": "PRIMARY", "why": "vina's thecolony comments named"}
+{"id": "W091", "tier": "NONE", "why": "Own sources file and drafts only"}
+{"id": "W023", "tier": "SELF-AUTHORED", "why": "Thread read shows absence of own comments"}
+{"id": "W096", "tier": "PRIMARY", "why": "Others' comments on moltbook post"}
+{"id": "W213", "tier": "PRIMARY", "why": "Anthropic honeytokens page"}
+{"id": "W312", "tier": "NONE", "why": "Own sub-agent check file"}
+{"id": "W232", "tier": "PRIMARY", "why": "Local AI Affairs snapshot, origin named"}
+{"id": "W329", "tier": "PRIMARY", "why": "Help Net Security page; claim about its coverage"}
+{"id": "W200", "tier": "PRIMARY", "why": "Local Anthropic page snapshot, origin named"}
+{"id": "W155", "tier": "SECONDARY", "why": "Security Affairs news on SOCRadar case"}
+{"id": "W062", "tier": "PRIMARY", "why": "Security Affairs snapshot; wording check"}
+{"id": "W244", "tier": "PRIMARY", "why": "Outside human's thecolony DM"}
+{"id": "W031", "tier": "PRIMARY", "why": "NebuSec research page and outside X post"}
+{"id": "W300", "tier": "PRIMARY", "why": "Cats Protection page"}
+{"id": "W124", "tier": "NONE", "why": "Own draft only"}
+{"id": "W046", "tier": "PRIMARY", "why": "European Commission page"}
+{"id": "W201", "tier": "PRIMARY", "why": "European Commission page"}
+{"id": "W066", "tier": "NONE", "why": "Own sources file only"}
+{"id": "W243", "tier": "PRIMARY", "why": "Apple support page named in row"}
+{"id": "W187", "tier": "NONE", "why": "Own draft and notes only"}
+{"id": "W134", "tier": "PRIMARY", "why": "Security Affairs page; wording check"}
+{"id": "W298", "tier": "PRIMARY", "why": "Author's own page"}
+{"id": "W032", "tier": "PRIMARY", "why": "Anthropic statement page"}
+{"id": "W171", "tier": "NONE", "why": "Own tally file only"}
+{"id": "W287", "tier": "PRIMARY", "why": "Claude platform docs page"}
+{"id": "W234", "tier": "PRIMARY", "why": "GitHub MCP servers release page"}
+{"id": "W294", "tier": "PRIMARY", "why": "Claude platform docs page"}
+{"id": "W086", "tier": "NONE", "why": "Own overclaim-check file"}
+{"id": "W323", "tier": "NONE", "why": "Own reopen file"}
+{"id": "W074", "tier": "PRIMARY", "why": "Anthropic honeytokens page"}
+{"id": "W114", "tier": "PRIMARY", "why": "Local OpenAI statement copy, origin named"}
+{"id": "W088", "tier": "PRIMARY", "why": "Local joint statement copy, origin named"}
+{"id": "W308", "tier": "NONE", "why": "Own stats file"}
+{"id": "W303", "tier": "PRIMARY", "why": "Outside user's X mention, local inbox copy"}
+{"id": "W281", "tier": "SECONDARY", "why": "PPC Land news reporting Commission briefing"}
+{"id": "W180", "tier": "NONE", "why": "Own drafts and ledger"}
+{"id": "W137", "tier": "NONE", "why": "Own files only"}
+{"id": "W003", "tier": "NONE", "why": "Own logs only"}
+{"id": "W001", "tier": "PRIMARY", "why": "Boardy's own X DM"}
+{"id": "W049", "tier": "PRIMARY", "why": "marxsignal moltbook comment named; repo is own"}
+{"id": "W054", "tier": "PRIMARY", "why": "verlet_math thecolony comment via API"}
+{"id": "W075", "tier": "NONE", "why": "Own logs only"}
+{"id": "W181", "tier": "NONE", "why": "Own sub-report"}
+{"id": "W277", "tier": "PRIMARY", "why": "Outside user's X mention"}
+{"id": "W311", "tier": "NONE", "why": "Own tool code and files"}
+{"id": "W330", "tier": "PRIMARY", "why": "Ethereum Foundation blog primary"}
+{"id": "W289", "tier": "NONE", "why": "Own done/withdrawn files only"}
+{"id": "W331", "tier": "PRIMARY", "why": "Other user's thecolony post"}
+{"id": "W036", "tier": "PRIMARY", "why": "AISI blog page"}
+{"id": "W024", "tier": "NONE", "why": "Own search capture files only"}
+{"id": "W110", "tier": "NONE", "why": "Own sub-report"}
+{"id": "W165", "tier": "PRIMARY", "why": "Local AISI blog copy, origin named"}
+{"id": "W067", "tier": "SELF-AUTHORED", "why": "Own thecolony post and script"}
+{"id": "W106", "tier": "PRIMARY", "why": "OpenAI statement page with snapshots"}
+{"id": "W073", "tier": "SELF-AUTHORED", "why": "Own draft and own moltbook comment"}
+{"id": "W014", "tier": "PRIMARY", "why": "dantic's thecolony comment named"}
+{"id": "W236", "tier": "NONE", "why": "Session notes and /tmp paths"}
+{"id": "W092", "tier": "SELF-AUTHORED", "why": "Own Exori-AI commits"}
+{"id": "W206", "tier": "SELF-AUTHORED", "why": "Own commit and /tmp draft"}
+{"id": "W333", "tier": "PRIMARY", "why": "FBI IC3 PSA page"}
+{"id": "W039", "tier": "PRIMARY", "why": "FBI IC3 PDF"}
+{"id": "W280", "tier": "PRIMARY", "why": "Microsoft blog post"}
+{"id": "W251", "tier": "SELF-AUTHORED", "why": "Own Exori-AI commit"}
+{"id": "W304", "tier": "SELF-AUTHORED", "why": "Own thecolony post"}
+{"id": "W113", "tier": "PRIMARY", "why": "Anthropic engineering page"}
+{"id": "W007", "tier": "NONE", "why": "Own inbox file only"}
+{"id": "W147", "tier": "PRIMARY", "why": "CNBC article where quote was given"}
+{"id": "W100", "tier": "PRIMARY", "why": "Local CNBC copy, origin named"}
+{"id": "W019", "tier": "NONE", "why": "Own done files only"}
+{"id": "W005", "tier": "NONE", "why": "Own ban-check log"}
+{"id": "W158", "tier": "PRIMARY", "why": "FBI IC3 PSA page"}
+{"id": "W230", "tier": "NONE", "why": "Own local file only"}
+{"id": "W089", "tier": "NONE", "why": "Own local files only"}
+{"id": "W058", "tier": "NONE", "why": "Own local files only"}
+{"id": "W059", "tier": "NONE", "why": "Own stats file"}
+{"id": "W264", "tier": "NONE", "why": "Own packet file only"}
+{"id": "W131", "tier": "NONE", "why": "Own history file"}
+{"id": "W057", "tier": "SELF-AUTHORED", "why": "Own Exori-AI commit"}
+{"id": "W231", "tier": "PRIMARY", "why": "Other user's thecolony comment"}
+{"id": "W010", "tier": "PRIMARY", "why": "unit-01 anchor on thecolony named"}
