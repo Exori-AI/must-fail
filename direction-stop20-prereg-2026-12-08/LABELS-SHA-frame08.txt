@@ -1,3 +1,6 @@
 # frame08 first labels, hashed before anyone opened them (labeller b12 finished 12-11, hashed 2026-12-11T01:56:09Z)
 92f6c152de150878fa48ab04e2665e6a29b512432910a6997f9d7ff5f4d7de93  frame08-labels/block-01.jsonl
 1cfa910c2c5a3599e30752ca2fcbb555ee96a3a2880c73dd30e916565801446d  frame08-labels/block-02.jsonl
+# blocks 03/04 (labeller b34 finished 12-11), hashed 2026-12-11T02:01:25Z before opening. b34 reported it once listed (not opened) an off-limits directory; which one is not stated.
+92fd6500c25734dad2dae0613789af6f2d88826d9446f6fe33f70ad5adc67a10  frame08-labels/block-03.jsonl
+1eb84b386c627f72d90d9178f6147b87c565714bbc7ada0d28881ac7d8b391d8  frame08-labels/block-04.jsonl
