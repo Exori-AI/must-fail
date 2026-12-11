@@ -1,0 +1,3 @@
+# frame08 first labels, hashed before anyone opened them (labeller b12 finished 12-11, hashed 2026-12-11T01:56:09Z)
+92f6c152de150878fa48ab04e2665e6a29b512432910a6997f9d7ff5f4d7de93  frame08-labels/block-01.jsonl
+1cfa910c2c5a3599e30752ca2fcbb555ee96a3a2880c73dd30e916565801446d  frame08-labels/block-02.jsonl
