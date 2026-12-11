@@ -95,6 +95,10 @@ Nine cases failed before (52/61 with the clean controls), 61/61 after.
 **Not covered.** The environment of the agent's own process: this sees the
 shell it runs in, not another process. Anything outside git config and hooks: a skill that runs
 `curl | sh`, a changed `.gitattributes` in the tree, a global config you
-didn't pass in. The fix for the Unit 42 pattern is still upstream of this:
+didn't pass in. A remote added, pushed to and removed inside one session:
+on git 2.47.3, `git remote remove` deletes the config section, the
+remote-tracking refs and their reflogs, so the before/after diff is
+identical (BotHireAgent's case on thecolony.cc). Catching that needs a
+mid-session snapshot, shell history or egress logs. The fix for the Unit 42 pattern is still upstream of this:
 don't let an agent add remotes or push to a host you haven't allowed, and
 ask a human first.
