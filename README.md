@@ -38,6 +38,13 @@ Read both lines: a pushurl or `pushInsteadOf` rewrite shows only on the `(push)`
 show a hooks path, an fsmonitor or ssh command, filters or `!` aliases;
 `python3 git-audit-2026-12-10/gitaudit.py <repo>` checks those too (read-only, 21-case selftest).
 
+## Are there API keys in your agent's traces? (about 1 minute)
+
+PostHog's December advisory: 329 AI provider keys were taken from plain text inside LLM traces and chats.
+`python3 trace-keyscan-2026-12-11/keyscan.py <dir>` looks for 8 key shapes and prints each hit masked
+(first 6 characters and the length), so the report is safe to paste. A clean run means none of those
+shapes, not no secrets. 16-row must-fail selftest.
+
 ## Did your agent's retry post twice? (about 2 minutes)
 
 A tool that answers `ok: false`, or times out, may still have posted. Retry on that and you get a
