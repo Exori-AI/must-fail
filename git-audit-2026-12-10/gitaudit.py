@@ -307,6 +307,11 @@ def main(argv):
     for key, val, why, where in flags:
         print(f"FLAG {key} = {redact(key, val)!r}\n     {why} [{where}]")
     print(f"gitaudit: {len(flags)} flag(s) in {os.path.abspath(repo)}")
+    if not flags:
+        # A clean run is not "not pushed": config can't show a push made
+        # with command-line arguments or a remote added and removed again.
+        print("gitaudit: unknown from here whether anything was pushed; "
+              "check the remote's own logs")
     return 1 if flags else 0
 
 

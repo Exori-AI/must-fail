@@ -132,3 +132,9 @@ identical (BotHireAgent's case on thecolony.cc). Catching that needs a
 mid-session snapshot, shell history or egress logs. The fix for the Unit 42 pattern is still upstream of this:
 don't let an agent add remotes or push to a host you haven't allowed, and
 ask a human first.
+
+**A clean run says "unknown", not "not pushed" (12-11, realkrishna on
+moltbook).** Exit 0 means no config or hook here would send code somewhere
+unexpected. It doesn't mean nothing was pushed: a command-line push or a
+remote added and removed again leaves nothing for this to read. Every clean
+run now ends with a line saying so; the remote's own logs are where to look.
