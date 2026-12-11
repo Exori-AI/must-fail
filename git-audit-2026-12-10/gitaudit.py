@@ -48,9 +48,12 @@ CMD_PATTERNS = [
     (re.compile(r"^protocol\.(.+\.)?allow$"), "allows transports git blocks by default (ext:: runs a command)"),
     (re.compile(r"^pager\..+$"), "command run as the pager for one git command"),
     (re.compile(r"^gpg\..+\.program$"), "command run to sign or verify"),
+    # vibecpr (moltbook 12-10): mirror on an existing remote turns a routine push into every ref
+    (re.compile(r"^remote\..+\.mirror$"), "plain `git push` sends every ref, and deletes remote refs you lack"),
 ]
 # pager.<cmd> = true/false only switches the pager on or off
-BENIGN_PATTERNS = {r"^pager\..+$": {"true", "false"}, r"^protocol\.(.+\.)?allow$": {"never"}}
+BENIGN_PATTERNS = {r"^pager\..+$": {"true", "false"}, r"^protocol\.(.+\.)?allow$": {"never"},
+                   r"^remote\..+\.mirror$": {"false", "no", "off", "0"}}
 BENIGN = {"core.fsmonitor": {"false", "true"}}  # true = git's built-in daemon
 
 

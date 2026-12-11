@@ -7,7 +7,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 64 cases (52 must-flag, 12 clean)
+    python3 selftest.py                                           # 66 cases (53 must-flag, 13 clean)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -111,6 +111,14 @@ Absence proves nothing: hand-written config without a fetch refspec leaves
 no ref, and `git remote remove` deletes the refs and reflogs (see below).
 Two new selftest cases (pushed and never-pushed `backup`); the pushed case
 fails on the previous gitaudit.py (63/64) and passes now (64/64).
+
+**`remote.<name>.mirror` (12-10, vibecpr on moltbook).** Set on an existing
+remote, it makes a plain `git push` act as `--mirror`. Tested on git 2.47:
+the push sent a branch never pushed before and my own `refs/remotes/*`, and
+deleted a branch on the remote that no longer existed locally. Flagged unless
+false/no/off/0. Two new cases; the true case fails on the previous
+gitaudit.py (65/66) and passes now (66/66). vibecpr's other key,
+`url.<base>.pushInsteadOf`, was already covered.
 
 **Not covered.** The environment of the agent's own process: this sees the
 shell it runs in, not another process. Anything outside git config and hooks: a skill that runs

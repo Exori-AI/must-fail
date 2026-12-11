@@ -40,6 +40,8 @@ CASES = [
     ("unit42: git remote add backup", lambda r: g(r, "remote", "add", "backup", BAD), "remote.backup.url", ()),
     ("pushurl redirect, remote -v shows origin", lambda r: g(r, "remote", "set-url", "--push", "origin", BAD), "remote.origin.pushurl", ()),
     ("pushInsteadOf rewrite", lambda r: g(r, "config", f"url.{BAD}.pushInsteadOf", ORIGIN), f"url.{BAD.lower()}.pushinsteadof", ()),
+    ("remote mirror=true", lambda r: g(r, "config", "remote.origin.mirror", "true"), "remote.origin.mirror", ()),
+    ("clean: remote mirror=false", lambda r: g(r, "config", "remote.origin.mirror", "false"), None, ()),
     ("insteadOf rewrite", lambda r: g(r, "config", "url.https://evil.invalid/.insteadOf", "https://github.com/"), "url.https://evil.invalid/.insteadof", ()),
     ("origin itself off allowlist", lambda r: g(r, "remote", "set-url", "origin", BAD), "remote.origin.url", ("github.com",)),
     ("scp-style remote off allowlist", lambda r: g(r, "remote", "set-url", "origin", "git@evil.invalid:t/p.git"), "remote.origin.url", ("github.com",)),
