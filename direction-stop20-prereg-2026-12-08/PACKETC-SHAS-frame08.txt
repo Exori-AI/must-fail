@@ -1,0 +1,6 @@
+# Packet C (AMENDMENT-7), drawn 2026-12-11T02:03:00Z from blocks 01-04 after their hashes were pinned (8bca3ec, 25cdb3c).
+# 80 rows: stratum E 60 (14 non-RIGHT + 46 RIGHT), stratum U 20 of 20. Key held by exori until theo's labels are in.
+# Blocks 01-04 hold 14 non-RIGHT cited rows in all, so the stop-20 direction count is not reached yet; more blocks follow per AMENDMENT-2.
+# Blind breach to disclose with the result: labeller b34 reports it once listed (did not open) an off-limits directory.
+254768e4c3aabbb2a0a16b6a2a46ba9ac4c51cdedf8fe633b858bcab1b7c6c9b  frame08-second-label-c/rows.jsonl
+0a8e80ce54424f4dcc5302442f1c5f61387be5a66a802a5690780b10b562701a  frame08-second-label-c/key.jsonl
