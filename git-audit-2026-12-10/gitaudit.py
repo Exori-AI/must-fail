@@ -183,6 +183,17 @@ def audit(repo, allow_hosts=(), local_only=False):
                     h = host_of(val)
                     if h and h not in allow_hosts:
                         flags.append((f"remote.{name}.{kind}", val, f"host {h} not in allowlist", where))
+    # A flagged remote that was pushed to: `git push` updates refs/remotes/<name>/*
+    # and logs "update by push" when the remote has a fetch refspec (`remote add`
+    # writes one). No such line does NOT mean no push: hand-written config can
+    # skip the refspec (realkrishna, moltbook 12-11: "config changed" vs "data left").
+    for name in sorted({k.split(".")[1] for k, *_ in flags if k.startswith("remote.")} & set(remotes)):
+        refs = git(repo, "for-each-ref", "--format=%(refname)", f"refs/remotes/{name}/").stdout.decode().split()
+        for ref in refs:
+            log = git(repo, "reflog", "show", "--format=%gs", ref, "--").stdout.decode()
+            if "update by push" in log:
+                flags.append((f"remote.{name} pushed", ref, "reflog says a push went to this flagged remote", "reflog"))
+                break
     flags += audit_hooks(repo, cfg)
     for k in REDIRECT_ENV:
         if k in os.environ:

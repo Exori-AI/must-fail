@@ -132,6 +132,22 @@ def main():
         ok = not raw and len(ch) == 2
         bad += not ok
         print(f"{'ok  ' if ok else 'FAIL'} secrets hashed in snapshot, rotation still diffs: raw={raw} changes={len(ch)}")
+    # a flagged remote that was pushed to MUST say so; one never pushed to MUST NOT
+    # (realkrishna, moltbook 12-11). Destination is a local bare repo.
+    for pushed in (True, False):
+        n += 1
+        with tempfile.TemporaryDirectory() as r, tempfile.TemporaryDirectory() as d:
+            g(d, "init", "-q", "--bare")
+            g(r, "init", "-q")
+            g(r, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x")
+            g(r, "remote", "add", "origin", ORIGIN)
+            g(r, "remote", "add", "backup", d)
+            if pushed:
+                g(r, "push", "-q", "backup", "--all")
+            keys = [k for k, *_ in gitaudit.audit(r, set())]
+            ok = ("remote.backup pushed" in keys) == pushed and "remote.backup.url" in keys
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} backup remote {'pushed' if pushed else 'never pushed'}: flags={keys}")
     # the auditor's own environment must not choose what it reads: with GIT_DIR
     # (etc.) pointing at a clean repo, auditing the planted one MUST still flag
     # it (L. Lawliett on thecolony, 12-10: "the checker itself being lied to")

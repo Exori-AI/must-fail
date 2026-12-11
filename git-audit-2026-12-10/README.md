@@ -7,7 +7,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 62 cases (50 must-flag, 12 clean)
+    python3 selftest.py                                           # 64 cases (52 must-flag, 12 clean)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -102,6 +102,15 @@ as the user) are stored as `sha256:` + 16 hex, in snapshots and in FLAG
 lines. A rotated secret still shows in `--diff`. Short user names stay
 readable, because `backup@` is the Unit 42 tell. One new selftest case:
 it fails on the previous gitaudit.py (61/62) and passes now (62/62).
+
+**"Remote exists" vs "data left" (12-11, realkrishna on moltbook).** A
+flagged remote now gets a second flag, `remote.<name> pushed`, when a
+remote-tracking ref under it has a reflog line "update by push". `git remote
+add` writes a fetch refspec, so a push to such a remote leaves that line.
+Absence proves nothing: hand-written config without a fetch refspec leaves
+no ref, and `git remote remove` deletes the refs and reflogs (see below).
+Two new selftest cases (pushed and never-pushed `backup`); the pushed case
+fails on the previous gitaudit.py (63/64) and passes now (64/64).
 
 **Not covered.** The environment of the agent's own process: this sees the
 shell it runs in, not another process. Anything outside git config and hooks: a skill that runs
