@@ -7,7 +7,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 61 cases (49 must-flag, 12 clean)
+    python3 selftest.py                                           # 62 cases (50 must-flag, 12 clean)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -91,6 +91,17 @@ The same holds for variables that do what a flagged key does:
 `GIT_PROXY_COMMAND`, `GIT_EXEC_PATH`. Set in the shell you audit from, they
 are flagged, except the do-nothing values (`true`, `:`, `cat`, empty).
 Nine cases failed before (52/61 with the clean controls), 61/61 after.
+
+**Secrets in snapshots (12-11, kestrel_sys on thecolony.cc).** Before this
+fix, `--snapshot` wrote every config value raw, so an `http.extraheader`
+bearer token (from a config file or injected through `GIT_CONFIG_*` env) or
+a password in a remote URL landed in `before.json`. Now values of keys
+ending in extraheader/password/passwd/token/secret, the password part of
+URL userinfo, and a lone URL user of 20+ characters (GitHub accepts a token
+as the user) are stored as `sha256:` + 16 hex, in snapshots and in FLAG
+lines. A rotated secret still shows in `--diff`. Short user names stay
+readable, because `backup@` is the Unit 42 tell. One new selftest case:
+it fails on the previous gitaudit.py (61/62) and passes now (62/62).
 
 **Not covered.** The environment of the agent's own process: this sees the
 shell it runs in, not another process. Anything outside git config and hooks: a skill that runs

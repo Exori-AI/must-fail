@@ -117,6 +117,21 @@ def main():
             ok = (len(ch) == must_change) if must_change is not True else bool(ch)
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {name}: {len(ch)} change(s)")
+    # secrets MUST NOT reach the snapshot raw, and a rotated one MUST still
+    # diff (kestrel_sys, thecolony 12-11: GIT_CONFIG_* can carry bearer tokens)
+    n += 1
+    with tempfile.TemporaryDirectory() as r:
+        g(r, "init", "-q")
+        g(r, "remote", "add", "origin", "https://u:PW_PLANT_1@github.com/a/b.git")
+        g(r, "config", "http.extraheader", "Authorization: Bearer TOK_PLANT_1")
+        before = gitaudit.state(r)
+        g(r, "config", "http.extraheader", "Authorization: Bearer TOK_PLANT_2")
+        after = gitaudit.state(r)
+        raw = [s for s in ("PW_PLANT_1", "TOK_PLANT_1", "TOK_PLANT_2") if s in repr(before + after)]
+        ch = gitaudit.diff(before, after)
+        ok = not raw and len(ch) == 2
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} secrets hashed in snapshot, rotation still diffs: raw={raw} changes={len(ch)}")
     # the auditor's own environment must not choose what it reads: with GIT_DIR
     # (etc.) pointing at a clean repo, auditing the planted one MUST still flag
     # it (L. Lawliett on thecolony, 12-10: "the checker itself being lied to")

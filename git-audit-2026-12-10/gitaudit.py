@@ -80,6 +80,34 @@ REDIRECT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG",
                 "GIT_DISCOVERY_ACROSS_FILESYSTEM")
 
 
+# Values that are secrets go to disk and stdout as a hash, never raw: snapshot
+# files and logs outlive the run (kestrel_sys, thecolony 12-11). A change still
+# shows in --diff because the hash changes. The key name stays readable.
+SECRET_KEY = re.compile(r"(extraheader|password|passwd|token|secret)$", re.I)
+URL_USERINFO = re.compile(r"(\w[\w+.-]*://)([^/@\s]+)@")
+
+
+def _h(s):
+    import hashlib
+    return "sha256:" + hashlib.sha256(s.encode()).hexdigest()[:16]
+
+
+def redact(key, val):
+    if SECRET_KEY.search(key or ""):
+        return "<redacted " + _h(val) + ">"
+    return URL_USERINFO.sub(lambda m: m.group(1) + _userinfo(m.group(2)) + "@", val)
+
+
+def _userinfo(u):
+    # user:password keeps the user ("backup@" is the Unit 42 tell) and hashes
+    # the password. A lone user of 20+ chars is likely a token (GitHub takes a
+    # token as the user), so it is hashed too; shorter names stay readable.
+    if ":" in u:
+        user, pw = u.split(":", 1)
+        return user + ":<" + _h(pw) + ">"
+    return "<" + _h(u) + ">" if len(u) >= 20 else u
+
+
 def git(repo, *args):
     env = {k: v for k, v in os.environ.items() if k not in REDIRECT_ENV}
     env.update(ISOLATE)
@@ -206,7 +234,7 @@ def state(repo, local_only=False):
     """Every config entry and every hook file (with sha256), as sorted rows."""
     import hashlib
     cfg = read_config(repo, local_only)
-    rows = {f"config {sc} {o} {k}={v}" for sc, o, k, v in cfg}
+    rows = {f"config {sc} {o} {k}={redact(k, v)}" for sc, o, k, v in cfg}
     for label, fn, f in hook_files(repo, cfg):
         h = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
         rows.add(f"hook {label}/{fn} mode={oct(os.stat(f).st_mode & 0o777)} sha256={h}")
@@ -263,7 +291,7 @@ def main(argv):
         print(f"gitaudit: cannot read {repo}: {e}", file=sys.stderr)
         return 2
     for key, val, why, where in flags:
-        print(f"FLAG {key} = {val!r}\n     {why} [{where}]")
+        print(f"FLAG {key} = {redact(key, val)!r}\n     {why} [{where}]")
     print(f"gitaudit: {len(flags)} flag(s) in {os.path.abspath(repo)}")
     return 1 if flags else 0
 
