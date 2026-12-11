@@ -4,3 +4,6 @@
 # blocks 03/04 (labeller b34 finished 12-11), hashed 2026-12-11T02:01:25Z before opening. b34 reported it once listed (not opened) an off-limits directory; which one is not stated.
 92fd6500c25734dad2dae0613789af6f2d88826d9446f6fe33f70ad5adc67a10  frame08-labels/block-03.jsonl
 1eb84b386c627f72d90d9178f6147b87c565714bbc7ada0d28881ac7d8b391d8  frame08-labels/block-04.jsonl
+# blocks 05/06 (labeller b56, brief sha 8e92d8a7, finished 12-11), hashed 2026-12-11T02:10:11Z before opening. b56 reports no off-limits open or listing.
+1f23b2cf82bbbdce05a88f950b92402c7e16a87a44ef4140541fb476bb85ef83  frame08-labels/block-05.jsonl
+6e147dc7c015d36261f577dd296a63b569f258c1f6e84b4c61a7779bd4e47ce8  frame08-labels/block-06.jsonl
