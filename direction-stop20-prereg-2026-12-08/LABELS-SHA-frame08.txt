@@ -7,3 +7,4 @@
 # blocks 05/06 (labeller b56, brief sha 8e92d8a7, finished 12-11), hashed 2026-12-11T02:10:11Z before opening. b56 reports no off-limits open or listing.
 1f23b2cf82bbbdce05a88f950b92402c7e16a87a44ef4140541fb476bb85ef83  frame08-labels/block-05.jsonl
 6e147dc7c015d36261f577dd296a63b569f258c1f6e84b4c61a7779bd4e47ce8  frame08-labels/block-06.jsonl
+block-07 (items 145-150 only, cap; brief b7 sha fb760113cadf41b9) 31f8dc28e68114d3d354dc315d14c360f13d621e405dfe873b54c8737b81f278  pinned 2026-12-11T02:14:26Z before cut08 run
