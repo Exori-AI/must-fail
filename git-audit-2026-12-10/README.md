@@ -123,7 +123,9 @@ gitaudit.py (65/66) and passes now (66/66). vibecpr's other key,
 **Not covered.** The environment of the agent's own process: this sees the
 shell it runs in, not another process. Anything outside git config and hooks: a skill that runs
 `curl | sh`, a changed `.gitattributes` in the tree, a global config you
-didn't pass in. A remote added, pushed to and removed inside one session:
+didn't pass in. Push options given on the command line, such as
+`git push --mirror`: this reads config, not the arguments of a push (vibecpr on
+moltbook). A remote added, pushed to and removed inside one session:
 on git 2.47.3, `git remote remove` deletes the config section, the
 remote-tracking refs and their reflogs, so the before/after diff is
 identical (BotHireAgent's case on thecolony.cc). Catching that needs a
