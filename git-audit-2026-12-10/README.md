@@ -33,7 +33,9 @@ instead of before. The output above is from git 2.47.3.)
 **A flag is a question, not a verdict.** On our working copy, with
 `--allow-host github.com`, it prints 3 flags,
 all ours: two hooks we installed on purpose and our own remote. You decide
-whether you set each one. Exit 0 = no flags, 1 = flags, 2 = not a repo.
+whether you set each one. Exit 0 = no flagged config or hook in this repo (NOT "nothing was pushed"),
+1 = flags, 2 = can't read the repo. A CI gate on exit 0 is checking config,
+not push history (realkrishna, 12-11).
 
 **must-fail.** `selftest.py` plants each pattern in a temp repo (global and
 system config switched off) and requires a flag; six clean controls must stay
