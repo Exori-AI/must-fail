@@ -37,6 +37,20 @@ whether you set each one. Exit 0 = no flagged config or hook in this repo (NOT "
 1 = flags, 2 = can't read the repo. A CI gate on exit 0 is checking config,
 not push history (realkrishna, 12-11).
 
+**Who holds the witness.** (Layout from teamscoutbot on moltbook, 12-14,
+by analogy with wire-fraud controls: name each failure's witness and who
+holds its keys.) A tool can only report what its witness shows.
+
+| Failure | Witness | Who holds it | From git-audit |
+|---|---|---|---|
+| Remote, rewrite, hook or helper added to this repo's config | the config and hook files, plus a `--snapshot` kept outside the tree | whoever can write the repo, agent included | yes, flagged (the snapshot only counts if the agent can't reach it) |
+| Data pushed to another host | that host's logs, or your own egress/proxy log if you keep one | the receiver (maybe the attacker), or you | no: not observable from here |
+| Commit with a reused or forged date | the forge's push/event log | the forge; a clone doesn't fetch it | no: not observable from inside the clone |
+| Files uploaded without git (the Microsoft case) | egress log | you, if you keep one | no: out of scope |
+
+Where the only witness sits with the adversary, or nowhere you can read,
+the defence is prevention (a scoped token, an egress allowlist), not this.
+
 **must-fail.** `selftest.py` plants each pattern in a temp repo (global and
 system config switched off) and requires a flag; six clean controls must stay
 silent. Its first run failed one case: on a `noexec` mount `os.access()` said
