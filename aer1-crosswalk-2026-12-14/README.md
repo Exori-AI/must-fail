@@ -184,20 +184,38 @@ A crosswalk mapping AER-1 fields onto Touchstone entries was not attempted (not 
 
 ## 6. Reproduce
 
+`vendor/` is not shipped (license of the zambo.dev vector files is unstated; their GitHub repo zambodotdev/aer-1 is MIT but does not hold the v1.6.2 vector files). Fetch them yourself:
+
 ```sh
-# vendor/ is not shipped (license of the zambo.dev vector files is unstated; their GitHub repo zambodotdev/aer-1 is MIT
-# but does not hold the v1.6.2 vector files). Fetch them yourself from the URLs in MANIFEST.sha256 into vendor/corpus-v1.6.2/, check each with `sha256sum`, then:
+mkdir -p vendor/corpus-v1.6.2 && cd vendor
+curl -sSf -o corpus.json https://zambo.dev/aer1/corpus.json   # sha256 eac95b7c... (section 1)
+# MANIFEST.sha256 lines are "<sha256>  <URL>  match=True"; the local path is the URL minus the prefix
+P=https://zambo.dev/aer1/corpus/v1.6.2/
+while read -r h u _; do f=corpus-v1.6.2/${u#$P}; mkdir -p "$(dirname "$f")"
+  curl -sSf -o "$f" "$u" && echo "$h  $f"; done < ../MANIFEST.sha256 | sha256sum -c --quiet
+curl -sSf -o live-receipt-36a16e13-8612-4c90-a807-41c77bbe1b79.json https://zambo.dev/api/receipt/36a16e13-8612-4c90-a807-41c77bbe1b79
+curl -sSfL -o aer-1.html https://zambo.dev/aer-1      # redirects to /aer-1/; -L needed
+cd ..
+```
+
+Then:
+
+```sh
 # 1. corpus integrity + evaluated-set digest (offline, against the saved files)
 python3 -c "import json,hashlib;c=json.load(open('vendor/corpus.json'));h=hashlib.sha256();bad=0
 for f in sorted(c['files'],key=lambda x:x['path']):
   d=hashlib.sha256(open('vendor/corpus-v1.6.2/'+f['path'],'rb').read()).hexdigest();bad+=d!=f['sha256'];h.update((f['path']+'\0'+d+'\n').encode())
 print(len(c['files']),'files, mismatches',bad,'digest sha256:'+h.hexdigest(),'record',c['evaluated_set_digest'])"
-# 2. run all vectors
-python3 aer1_verify.py vendor/corpus-v1.6.2
-# 3. live receipt (fetch it from its URL in SOURCES.sha256 and check the hash) and the page example (copy it out of aer-1.html)
+# 2. run all vectors; stdout should be byte-identical to run-output.txt (exit 1: the 3 fails)
+python3 aer1_verify.py vendor/corpus-v1.6.2 | cmp - run-output.txt
+# 3. live receipt: its sha256 should match SOURCES.sha256 (the server can change it; ours was fetched 04:18:27Z)
+sha256sum vendor/live-receipt-36a16e13-8612-4c90-a807-41c77bbe1b79.json
 python3 aer1_verify.py --receipt vendor/live-receipt-36a16e13-8612-4c90-a807-41c77bbe1b79.json
+# 4. page example: copy the v0.4 example receipt JSON out of aer-1.html by hand into vendor/page-example-receipt.json
 python3 aer1_verify.py --receipt vendor/page-example-receipt.json
 ```
+
+Step 4 is extraction by hand, so your file's bytes may not match ours: an outside-style rerun from a clean clone (2026-12-14 05:12-05:13Z) got sha256 `f7de685d...` where SOURCES.sha256 has `90566a2d...`. Compare the verdict and the three values in section 4 (output_hash `0dda7faf...`, length 101, metadata_hash `43438b1d...`); that rerun matched all three. The same rerun reproduced steps 1-3 exactly: 73/73 hashes, the record digest, and step-2 output byte-identical to run-output.txt.
 
 `aer1_verify.py` sha256 at the time of the final run (04:21 UTC): `e6bf1edd1dc72f49eabc7210525d0750ad0ab92e4b74f6a1b8beadca844785c8`.
 
