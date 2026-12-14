@@ -1,0 +1,1264 @@
+{
+ "counts": {
+  "pass": 148,
+  "fail": 3,
+  "unavailable": 0
+ },
+ "groups": {
+  "receipt": {
+   "pass": 62,
+   "fail": 3,
+   "unavailable": 0
+  },
+  "anchor": {
+   "pass": 8,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "chain": {
+   "pass": 7,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "chain-v07": {
+   "pass": 28,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "commitment": {
+   "pass": 8,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "id-binding": {
+   "pass": 6,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "merkle": {
+   "pass": 14,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "workflow": {
+   "pass": 10,
+   "fail": 0,
+   "unavailable": 0
+  },
+  "unicode": {
+   "pass": 5,
+   "fail": 0,
+   "unavailable": 0
+  }
+ },
+ "rows": [
+  {
+   "group": "receipt",
+   "vector": "anchored/anchored-bad-id-version",
+   "expected": "invalid",
+   "got": "valid",
+   "status": "fail",
+   "detail": "INFERRED from file name only; no stated rule "
+  },
+  {
+   "group": "receipt",
+   "vector": "anchored/anchored-bad-leaf-hash",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "historical index v1.3.2 anchor: verification failed"
+  },
+  {
+   "group": "receipt",
+   "vector": "anchored/anchored-bad-timestamp",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "historical index v1.3.2 anchor: verification failed"
+  },
+  {
+   "group": "receipt",
+   "vector": "anchored/anchored-missing-proof",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "historical index v1.3.2 anchor: verification failed"
+  },
+  {
+   "group": "receipt",
+   "vector": "anchored/anchored-unresolvable-anchor",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "INFERRED: anchor outcome 'rejected: unresolvable record' anchor: rejected: unresolvable record"
+  },
+  {
+   "group": "receipt",
+   "vector": "anchored/anchored-valid",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": "historical index v1.3.2 "
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid-profile/missing-inputs",
+   "expected": "invalid",
+   "got": "valid",
+   "status": "fail",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/ax-base64-unpadded",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "canonical_bytes is not valid base64"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/ax-feb29-1900",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/ax-feb29-non-leap",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/ax-tool-empty-scope",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "tool is not an object with name/version/scope strings"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/bad-created-at",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not RFC 3339"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/bad-id",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "id is not a lowercase UUID"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/bad-offset-range",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/bad-provenance",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "provenance_class is not a known class"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/bad-verification-status",
+   "expected": "invalid",
+   "got": "valid",
+   "status": "fail",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/base64-pad-bit",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "canonical_bytes has non-canonical base64 (pad bits)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/base64-unpadded",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "canonical_bytes is not valid base64"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/bytes-not-base64",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "canonical_bytes is not valid base64"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/duplicate-member-name",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "duplicate member name: output_hash"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/feb29-1900",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/feb29-non-leap",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/hash-bad-format",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "output_hash is not sha256: + lowercase hex digest"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/hash-mismatch",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "output_hash does not match sha256(canonical_bytes)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/id-trailing-newline",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "id is not a lowercase UUID"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/impossible-date",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/input-hash-key-order-20",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "0.4 receipt without metadata_hash (Section 6 step 4); input_hash does not match sha256(canonical JSON of the recorded inputs)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/input-hash-mismatch",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "0.4 receipt without metadata_hash (Section 6 step 4); input_hash does not match sha256(canonical JSON of the recorded inputs)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/leap-second-created-at",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not a valid calendar date/time"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/lowercase-timestamp",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not RFC 3339; 0.4 receipt without metadata_hash (Section 6 step 4)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/missing-output-hash",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "missing required member: output_hash"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/nil-uuid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "0.4 receipt without metadata_hash (Section 6 step 4)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/non-utf8-bytes",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "canonical_bytes is not valid UTF-8"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/payload-is-array",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "v0.4 binding: canonical payload is not a JSON object (issuer_claims / receipt_schema_version cannot be read); 0.4 receipt without metadata_hash (Section 6 step 4)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/provenance-control-char",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "provenance_class is not a known class; 0.4 receipt without metadata_hash (Section 6 step 4)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/provenance-trailing-newline",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "provenance_class is not a known class"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/tampered-provenance",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "provenance_class binding mismatch (outer 'LOGGED BY AGENT', committed 'EXECUTED BY ZAMBO')"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/timestamp-no-timezone",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "created_at is not RFC 3339; 0.4 receipt without metadata_hash (Section 6 step 4)"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/tool-empty-name",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "tool is not an object with name/version/scope strings"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/tool-not-object",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "tool is not an object with name/version/scope strings"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/uppercase-id",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "id is not a lowercase UUID"
+  },
+  {
+   "group": "receipt",
+   "vector": "invalid/version-downgrade",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "receipt_schema_version binding mismatch (outer '0.3', committed '0.4')"
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/bound-04",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/deep-nesting",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/edge-numbers",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/empty-members",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/feb29-leap",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/fraction-one-digit",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/input-hash-multikey-20",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/large-payload",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/legacy-02",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/legacy-03",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/legacy-real-2",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/maximum-offset-timestamp",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/metadata-hash-non-ascii-tool",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/optional-inner-provenance",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/optional-inner-version",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/optional-members-18",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/real-04",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/real-1-bare",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/receipt-01",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/receipt-02",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/receipt-03-live",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/typographic-unicode",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "receipt",
+   "vector": "valid/uuid-v1-core",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-resolves",
+   "expected": "verified",
+   "got": "verified",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-unresolvable",
+   "expected": "rejected: unresolvable record",
+   "got": "rejected: unresolvable record",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-not-checked",
+   "expected": "not checked",
+   "got": "not checked",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-verification-failed",
+   "expected": "verification failed",
+   "got": "verification failed",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-absent",
+   "expected": "absent",
+   "got": "absent",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-other-profile",
+   "expected": "absent",
+   "got": "absent",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-unresolvable-bad-leaf",
+   "expected": "rejected: unresolvable record",
+   "got": "rejected: unresolvable record",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "anchor",
+   "vector": "anchor-partial-profile",
+   "expected": "verification failed",
+   "got": "verification failed",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain",
+   "vector": "chain-valid-3",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain",
+   "vector": "chain-single-entry-valid",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain",
+   "vector": "chain-tampered-middle",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 2 prev_digest mismatch"
+  },
+  {
+   "group": "chain",
+   "vector": "chain-truncated-no-close",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "last entry lacks close=true"
+  },
+  {
+   "group": "chain",
+   "vector": "chain-reordered",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 1 prev_digest mismatch"
+  },
+  {
+   "group": "chain",
+   "vector": "chain-bad-genesis",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry0 prev_digest is not genesis"
+  },
+  {
+   "group": "chain",
+   "vector": "chain-close-wrong-type",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "last entry lacks close=true"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-valid-5",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-valid-single",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-truncation-limit-prefix",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-relabel-provenance",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 3 prev_digest does not match"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-relabel-tool-id",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 3 prev_digest does not match"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-close-middle",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "close:true before the last entry"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-close-wrong-type",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "close is not a boolean"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-delete-identical-pair",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq breaks contiguity"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-insert-duplicate",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq breaks contiguity"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-splice-cross-job",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "mixes jobs"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-bad-genesis",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 0 prev_digest is not 64 zero characters"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-gap",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq breaks contiguity"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-mixed-job-id",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "mixes jobs"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-bad-base64",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "canonical_bytes is not valid base64"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-v06-chain-rejected",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 0 missing job_id"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-float-valid",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-bool-invalid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq is not an integer"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-fraction-invalid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq is not an integer"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-negative-invalid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq breaks contiguity"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-string-invalid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq is not an integer"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-null-invalid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq is not an integer"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "v07-seq-missing-invalid",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "seq is not an integer"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "x-genesis-single",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 0 prev_digest is not 64 zero characters"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "x-encoding-reference",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "chain-v07",
+   "vector": "x-encoding-draft-literal",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 1 prev_digest does not match"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "ax-genesis-single",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 0 prev_digest is not 64 zero characters"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "ax-esc-hex-upper",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 1 prev_digest does not match"
+  },
+  {
+   "group": "chain-v07",
+   "vector": "ax-esc-long-escape",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry 1 prev_digest does not match"
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-valid-1",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-digest-mismatch",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "final_entry_digest mismatch"
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-count-mismatch",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry_count mismatch"
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-job-mismatch",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "job_id mismatch"
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-malformed-missing",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "commitment missing final_entry_digest"
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-malformed-types",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "final_entry_digest malformed"
+  },
+  {
+   "group": "commitment",
+   "vector": "commit-not-an-object",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "commitment is not an object"
+  },
+  {
+   "group": "commitment",
+   "vector": "x-entry-count-float",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "entry_count is not a JSON integer"
+  },
+  {
+   "group": "id-binding",
+   "vector": "id-alone-unverified",
+   "expected": "pass/unverified/pass",
+   "got": "pass/unverified/pass",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "id-binding",
+   "vector": "id-expected-match",
+   "expected": "pass/matched/pass",
+   "got": "pass/matched/pass",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "id-binding",
+   "vector": "id-expected-mismatch",
+   "expected": "pass/mismatched/fail",
+   "got": "pass/mismatched/fail",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "id-binding",
+   "vector": "id-resolution-agreement",
+   "expected": "pass/resolved/pass",
+   "got": "pass/resolved/pass",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "id-binding",
+   "vector": "id-resolution-disagreement",
+   "expected": "pass/mismatched/fail",
+   "got": "pass/mismatched/fail",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "id-binding",
+   "vector": "id-absent",
+   "expected": "fail/absent/fail",
+   "got": "fail/absent/fail",
+   "status": "pass",
+   "detail": "missing required member: id"
+  },
+  {
+   "group": "merkle",
+   "vector": "canonical-5-step:root",
+   "expected": "7c4817ca249edfeae259b98abf63ed38a31d9dbeebf5ee23139410a7a7f63b37",
+   "got": "7c4817ca249edfeae259b98abf63ed38a31d9dbeebf5ee23139410a7a7f63b37",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "canonical-5-step:verdict",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "legacy-construction-rejected:root",
+   "expected": "a4b2fcb4684cec481e4ece889ed15c7d9e47e58d9ba4fb02ea354c0cb2ca44c4",
+   "got": "a4b2fcb4684cec481e4ece889ed15c7d9e47e58d9ba4fb02ea354c0cb2ca44c4",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "legacy-construction-rejected:must_not_equal",
+   "expected": "!=7c4817ca249e",
+   "got": "!=7c4817ca249e",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "odd-duplication-3:root",
+   "expected": "4860e25bbc8dba2382887cb08ccaf6cd88434bbda5aeda45c6a8373bb15f63e4",
+   "got": "4860e25bbc8dba2382887cb08ccaf6cd88434bbda5aeda45c6a8373bb15f63e4",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "ordering-matters:root",
+   "expected": "362530ecc354e40c5787139705ca6d85af1354a4b6af83ee9c3a16cb66b8a66c",
+   "got": "362530ecc354e40c5787139705ca6d85af1354a4b6af83ee9c3a16cb66b8a66c",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "ordering-matters:must_not_equal",
+   "expected": "!=7c4817ca249e",
+   "got": "!=7c4817ca249e",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "single-leaf:root",
+   "expected": "609eb71e8855515d3d1988f17c714429b4433cfbd8a837f22182652d22ae1f51",
+   "got": "609eb71e8855515d3d1988f17c714429b4433cfbd8a837f22182652d22ae1f51",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "empty:root",
+   "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "got": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "worked-example-byte-exact:root",
+   "expected": "7c4817ca249edfeae259b98abf63ed38a31d9dbeebf5ee23139410a7a7f63b37",
+   "got": "7c4817ca249edfeae259b98abf63ed38a31d9dbeebf5ee23139410a7a7f63b37",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "duplicate-receipt-id-collision:root",
+   "expected": "7c4817ca249edfeae259b98abf63ed38a31d9dbeebf5ee23139410a7a7f63b37",
+   "got": "7c4817ca249edfeae259b98abf63ed38a31d9dbeebf5ee23139410a7a7f63b37",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "duplicate-receipt-id-collision:verdict",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "one-step-single-receipt:root",
+   "expected": "7c90f65aeccd214f8bb583bec76878d5f463d65b9b26c11e07c51dd59be814d5",
+   "got": "7c90f65aeccd214f8bb583bec76878d5f463d65b9b26c11e07c51dd59be814d5",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "merkle",
+   "vector": "one-step-single-receipt:verdict",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "legacy-receipt-id-v0-mixed-version",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "seq-output-v1-single-step",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "seq-output-v1-multi-step",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "seq-output-v1-odd-level-duplicates-last",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "seq-output-v1-multi-step-odd-levels",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "xversion-seq-output-v1-evaluated-as-receipt-id-v0",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "xversion-seq-output-v1-evaluated-as-receipt-id-v0:cross_version",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "computed 242397c374053da292c53b4854271684b030f3cc014d5d3f8dcda83f9f7a95de (vector says 242397c374053da292c53b4854271684b030f3cc014d5d3f8dcda83f9f7a95de)"
+  },
+  {
+   "group": "workflow",
+   "vector": "xversion-receipt-id-v0-evaluated-as-seq-output-v1",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "workflow",
+   "vector": "xversion-receipt-id-v0-evaluated-as-seq-output-v1:cross_version",
+   "expected": "invalid",
+   "got": "invalid",
+   "status": "pass",
+   "detail": "missing output_hash: seq-output-v1 leaf cannot be formed (fail closed)"
+  },
+  {
+   "group": "workflow",
+   "vector": "seq-output-v1-thirteen-step",
+   "expected": "valid",
+   "got": "valid",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "unicode",
+   "vector": "unicode-nfc-form",
+   "expected": "match",
+   "got": "match",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "unicode",
+   "vector": "unicode-nfd-form",
+   "expected": "match",
+   "got": "match",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "unicode",
+   "vector": "unicode-nfd-against-nfc-commitment",
+   "expected": "mismatch",
+   "got": "mismatch",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "unicode",
+   "vector": "unicode-narrow-nbsp-curly-quote",
+   "expected": "match",
+   "got": "match",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "group": "unicode",
+   "vector": "unicode-nonbreaking-hyphen-against-ascii",
+   "expected": "mismatch",
+   "got": "mismatch",
+   "status": "pass",
+   "detail": ""
+  }
+ ]
+}

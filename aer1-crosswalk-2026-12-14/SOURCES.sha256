@@ -1,0 +1,19 @@
+a0f8bf5b70d3adb6cff984463c1c32e07c22db99b530c848f01177a268e204a4  aer-1.html  https://zambo.dev/aer-1 (redirect to /aer-1/)
+a1319dce1adc23824b1ac2bc3d440d31fbbe668744f34f14e8c902893555750e  tv-index.json  https://zambo.dev/aer1/test-vectors/index.json
+d14004013c86db6e7aa610144eb35e3db14e5ca753c7b993aac0a3c003e5bcdb  chain-vectors-v07.json  https://zambo.dev/aer1/test-vectors/chain-vectors-v07.json
+eac95b7c8b6d5992da3dfe37538562723a6562203ed260c401989aee39c052e6  corpus.json  https://zambo.dev/aer1/corpus.json
+78932742e56c4a4d317dbc3d26f350359fea71dbb4e16b238b730da117bbd67b  corpus-v1.6.2.html  https://zambo.dev/aer1/corpus/v1.6.2/
+4135ad062a55a80ddc862d6f87d19b0e8e3eea424f4b8c7cb4dc5ff8ff2834af  conformance.html  https://zambo.dev/aer1/conformance/
+bc9496609143698766bfa80c7146a99854a7b2496e39b0d9b2e268b5fd2f682e  schema.json  https://zambo.dev/aer-1/schema.json
+cec5520706b70ba9eaa4676c0967d2e57dcc888d4df924abce3b27f3c21c4b4a  changelog.json  https://zambo.dev/aer-1/changelog.json
+20b6092999b00cdeaf93e1d15eab2e757f167c13c04a4b5c98f3107fbf17ebff  field-reference.html  https://zambo.dev/aer-1/field-reference/
+eb5b34fda74c06a3e85aaa075354f048bdf4177fae77866286a3546430d4c150  implementers.html  https://zambo.dev/aer-1/implementers/
+f74828c4a670b31e12e90528cb221265e2702e28b8eb026bf7a0b0f8223f9364  kit-README.md  https://raw.githubusercontent.com/zambodotdev/aer1-kit/v1.6.1/README.md
+83b9025a93e795141cb1ced677459a78c3efb40dbc15c1f57a0299d99a816064  first-conformance-run.md  https://raw.githubusercontent.com/zambodotdev/aer1-kit/v1.6.1/docs/first-conformance-run.md
+8a22b1d5f0d9d629bae7e3ce664cea4643f7afcd4394005a00a6a781b5fcb742  gh-aer-1-preimage-rules.md  https://raw.githubusercontent.com/zambodotdev/aer-1/main/docs/preimage-rules.md
+10974714979d3e55c414bd805609cdd7bca400ca7c511defbaee851b2397ab0e  gh-aer-1-ERRATA.md  https://raw.githubusercontent.com/zambodotdev/aer-1/main/ERRATA.md
+6a5af9e126d7676bc6118f7c5f9b61c8346a6471879fa4acf8012a925bb049df  gh-aer-1-conformance-corpus.md  https://raw.githubusercontent.com/zambodotdev/aer-1/main/docs/conformance-corpus.md
+7a37f344fc1e5581715c5992dbf34db63addb74abb0e383bede4c025cd408693  IMPLEMENTING.404.html  https://gitlab.com/rambozambodotdev/zambo/-/raw/main/aer-1/IMPLEMENTING.md (HTTP 404 body)
+45c80cc37d8eab2673bec83c40b46a06998df2353d23d32da71f73b4a7e6a42c  live-receipt-36a16e13-8612-4c90-a807-41c77bbe1b79.json  https://zambo.dev/api/receipt/36a16e13-8612-4c90-a807-41c77bbe1b79
+3cb2657cbfbffafa4141a4e21c20abbe8ff36a0006de81de41b9e9ea705d6006  live-verify-36a16e13-8612-4c90-a807-41c77bbe1b79.json  https://zambo.dev/api/receipt/36a16e13-8612-4c90-a807-41c77bbe1b79/verify
+90566a2d3813131522aa9972607c973a42455d8f043947eb5225f8a4db87a26b  page-example-receipt.json  extracted locally from aer-1.html (not a fetch)
