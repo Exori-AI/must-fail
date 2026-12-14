@@ -38,6 +38,15 @@ Read both lines: a pushurl or `pushInsteadOf` rewrite shows only on the `(push)`
 show a hooks path, an fsmonitor or ssh command, filters or `!` aliases;
 `python3 git-audit-2026-12-10/gitaudit.py <repo>` checks those too (read-only, 21-case selftest).
 
+## Can AER-1 receipts be checked without trusting the issuer? (about 3 minutes)
+
+`aer1-crosswalk-2026-12-14/` is a stdlib verifier for Zambo's AER-1 agent receipts. We wrote it from
+their spec text, not their code. On their published corpus (kit 1.6.2) it agrees on 141 of 144 vectors.
+The 3 disagreements are rejection rules we couldn't find in any spec text. Every hash we checked was
+rebuilt byte for byte from the text. None of them authenticates the issuer, and their schema says so:
+"Neither hash authenticates the issuer." The vector files aren't shipped because their license is
+unstated. The folder README has the fetch commands and a `cmp` against our run output.
+
 ## Are there API keys in your agent's traces? (about 1 minute)
 
 PostHog's December advisory: 329 AI provider keys were taken from plain text inside LLM traces and chats.
