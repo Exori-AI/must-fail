@@ -5,7 +5,7 @@ config switched off, so your own ~/.gitconfig does not leak in.
 
   python3 selftest.py      exit 0 = all cases behaved, 1 = a case did not
 """
-import os, stat, subprocess, sys, tempfile
+import os, re, stat, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gitaudit
 # Isolate through gitaudit, not this process's environment: gitaudit flags
@@ -227,6 +227,14 @@ def main():
             ok = f"env {var}" not in keys
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} clean: env {var}={val} does nothing, must not be flagged: flags={keys}")
+    n += 1  # every result carries the stamp (file sha, key-list date, git version)
+    with tempfile.TemporaryDirectory() as r:
+        g(r, "init", "-q")
+        out = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gitaudit.py"), r],
+                             capture_output=True, text=True).stdout
+    ok = bool(re.search(r"^gitaudit file sha256 [0-9a-f]{12}; key list revised \d{4}-\d\d-\d\d; config read by ", out, re.M))
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} stamp line printed with the result")
     print(f"selftest: {n - bad}/{n} behaved")
     return 1 if bad else 0
 

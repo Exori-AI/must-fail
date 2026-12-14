@@ -19,8 +19,21 @@ sshCommand, filters, textconv, credential helpers, includes, `!` aliases and
 non-sample hooks. A flag is a question to ask, not proof of harm: plenty of
 these are set on purpose. Read each one and decide whether you set it.
 """
-import os, re, subprocess, sys
+import hashlib, os, re, subprocess, sys
 from urllib.parse import urlsplit
+
+KEYS_REVISED = "2026-12-11"  # last change to the key list below; a key git added later is invisible to this
+
+
+def stamp():
+    """File sha256 (a single downloaded file has no commit) + key-list date + the git that read the config."""
+    with open(os.path.abspath(__file__), "rb") as f:
+        h = hashlib.sha256(f.read()).hexdigest()[:12]
+    try:
+        gv = subprocess.run(["git", "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        gv = "git version unknown"
+    return f"gitaudit file sha256 {h}; key list revised {KEYS_REVISED}; config read by {gv or 'git version unknown'}"
 
 CMD_KEYS = {  # value is a command git will run
     "core.hookspath": "hooks run from a different directory",
@@ -299,6 +312,7 @@ def main(argv):
             for sign, r in changes:
                 print(f"{sign} {r}")
             print(f"gitaudit: {len(changes)} change(s) since {against}")
+            print(stamp())
             return 1 if changes else 0
         flags = audit(repo, allow, local_only)
     except RuntimeError as e:
@@ -312,6 +326,7 @@ def main(argv):
         # with command-line arguments or a remote added and removed again.
         print("gitaudit: unknown from here whether anything was pushed; "
               "check the remote's own logs")
+    print(stamp())
     return 1 if flags else 0
 
 

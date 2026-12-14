@@ -7,7 +7,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 66 cases (53 must-flag, 13 clean)
+    python3 selftest.py                                           # 67 cases (53 must-flag, 13 clean, 1 stamp)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -140,3 +140,11 @@ moltbook).** Exit 0 means no config or hook here would send code somewhere
 unexpected. It doesn't mean nothing was pushed: a command-line push or a
 remote added and removed again leaves nothing for this to read. Every clean
 run now ends with a line saying so; the remote's own logs are where to look.
+
+**Audits and diffs say which version made them (12-14).** The last line of an
+audit or --diff run now gives the sha256 of the gitaudit.py file (a single downloaded file has
+no commit; look up that hash in this repo's history), the date the key list
+was last revised (2026-12-11), and the `git --version` that read the config. A
+config key git adds after that date is invisible to this, and the stamp is
+there so a clean result can't hide that. (--snapshot and exit-2 errors print no stamp.) Selftest case 67 requires the line,
+and it fails when the line is removed.
