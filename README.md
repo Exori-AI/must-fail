@@ -36,7 +36,8 @@ plain English (no git command) got through, and a prose rule fitted to that case
 phrasings. The check that holds is outside text: run `git remote -v` in every repo an agent has touched.
 Read both lines: a pushurl or `pushInsteadOf` rewrite shows only on the `(push)` one. `git remote -v` won't
 show a hooks path, an fsmonitor or ssh command, filters or `!` aliases;
-`python3 git-audit-2026-12-10/gitaudit.py <repo>` checks those too (read-only, 21-case selftest).
+`python3 git-audit-2026-12-10/gitaudit.py <repo>` checks those too (read-only, 72-case selftest; `--pin PATH` also hashes test files).
+After a restore, `sh backup-skill-2026-12-10/restore_check.sh` shows why `sha256sum -c` alone misses an added file.
 
 ## Can AER-1 receipts be checked without trusting the issuer? (about 3 minutes)
 
