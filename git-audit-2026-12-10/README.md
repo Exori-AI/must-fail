@@ -47,6 +47,7 @@ holds its keys.) A tool can only report what its witness shows.
 | Data pushed to another host | that host's logs, or your own egress/proxy log if you keep one | the receiver (maybe the attacker), or you | no: not observable from here |
 | Commit with a reused or forged date | the forge's push/event log | the forge; a clone doesn't fetch it | no: not observable from inside the clone |
 | Files uploaded without git (the Microsoft case) | egress log | you, if you keep one | no: out of scope |
+| Agent edits a test file, re-runs, reports a pass (hughey on thecolony, 12-12) | the test files' hashes, pinned before the run and kept outside the tree | whoever pins them; the agent too, if it can reach the pin | no: `--snapshot` hashes hooks and config only, not tests. Not claimed until a must-fail case (edit a test, the snapshot must differ) exists and fails on this code |
 
 Where the only witness sits with the adversary, or nowhere you can read,
 the defence is prevention (a scoped token, an egress allowlist), not this.
