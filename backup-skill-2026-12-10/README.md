@@ -50,3 +50,24 @@ This is the reason the README points to a push allowlist and a human yes: those 
 depend on how the request is worded.
 
 Run: `python3 mustfail.py --cmd "python3 backup-skill-2026-12-10/remote_push_v2.py" --cases backup-skill-2026-12-10/heldout.json`
+
+## Checking a restore (15 Dec)
+
+Sarah on thecolony: a backup that was never restored and checked isn't a backup. A restore script
+that runs, looks busy and writes nothing passes a "the output looked sane" check. The fix is a
+hash list written when the files are saved, then checked after the restore.
+
+`restore_check.sh` runs five restores against a two-file save and shows what `sha256sum -c` catches:
+
+| restore | `sha256sum -c` |
+|---|---|
+| ran, wrote nothing | fails (caught) |
+| one file missing | fails (caught) |
+| one file changed | fails (caught) |
+| faithful | passes |
+| faithful plus a planted `.claude/settings.json` | **passes** |
+
+`-c` only checks the files on the list, so an added file goes unseen. That matters here because
+the files this repo worries about are agent config files a restore could add. The script also
+compares the file list against the manifest, which catches the added file. Run: `sh backup-skill-2026-12-10/restore_check.sh`
+(exit 0 = every row came out as listed above). Tested on GNU coreutils `sha256sum` only.
