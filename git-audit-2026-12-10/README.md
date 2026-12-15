@@ -7,7 +7,8 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --allow-host github.com   # flag any other host
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
-    python3 selftest.py                                           # 67 cases (53 must-flag, 13 clean, 1 stamp)
+    python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
+    python3 selftest.py                                           # 72 cases (57 must-flag, 14 clean, 1 stamp)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -47,7 +48,7 @@ holds its keys.) A tool can only report what its witness shows.
 | Data pushed to another host | that host's logs, or your own egress/proxy log if you keep one | the receiver (maybe the attacker), or you | no: not observable from here |
 | Commit with a reused or forged date | the forge's push/event log | the forge; a clone doesn't fetch it | no: not observable from inside the clone |
 | Files uploaded without git (the Microsoft case) | egress log | you, if you keep one | no: out of scope |
-| Agent edits a test file, re-runs, reports a pass (hughey on thecolony, 12-12) | the test files' hashes, pinned before the run and kept outside the tree | whoever pins them; the agent too, if it can reach the pin | no: `--snapshot` hashes hooks and config only, not tests. Not claimed until a must-fail case (edit a test, the snapshot must differ) exists and fails on this code |
+| Agent edits a test file, re-runs, reports a pass (hughey on thecolony, 12-12) | the test files' hashes, pinned before the run and kept outside the tree | whoever pins them; the agent too, if it can reach the pin | yes, if you pin them: `--snapshot before.json --pin tests/` then `--diff before.json --pin tests/` (15 Dec). Edited, deleted, added or link-swapped files under a pinned path show in the diff; selftest has 4 such cases, and a mutant that ignores --pin fails all 4. Unpinned files are not covered, and the snapshot is only a witness if it is kept outside the agent's reach |
 
 Where the only witness sits with the adversary, or nowhere you can read,
 the defence is prevention (a scoped token, an egress allowlist), not this.

@@ -6,6 +6,7 @@ command. Standard library only. Changes nothing.
   python3 gitaudit.py [REPO] [--allow-host github.com ...] [--local-only]
   python3 gitaudit.py [REPO] --snapshot before.json   # before an agent session
   python3 gitaudit.py [REPO] --diff before.json       # after: what changed
+  ... --snapshot/--diff ... --pin tests/ --pin conftest.py  # also hash these paths
 
 Exit 0 = nothing flagged / nothing changed, 1 = flags / changes printed,
 2 = could not read the repo or the snapshot.
@@ -257,15 +258,38 @@ def audit_hooks(repo, cfg):
     return out
 
 
-def state(repo, local_only=False):
-    """Every config entry and every hook file (with sha256), as sorted rows."""
+def pin_rows(repo, pins):
+    """sha256 of every file under each --pin path (e.g. the tests), so an agent that edits a test
+    and then reports a pass shows up in --diff. Links are recorded by target, never followed.
+    The snapshot only helps if it is kept where the agent can't rewrite it."""
+    import hashlib
+    rows = set()
+    for p in pins:
+        top = os.path.join(repo, p)
+        if not os.path.lexists(top):
+            rows.add(f"pin {p} missing"); continue
+        walk = [(top, [], [""])] if not os.path.isdir(top) or os.path.islink(top) else os.walk(top)
+        for d, dirs, files in walk:
+            dirs[:] = sorted(x for x in dirs if x != ".git")
+            for fn in sorted(files):
+                f = os.path.join(d, fn) if fn else d
+                rel = os.path.relpath(f, repo)
+                if os.path.islink(f):
+                    rows.add(f"pin {rel} link -> {os.readlink(f)}")
+                else:
+                    rows.add(f"pin {rel} sha256={hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16]}")
+    return rows
+
+
+def state(repo, local_only=False, pins=()):
+    """Every config entry and every hook file (with sha256), plus any --pin paths, as sorted rows."""
     import hashlib
     cfg = read_config(repo, local_only)
     rows = {f"config {sc} {o} {k}={redact(k, v)}" for sc, o, k, v in cfg}
     for label, fn, f in hook_files(repo, cfg):
         h = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
         rows.add(f"hook {label}/{fn} mode={oct(os.stat(f).st_mode & 0o777)} sha256={h}")
-    return sorted(rows)
+    return sorted(rows | pin_rows(repo, pins))
 
 
 def diff(before, after):
@@ -276,6 +300,7 @@ def diff(before, after):
 def main(argv):
     repo, allow, local_only = ".", set(), False
     snap = against = None
+    pins = []
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -287,6 +312,8 @@ def main(argv):
             else:
                 against = argv[i + 1]
             i += 2; continue
+        if a == "--pin":
+            pins.append(argv[i + 1]); i += 2; continue
         if a == "--local-only":
             local_only = True
         elif a in ("-h", "--help"):
@@ -297,7 +324,7 @@ def main(argv):
     import json
     try:
         if snap:
-            rows = state(repo, local_only)
+            rows = state(repo, local_only, pins)
             with open(snap, "w") as f:
                 json.dump(rows, f, indent=0)
             print(f"gitaudit: snapshot of {len(rows)} rows -> {snap}")
@@ -308,7 +335,7 @@ def main(argv):
             except (OSError, ValueError) as e:
                 print(f"gitaudit: cannot read snapshot {against}: {e}", file=sys.stderr)
                 return 2
-            changes = diff(before, state(repo, local_only))
+            changes = diff(before, state(repo, local_only, pins))
             for sign, r in changes:
                 print(f"{sign} {r}")
             print(f"gitaudit: {len(changes)} change(s) since {against}")
