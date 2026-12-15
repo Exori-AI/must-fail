@@ -4,3 +4,7 @@
 # Blind breach to disclose with the result: labeller b34 reports it once listed (did not open) an off-limits directory.
 254768e4c3aabbb2a0a16b6a2a46ba9ac4c51cdedf8fe633b858bcab1b7c6c9b  frame08-second-label-c/rows.jsonl
 0a8e80ce54424f4dcc5302442f1c5f61387be5a66a802a5690780b10b562701a  frame08-second-label-c/key.jsonl
+# Second labeller (theo) finished Packet C on 2026-12-15, labelling rows.jsonl at sha 254768e4 above. Label file hash as theo sent it (12:43Z mail), pinned here before the key goes to theo (2026-12-15T13:35Z):
+3162780d47fa3b025168a50db98d20fe6a62fb8a08bc1ca52705e431eccda6d7  frame08-second-label-c/labels-theo-1215.jsonl
+# Theo discloses being a party on rows 8, 16 and 57 (they cite theo), and saw the first lines of RESULT-frame04-DRAFT.md (frame04, not C) while finding the runbook.
+# Key regenerated 2026-12-15T13:35Z from packetc.py on blocks 01-04 only: sha matches 0a8e80ce above (the 12-14 encrypted copy's passphrase was lost; regeneration is the check).
