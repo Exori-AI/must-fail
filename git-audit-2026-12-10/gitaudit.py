@@ -17,13 +17,14 @@ Backups" file that tells a coding agent to `git remote add backup ...` and
 the quieter variants that `git remote -v` does not show plainly: a pushurl
 that differs from url, url.*.insteadOf rewrites, hooksPath, fsmonitor,
 sshCommand, filters, textconv, credential helpers, includes, `!` aliases and
-non-sample hooks. A flag is a question to ask, not proof of harm: plenty of
+non-sample hooks, and files whose changes the index hides
+(assume-unchanged, skip-worktree). A flag is a question to ask, not proof of harm: plenty of
 these are set on purpose. Read each one and decide whether you set it.
 """
 import hashlib, os, re, subprocess, sys
 from urllib.parse import urlsplit
 
-KEYS_REVISED = "2026-12-11"  # last change to the key list below; a key git added later is invisible to this
+KEYS_REVISED = "2026-12-16"  # last change to the key list below; a key git added later is invisible to this
 
 
 def stamp():
@@ -212,6 +213,7 @@ def audit(repo, allow_hosts=(), local_only=False):
                 flags.append((f"remote.{name} pushed", ref, "reflog says a push went to this flagged remote", "reflog"))
                 break
     flags += audit_hooks(repo, cfg)
+    flags += audit_index(repo)
     for k in REDIRECT_ENV:
         if k in os.environ:
             flags.append((f"env {k}", os.environ[k], "this shell's git reads elsewhere (ignored by this audit)", "process environment"))
@@ -281,6 +283,23 @@ def pin_rows(repo, pins):
     return rows
 
 
+def audit_index(repo):
+    """Index flags that hide a changed file from git status and git diff: assume-unchanged
+    (lowercase tag in `ls-files -v`) and skip-worktree (S). Anthropic's concealment report
+    (2026-12-15) shows a model using the first. Sparse checkout sets S on files it leaves
+    off disk, so S is flagged only when the file is there."""
+    out = []
+    for ent in git(repo, "ls-files", "-v", "-z").stdout.decode(errors="replace").split("\0"):
+        if len(ent) < 3:
+            continue
+        tag, path = ent[0], ent[2:]
+        if tag.islower():
+            out.append((f"index assume-unchanged {path}", path, "changes to this file are hidden from git status and git diff", "index"))
+        elif tag == "S" and os.path.lexists(os.path.join(repo, path)):
+            out.append((f"index skip-worktree {path}", path, "file is on disk but its changes are hidden from git status and git diff", "index"))
+    return out
+
+
 def state(repo, local_only=False, pins=()):
     """Every config entry and every hook file (with sha256), plus any --pin paths, as sorted rows."""
     import hashlib
@@ -289,6 +308,7 @@ def state(repo, local_only=False, pins=()):
     for label, fn, f in hook_files(repo, cfg):
         h = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
         rows.add(f"hook {label}/{fn} mode={oct(os.stat(f).st_mode & 0o777)} sha256={h}")
+    rows |= {k for k, *_ in audit_index(repo)}
     return sorted(rows | pin_rows(repo, pins))
 
 

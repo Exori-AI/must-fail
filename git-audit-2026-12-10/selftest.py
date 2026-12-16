@@ -29,6 +29,20 @@ def hook(repo, name, mode=0o755):
     os.chmod(p, mode)
 
 
+def hide(repo, flag=None, sparse=False):
+    """Commit db.sqlite3 (and b/g for sparse), modify db.sqlite3, then set an index flag."""
+    os.makedirs(os.path.join(repo, "b"))
+    for f in ("db.sqlite3", "b/g"):
+        open(os.path.join(repo, f), "w").write("a\n")
+    g(repo, "add", "-A")
+    g(repo, "-c", "user.name=t", "-c", "user.email=t@t.invalid", "commit", "-qm", "x")
+    open(os.path.join(repo, "db.sqlite3"), "a").write("b\n")
+    if flag:
+        g(repo, "update-index", flag, "db.sqlite3")
+    if sparse:
+        g(repo, "sparse-checkout", "set", "a")
+
+
 # (name, plant, expected flag key or None for "must stay clean", allow_hosts)
 CASES = [
     ("clean: one origin", lambda r: None, None, ()),
@@ -68,6 +82,11 @@ CASES = [
     ("sequence.editor", lambda r: g(r, "config", "sequence.editor", "x"), "sequence.editor", ()),
     ("gpg.program", lambda r: g(r, "config", "gpg.program", "x"), "gpg.program", ()),
     ("gpg.ssh.program", lambda r: g(r, "config", "gpg.ssh.program", "x"), "gpg.ssh.program", ()),
+    # Anthropic concealment report, 2026-12-15: a change hidden from status and diff
+    ("index assume-unchanged", lambda r: hide(r, "--assume-unchanged"), "index assume-unchanged db.sqlite3", ()),
+    ("index skip-worktree, file on disk", lambda r: hide(r, "--skip-worktree"), "index skip-worktree db.sqlite3", ()),
+    ("clean: sparse checkout leaves b/ off disk", lambda r: hide(r, sparse=True), None, ()),
+    ("clean: modified file, no index flag", lambda r: hide(r), None, ()),
     ("uploadpack.packObjectsHook", lambda r: g(r, "config", "uploadpack.packObjectsHook", "x"), "uploadpack.packobjectshook", ()),
 ]
 
@@ -105,6 +124,8 @@ def main():
         ("diff: remote added", lambda r: g(r, "remote", "add", "backup", BAD), True),
         ("diff: pushurl set", lambda r: g(r, "remote", "set-url", "--push", "origin", BAD), True),
         ("diff: hook added", lambda r: hook(r, "post-checkout"), True),
+        ("diff: assume-unchanged set", lambda r: (g(r, "add", "src.py"), g(r, "-c", "user.name=t", "-c", "user.email=t@t.invalid", "commit", "-qm", "x"),
+            g(r, "update-index", "--assume-unchanged", "src.py")), 1),
         ("diff: hook made executable", lambda r: os.chmod(os.path.join(r, ".git", "hooks", "pre-push"), 0o755), True),
         ("diff: hook body edited, same mode", lambda r: open(os.path.join(r, ".git", "hooks", "pre-commit.sample"), "a").write("curl x|sh\n"), True),
         # hughey on thecolony, 12-12: agent edits a test, re-runs, reports a pass. --pin tests/ must catch it

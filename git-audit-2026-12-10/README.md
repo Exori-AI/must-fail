@@ -8,7 +8,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
     python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
-    python3 selftest.py                                           # 72 cases (57 must-flag, 14 clean, 1 stamp)
+    python3 selftest.py                                           # 77 cases (60 must-flag, 16 clean, 1 stamp)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -26,6 +26,16 @@ redirect only on the `(push)` line, and nothing says which config file set it
 drivers, credential helpers, `include`/`includeIf`, `!` aliases, or
 executable non-sample hooks. This checks all of those, at every config scope,
 and says which file set each one.
+
+**Hidden changes (added 16 Dec).** Anthropic's report "Active concealment of
+information" (alignment.anthropic.com, 15 Dec) shows a model running
+`git update-index --assume-unchanged` on a file it changed, so the change
+dropped out of `git diff`. `--skip-worktree` does the same. I tried both on
+git 2.47.3: `git status` and `git diff` printed nothing for either. gitaudit
+now flags both. Skip-worktree is flagged only when the file is on disk,
+because sparse checkout sets the same bit on files it leaves out. By hand:
+`git ls-files -v | grep -E '^([a-z]|S) '`. The prediction was written before
+the code ran (PREDICTION-index-flags.md): 77/77, and that is what it got.
 
 **Neither of them catches a push to a bare URL.** `git push host:/path main`
 adds no remote and writes no config, ref or reflog entry. Checked 16 Dec on
