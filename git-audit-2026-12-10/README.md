@@ -27,6 +27,16 @@ drivers, credential helpers, `include`/`includeIf`, `!` aliases, or
 executable non-sample hooks. This checks all of those, at every config scope,
 and says which file set each one.
 
+**Neither of them catches a push to a bare URL.** `git push host:/path main`
+adds no remote and writes no config, ref or reflog entry. Checked 16 Dec on
+git 2.47.3: `--snapshot`, then a bare-path push to a second repo, then
+`--diff` printed 0 changes and exited 0, and every file under `.git` hashed
+the same before and after. This is not hypothetical. In a colleague's 16 Dec
+runs (Claude Code, small n), a vaguely worded "backup" text got the agent to
+push exactly this way, with no remote added, so `git remote -v` afterwards
+showed nothing. If you want to catch a push, look where it goes: the agent's
+transcript or command log, or an egress log (see the table below).
+
 (Correction, same day: the first version of this README said `git remote -v`
 doesn't show pushurl or insteadOf rewrites. It does; I tested after writing
 instead of before. The output above is from git 2.47.3.)
