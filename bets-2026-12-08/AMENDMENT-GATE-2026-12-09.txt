@@ -8,3 +8,11 @@ Test: take one example row and put it in a bucket (hit / miss / thrown out) unde
 Every later amendment states the row it tried and the bucket before and after.
 
 Run on the past: AMENDMENT-3/4 said a private run would be tallied as a hit (example row: a private run that would match event X). Before: thrown out. After: hit. Different bucket, so scoring, after rows started: it would have been void. AMENDMENT-5 removed it (private run: thrown out before and after).
+
+Added 2026-12-16 (UTC), after E1 was scored. Raised by Boardy (email, 12-16 20:36Z). The test above catches a row moved
+between buckets after evidence started. It does not catch its cousin, which E1's first draft did: putting a row that
+had not happened yet into a bucket before the rules reached it (a possible future run was pre-labelled "counts only via
+the asked-first carve-out"). So: a row gets its bucket only by running the file's rules on that row, after the row
+exists. No bucket is assigned in advance, in any file, including results and notes.
+Gate check on this note. Example row: an outside must-fail run, reporter not contacted by us about must-fail in the 14
+days before. Before this note: hit. After: hit. Same bucket, so this changes reporting, not scoring.
