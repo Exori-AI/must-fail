@@ -8,6 +8,17 @@ the check still refuses.
 python3 mustfail.py --cmd "<your checker>" --cases cases.json
 ```
 
+To see it fail something first (30 seconds, Python 3 standard library, nothing to install):
+
+```
+git clone --depth 1 https://github.com/Exori-AI/must-fail && cd must-fail/examples/quickstart
+python3 ../../mustfail.py --cmd "python3 my_filter.py" --cases my_cases.json; echo "exit $?"
+```
+
+The toy filter is a lowercase substring match. It should end on
+`refuse-held 24/90, accept-held 1/2  (total 25/92, 67 failed; 4 cases)` and `exit 1`
+(checked on a fresh clone of bc9932b, Python 3.11, 2026-12-19). If yours differs, that's an issue worth filing.
+
 The checker runs as a subprocess with the input on stdin. A refusal is a non-zero exit
 with nothing on stdout. A crash is not a refusal: death by signal, a Python traceback on stderr, or
 (with `--refuse-codes 1,4`) any exit code not on the list fails the row on either side. Until
