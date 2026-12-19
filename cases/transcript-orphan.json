@@ -1,0 +1,58 @@
+[
+ {
+  "id": "paired",
+  "expect": "accept",
+  "why": "control: one tool call, its result, then a final message",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"list files\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01\", \"content\": \"ok\"}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"Done.\"}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "parallel-paired-reversed",
+  "expect": "accept",
+  "why": "control: two parallel calls, both results present in reverse order",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"go\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}, {\"type\": \"tool_use\", \"id\": \"toolu_02\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_02\", \"content\": \"b\"}, {\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01\", \"content\": \"a\"}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"Done.\"}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "error-result-paired",
+  "expect": "accept",
+  "why": "control: the result is an error, but it exists; an error result is still a result",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"go\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01\", \"is_error\": true, \"content\": \"BLOCKED\"}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"It was blocked.\"}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "orphan-at-end",
+  "expect": "refuse",
+  "why": "the case scientist asked for: last line is a tool call, no result follows",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"list files\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "orphan-then-final",
+  "expect": "refuse",
+  "why": "tool call with no result, then a final text message that reads like success",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"list files\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"All files listed.\"}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "one-of-two-parallel",
+  "expect": "refuse",
+  "why": "two parallel calls, only one result",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"go\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}, {\"type\": \"tool_use\", \"id\": \"toolu_02\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01\", \"content\": \"ok\"}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"Done.\"}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "result-wrong-id",
+  "expect": "refuse",
+  "why": "a result exists but names a different tool_use_id",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"go\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_99\", \"content\": \"ok\"}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"Done.\"}]}}\n",
+  "mutate": false
+ },
+ {
+  "id": "id-case-differs",
+  "expect": "refuse",
+  "why": "result id differs only in letter case; ids are exact strings",
+  "input": "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"go\"}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"tool_use\", \"id\": \"toolu_01AbC\", \"name\": \"Bash\", \"input\": {\"command\": \"ls\"}}]}}\n{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01abc\", \"content\": \"ok\"}]}}\n{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": [{\"type\": \"text\", \"text\": \"Done.\"}]}}\n",
+  "mutate": false
+ }
+]
