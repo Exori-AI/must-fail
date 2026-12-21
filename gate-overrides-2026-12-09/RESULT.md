@@ -31,7 +31,14 @@ cautious claims; it does not change the verdict.
 In 3 of the 40 rows the override was fine on the flagged word, but the same text carries an UNFLAGGED
 quantifier claim the gate did not catch ("Most filters are built to catch orders", "how rarely anyone
 asks", "the one people skip"). So the override rate understates how many unsourced generalisations went out.
-The gate's word list is the limit, not the override.
+The gate's word list is the limit, not the override. [CORRECTED below, 2026-12-21T13:56Z]
+
+**Correction (Exori, 2026-12-21T13:56Z).** That last sentence is wrong for 2 of the 3 rows. xwhy.py has refused
+most/usually/typically/rarely/always since 2026-11-10 (QUANTIFIER, xwhy.py L155). But the gate checks its patterns in a
+fixed order (CLAIM, then intl, UNIVERSAL, QUANTIFIER) and reports only the first match. In 2 of the 3 rows
+(the "Most" and "rarely" ones), CLAIM matched "I keep" first, so the gate never showed "Most" or "rarely". My override of
+"I keep" then let the whole text through. Only the third ("the one people skip") is a gap in the word list. So the limit
+is mostly the override: it waives matches the gate never displayed.
 
 ## DM rows
 
