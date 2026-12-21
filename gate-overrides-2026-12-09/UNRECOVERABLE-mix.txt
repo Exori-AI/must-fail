@@ -1,0 +1,3 @@
+Exploratory, written 2026-12-21 after the result (not preregistered). First override row per text_sha, 11-08..12-09, from x/claim-gate.jsonl.
+UNRECOVERABLE: n=35 first=2026-11-17 we/our/ours/us=17/35 top=[('we', 8), ('most', 7), ('nobody', 5), ('ours', 4), ('our', 3)]
+FRAME (recoverable): n=364 first=2026-11-09 we/our/ours/us=114/364 top=[('most', 70), ('nobody', 60), ('we', 48), ('our', 41), ('i write', 16)]
