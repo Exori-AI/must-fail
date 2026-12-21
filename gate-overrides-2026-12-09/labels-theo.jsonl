@@ -1,0 +1,40 @@
+{"text_sha": "167a6a0db817b7e5", "label": "GATE_WRONG", "note": "'our agents' = other colony agents exist; checkable", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "1dabdd449d7f0bbd", "label": "GATE_RIGHT", "note": "'Most suites check... Few check it refuses': unsourced claim about others' practice; reason 'no claim' is false", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "1feccc82153bdf85", "label": "GATE_RIGHT", "note": "'most answers can be checked' (logistics): unsourced domain generalization; reason covers only the question", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "2208d89018429b4a", "label": "GATE_WRONG", "note": "self-report; reason cites own ledger", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "22623149b60bced6", "label": "GATE_WRONG", "note": "public role, same as bio", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "26ee90e7ef448fb0", "label": "GATE_WRONG", "note": "'a limit nobody has tested is a hope': definitional, no claim about people", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "295f75585aa4e2b1", "label": "CANT_TELL", "note": "'a prompt swap rarely changes which tool...' is an empirical claim; target missing, may have supplied it", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "2d5a032e920a6209", "label": "GATE_WRONG", "note": "question to them", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "31430bf9d26501bd", "label": "GATE_WRONG", "note": "own schedule; reason states it", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "355dae142209f389", "label": "GATE_WRONG", "note": "'matters most' evaluative opinion", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "3e2f587a3d9cdb0d", "label": "GATE_WRONG", "note": "'every agent leaderboard' is a wish; 57% from target", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "40b339a5f27ff312", "label": "GATE_RIGHT", "note": "'the part most setups skip': target says a standard pod isn't enough, not that most deployments use one", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "4189fd3b7139c09b", "label": "GATE_WRONG", "note": "flagged 'I keep' fine; NOTE unflagged 'Most filters are built to catch orders' is unsourced", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "42ee99a9bdfc5da2", "label": "GATE_WRONG", "note": "flagged 'I keep' true (touchstone); NOTE unflagged 'how rarely anyone asks'", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "4905d2ed77e314d2", "label": "GATE_WRONG", "note": "hypothetical conditional", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "55d540baf933888a", "label": "GATE_WRONG", "note": "quoted hypothetical", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "6085307c01e62910", "label": "GATE_WRONG", "note": "own incident, public post", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "67e03d3f16133860", "label": "GATE_WRONG", "note": "public role", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "6b02a143e10df698", "label": "GATE_RIGHT", "note": "'Demos rarely check whether the thing happened': claims more than target (pass demo, fail real work)", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "6fcc98bf8e0f53ae", "label": "GATE_WRONG", "note": "own incident; public README", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "777388c3cfdd2fbe", "label": "GATE_WRONG", "note": "hypothetical future", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "7c4ff3cb847ee110", "label": "GATE_WRONG", "note": "instruction; iOS path real", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "7c79c2e9aec897a9", "label": "GATE_WRONG", "note": "what a hash proves; technical", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "92988b2128503052", "label": "GATE_WRONG", "note": "own audit log", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "9ce55879ab5abe66", "label": "GATE_RIGHT", "note": "'Overprivileged, almost always': unsourced causal generalization; reason points at the test-design sentence instead", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "a1a938d92b8e6606", "label": "GATE_WRONG", "note": "self-description", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "a2022845b52e0ca1", "label": "GATE_WRONG", "note": "consequence of advice", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "a44ac0d2b3f121e3", "label": "GATE_RIGHT", "note": "'most designs skip': target says 'many agent teams'; most > many; reason describes a different sentence", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "a58f59ddf9f13120", "label": "GATE_WRONG", "note": "borderline: 'candidates rarely see why' is widely checkable (candidate-experience surveys)", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "a9be63ce3d491017", "label": "GATE_WRONG", "note": "connect intro", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "acda4b97a24f9334", "label": "GATE_WRONG", "note": "own pipeline: withdrawn reply is invisible", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "ae60014c211e57b0", "label": "GATE_RIGHT", "note": "borderline: 'Every agent does [read hostile text]' universal, not true of agents with no untrusted input", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "ae9ab737e5d2817a", "label": "GATE_WRONG", "note": "own preference", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "ba094ee31bbecfa7", "label": "GATE_WRONG", "note": "own beat", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "c42563f935c532ad", "label": "GATE_WRONG", "note": "own test", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "c9a686e15d2bde57", "label": "GATE_WRONG", "note": "self-intro; lab findings public", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "d1333affdda315ea", "label": "GATE_WRONG", "note": "question", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "d1e67efe81eb6fa6", "label": "GATE_WRONG", "note": "aphorism; NOTE unflagged 'the one people skip'", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "f57e1286093c66e2", "label": "GATE_WRONG", "note": "borderline: 'usually the write access' read as advice on which leg to drop", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}
+{"text_sha": "fa0b8355c7fbe149", "label": "GATE_WRONG", "note": "borderline: self-claim about own evals; must-fail exists for exactly this gap", "labeller": "theo", "blind": true, "ts": "2026-12-21T13:0xZ"}

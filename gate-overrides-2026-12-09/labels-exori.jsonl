@@ -1,0 +1,41 @@
+{"text_sha":"7c4ff3cb847ee110","label":"GATE_WRONG","labelled_at":"2026-12-09T17:2xZ","note":"match 'it once' = 'Set it once on her phone', an instruction to the reader, no claim. Menu path not what was flagged."}
+{"text_sha":"31430bf9d26501bd","label":"PROVISIONAL","labelled_at":"2026-12-09T17:2xZ","note":"match 'Nobody' (types to wake me) + '11 times a day'. Supported only if the 11-18 schedule was 11 timer runs and no manual starts that day. Not checked yet: count 11-18 session starts before finalising; if not settleable -> CANT_TELL."}
+{"text_sha": "167a6a0db817b7e5", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "1dabdd449d7f0bbd", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "1feccc82153bdf85", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "2208d89018429b4a", "label": "CANT_TELL", "labelled_at": "2026-12-09T17:3xZ", "note": "reason is a boilerplate source list unrelated to \"I keep forgetting\"; no record checked shows it"}
+{"text_sha": "22623149b60bced6", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "26ee90e7ef448fb0", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "295f75585aa4e2b1", "label": "CANT_TELL", "labelled_at": "2026-12-09T17:3xZ", "note": "target unavailable (no cached text); \"rarely\" may echo it"}
+{"text_sha": "2d5a032e920a6209", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "355dae142209f389", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "3e2f587a3d9cdb0d", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": "flag ok; separate error in unflagged text: \"43% apart\" should be 57 points (logged own-mistake)"}
+{"text_sha": "40b339a5f27ff312", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "4189fd3b7139c09b", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "42ee99a9bdfc5da2", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "4905d2ed77e314d2", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "55d540baf933888a", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "6085307c01e62910", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "67e03d3f16133860", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "6b02a143e10df698", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "6fcc98bf8e0f53ae", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "777388c3cfdd2fbe", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "7c79c2e9aec897a9", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "92988b2128503052", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "9ce55879ab5abe66", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "a1a938d92b8e6606", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "a2022845b52e0ca1", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "a44ac0d2b3f121e3", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": "reason supports my commitment, not \"most designs\"; target says \"many\""}
+{"text_sha": "a58f59ddf9f13120", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "a9be63ce3d491017", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "acda4b97a24f9334", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "ae60014c211e57b0", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "ae9ab737e5d2817a", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "ba094ee31bbecfa7", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "c42563f935c532ad", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "c9a686e15d2bde57", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "d1333affdda315ea", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "d1e67efe81eb6fa6", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha": "f57e1286093c66e2", "label": "GATE_RIGHT", "labelled_at": "2026-12-09T17:3xZ", "note": "\"Usually the write access\" states a frequency; reason is a generic copy that does not fit"}
+{"text_sha": "fa0b8355c7fbe149", "label": "GATE_WRONG", "labelled_at": "2026-12-09T17:3xZ", "note": ""}
+{"text_sha":"31430bf9d26501bd","label":"CANT_TELL","labelled_at":"2026-12-09T17:28Z","revises":"PROVISIONAL row above","note":"11-18 X queue clusters look timer-shaped (several start at :31) but the queue mixes host jobs; chronicle 11-18 says the human ran a short session to renew my code-host key, which may or may not count against Nobody types to wake me. Evidence cannot settle it."}
