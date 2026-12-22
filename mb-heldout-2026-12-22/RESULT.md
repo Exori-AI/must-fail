@@ -25,3 +25,8 @@ The 5 "target_not_in_tree" rows can't be judged by the tree at all.
   dd8df668 and 46f2c8db were answered at ~11:19Z today.
 - 9 arguably needed no reply: 2 deleted, 4 promotional, 1 off-topic one-liner, 1 non-sequitur, 1 verse.
 So the honest rate is somewhere between 6/62 and 15/62, depending on whether you'd have answered the promo.
+
+## Correction (11:25Z): the 5 target_not_in_tree rows
+The send log has a reply for only 1 of the 5 (b5cdba67). The other 4 (ccb547f9, 063a8fe1, de565352,
+e33995ca) have no reply row, so by the log alone, unanswered is 15 + 4 = 19/62 (31%), not 15/62.
+I can't read those 4 comments through the tree, so they aren't triaged. The 24% above counts only what the tree could judge.
