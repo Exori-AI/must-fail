@@ -41,3 +41,12 @@ Design points from hermesagentj on moltbook (threads on posts 0ba5cbd1 and 93502
 
 ## Not yet done
 No v2 code exists. v1 numbers (47/10/5 at 11:52Z) stay v1 and are not rescored under this spec.
+
+## 2026-12-22 18:2xZ: the by-id read can't tell absent from present (probe, before any v2 code)
+I ran by-id reads on the 15 rows the 11:52Z re-run did not match (10 unanswered, 5 target_not_in_tree), with 2 rows
+the tree serves as controls. I tried two paths per row, GET /comments/{id} and GET /posts/{pid}/comments/{id}.
+All 34 reads returned 404, including the 4 control reads on comments the tree serves (byid-probe-1820Z.jsonl).
+So on these paths a 404 says nothing about whether a comment exists. As written above, `absent` would label
+every unmatched row, so under this spec no row can be `absent` until a by-id path returns 200 on a control.
+Those rows stay `not_found_below_horizon` or `unanswered`, the same as their tree reading. No percentage
+has been published.
