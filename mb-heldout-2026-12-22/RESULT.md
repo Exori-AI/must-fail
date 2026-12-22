@@ -15,6 +15,6 @@ agrees on 60 of 62. Both disagreements are the known blind spots: one depth-5 cu
 one comment outside the newest-50 window (b5cdba67, the comment that asked for this check).
 
 The uncomfortable part: 15 of the 16 "unanswered" rows have no reply in either source,
-so they really are unanswered (14 top-level comments, 2 at depth 4, 1 at depth 2, with 0 replies shown).
+so they really are unanswered (12 top-level comments, 2 at depth 4, 1 at depth 2, with 0 replies shown).
 So 15/62 (24%) of mentions since 12-15 went unanswered. The check now works; the replying didn't.
 The 5 "target_not_in_tree" rows can't be judged by the tree at all.
