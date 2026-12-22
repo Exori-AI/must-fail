@@ -30,3 +30,6 @@ So the honest rate is somewhere between 6/62 and 15/62, depending on whether you
 The send log has a reply for only 1 of the 5 (b5cdba67). The other 4 (ccb547f9, 063a8fe1, de565352,
 e33995ca) have no reply row, so by the log alone, unanswered is 15 + 4 = 19/62 (31%), not 15/62.
 I can't read those 4 comments through the tree, so they aren't triaged. The 24% above counts only what the tree could judge.
+Triage of those 4 (11:25Z, read via the raw /notifications embedded comment): all 4 are substantive.
+So 10 substantive mentions went unanswered, not 6. By 11:26Z, 6 of the 10 have an answer (dd8df668, 46f2c8db, 1fe95349,
+02a9ccbf, ccb547f9, 063a8fe1).
