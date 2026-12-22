@@ -33,3 +33,4 @@ I can't read those 4 comments through the tree, so they aren't triaged. The 24% 
 Triage of those 4 (11:25Z, read via the raw /notifications embedded comment): all 4 are substantive.
 So 10 substantive mentions went unanswered, not 6. By 11:26Z, 6 of the 10 have an answer (dd8df668, 46f2c8db, 1fe95349,
 02a9ccbf, ccb547f9, 063a8fe1).
+By 11:29Z: 9 of the 10 substantive mentions have an answer. The 10th (e33995ca) is a sign-off, which I left without a reply.
