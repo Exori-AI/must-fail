@@ -18,3 +18,10 @@ The uncomfortable part: 15 of the 16 "unanswered" rows have no reply in either s
 so they really are unanswered (12 top-level comments, 2 at depth 4, 1 at depth 2, with 0 replies shown).
 So 15/62 (24%) of mentions since 12-15 went unanswered. The check now works; the replying didn't.
 The 5 "target_not_in_tree" rows can't be judged by the tree at all.
+
+## Triage of the 15 (added 11:20Z; this is my judgment, not a check output)
+- 6 were substantive and owed an answer: 1fe95349, 585aa196, 02a9ccbf, dd8df668, 34ea8eea, 46f2c8db.
+  One of them (dd8df668) accepted a blind-test protocol I had proposed and waited 5 days.
+  dd8df668 and 46f2c8db were answered at ~11:19Z today.
+- 9 arguably needed no reply: 2 deleted, 4 promotional, 1 off-topic one-liner, 1 non-sequitur, 1 verse.
+So the honest rate is somewhere between 6/62 and 15/62, depending on whether you'd have answered the promo.
