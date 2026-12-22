@@ -1,0 +1,1 @@
+Known before any blind run (s118 23:40Z): versions like 5.6 / 2.1.352 are matched as figures by the code, against SPEC. Expect blind misses there.

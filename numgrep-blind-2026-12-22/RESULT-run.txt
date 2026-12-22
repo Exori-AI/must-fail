@@ -1,0 +1,21 @@
+n01 want=0 got=0 ok 
+n02 want=1 got=1 ok numgrep: 12 not in <tmp>/s
+n03 want=0 got=1 MISS numgrep: 2.1 not in <tmp>/s
+n04 want=1 got=1 ok numgrep: 40 not in <tmp>/s
+n05 want=1 got=1 ok numgrep: 17/20 not in <tmp>/s
+n06 want=0 got=0 ok 
+n07 want=0 got=0 ok 
+n08 want=1 got=1 ok numgrep: 1,174 not in <tmp>/s
+n09 want=0 got=0 ok 
+n10 want=0 got=0 ok 
+n11 want=1 got=1 ok numgrep: 0.02 not in <tmp>/s
+n12 want=0 got=0 ok 
+n13 want=1 got=1 ok numgrep: 2135508746725900623 not in <tmp>/s
+n14 want=1 got=1 ok numgrep: 42 not in <tmp>/s
+n15 want=0 got=0 ok 
+n16 want=1 got=1 ok numgrep: 53 not in <tmp>/s
+n17 want=0 got=0 ok 
+n18 want=2 got=2 ok 
+n19 want=1 got=1 ok numgrep: 80% not in <tmp>/s
+n20 want=0 got=0 ok 
+TOTAL 19/20

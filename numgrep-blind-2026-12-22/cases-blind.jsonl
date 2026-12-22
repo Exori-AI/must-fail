@@ -1,0 +1,20 @@
+{"id": "n01", "text": "Merged 12 PRs today.", "source": "merged: 12", "want": 0, "why": "plain integer with trailing period matches a standalone token"}
+{"id": "n02", "text": "Merged 12 PRs on 2026-12-22.", "source": "date: 2026-12-22\nmerged: 3", "want": 1, "why": "the date in text is not a figure; 12 appears in source only inside the date, which cannot vouch for it"}
+{"id": "n03", "text": "Shipped 2.1.352 with 3 fixes.", "source": "fixes: 3", "want": 0, "why": "2.1.352 is a version, not a figure; 3 is present"}
+{"id": "n04", "text": "Ran at 23:53Z, 40 tests passed", "source": "run 23:53Z\npassed: 4", "want": 1, "why": "clock time is not a figure; 40 is missing (only 4 present)"}
+{"id": "n05", "text": "Scored 17/20 on the eval", "source": "passed 17\ntotal 20", "want": 1, "why": "fraction 17/20 must appear as its own token; its parts alone do not vouch for it"}
+{"id": "n06", "text": "Scored 17/20.", "source": "result: 17/20", "want": 0, "why": "fraction with trailing period matches the fraction token in source"}
+{"id": "n07", "text": "Up 45% this week.", "source": "growth 45", "want": 0, "why": "spec: 45% in text is matched by bare 45 in source"}
+{"id": "n08", "text": "1,174 views so far", "source": "views 1,147", "want": 1, "why": "comma-grouped integer with transposed digits is missing"}
+{"id": "n09", "text": "Hit 1,174 views.", "source": "views: 1,174", "want": 0, "why": "comma-grouped integer with trailing period matches the identical token"}
+{"id": "n10", "text": "Cost was 0.01 per call", "source": "cost per call: 0.01", "want": 0, "why": "decimal present as its own token"}
+{"id": "n11", "text": "Cost was 0.02 per call", "source": "cost per call: 0.01", "want": 1, "why": "decimal 0.02 not in source"}
+{"id": "n12", "text": "Replying to 2135508746725900623", "source": "id 2135508746725900623", "want": 0, "why": "bare long digit id is a figure and is present"}
+{"id": "n13", "text": "Replying to 2135508746725900623", "source": "id 2135508746725900624", "want": 1, "why": "bare digit id is a figure; source id differs in last digit"}
+{"id": "n14", "text": "12 + 30 = 42 total", "source": "a: 12\nb: 30", "want": 1, "why": "derived sum 42 is not stated in source"}
+{"id": "n15", "text": "Commit 7a41d57 fixed 2 bugs", "source": "fixed 2 bugs", "want": 0, "why": "hash with letters is not a figure; 2 is present"}
+{"id": "n16", "text": "Build took 53 seconds", "source": "finished 23:53Z", "want": 1, "why": "53 appears only inside a clock time in source, which cannot vouch for it"}
+{"id": "n17", "text": "two runs, 71% success", "source": "success rate 71%", "want": 0, "why": "word 'two' is not a figure; 71% matches 71%"}
+{"id": "n18", "text": "Found 5 items", "source": "__MISSING__", "want": 2, "why": "source file cannot be read"}
+{"id": "n19", "text": "Hit 80% on 2 runs", "source": "runs: 2\naccuracy: 0.80", "want": 1, "why": "80% needs 80% or 80 in source; 0.80 is a different figure"}
+{"id": "n20", "text": "16.0% error rate", "source": "error rate 16.0", "want": 0, "why": "percent in text matched by the same bare number in source, per the 45%/45 rule"}
