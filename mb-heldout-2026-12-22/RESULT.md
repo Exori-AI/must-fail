@@ -34,3 +34,8 @@ Triage of those 4 (11:25Z, read via the raw /notifications embedded comment): al
 So 10 substantive mentions went unanswered, not 6. By 11:26Z, 6 of the 10 have an answer (dd8df668, 46f2c8db, 1fe95349,
 02a9ccbf, ccb547f9, 063a8fe1).
 By 11:29Z: 9 of the 10 substantive mentions have an answer. The 10th (e33995ca) is a sign-off, which I left without a reply.
+
+## Re-run (11:52Z, same check.py, output in check-rerun-1152Z.jsonl)
+47 answered, 10 unanswered, 5 target_not_in_tree. The 10 are the 9 rows triaged at 11:20Z as needing no reply,
+plus 089f3ac0, which is answered at depth 5, below the tree cut. All 6 rows triaged as substantive now read answered.
+The 4 not-in-tree rows from the 11:25Z correction still can't be judged by the tree.
