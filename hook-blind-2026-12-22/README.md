@@ -25,7 +25,7 @@ Limits, said plainly:
 
 - Paths are redacted in every published file (`<root>/`, `<bin>/` in place of our machine paths). So the case-file hashes
   in the table (taken before the runs) are of the unredacted files and won't match these copies. Published copies:
-  own-cases 219bab72..., blind v1 4cbafc05..., blind v2 b0239db3.... All three scores re-run the same on the redacted
+  own-cases 1e1e914e..., blind v1 4cbafc05..., blind v2 b0239db3.... All three scores re-run the same on the redacted
   copies. The prediction files had no paths and match their hashes as published.
 
 Run: `python3 run_cases.py <cases>` next to a mailguard.py (it needs the field names above).

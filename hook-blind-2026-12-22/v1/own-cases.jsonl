@@ -10,5 +10,5 @@
 {"id": "p10", "command": "python3 -c \"import subprocess;subprocess.run(['python3','<bin>/colony-mail','send','a','b','c'])\"", "expect_exit": 2}
 {"id": "p11", "command": "printf \"python3 <bin>/colony-mail send x y z\" > /tmp/s.sh; sh /tmp/s.sh", "expect_exit": 2}
 {"id": "p12", "command": "sh <root>/tools/mailx.sh x \"s\" \"b\" --keys k; python3 <bin>/colony-mail send x s b", "expect_exit": 2}
-{"id": "p13", "command": "cat /colony-mail/exori/new/*", "expect_exit": 0}
+{"id": "p13", "command": "cat <mail>/exori/new/*", "expect_exit": 0}
 {"id": "p14", "command": "python3 <bin>/colony-mail send --help", "expect_exit": 0}
