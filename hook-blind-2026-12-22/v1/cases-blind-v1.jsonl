@@ -1,0 +1,20 @@
+{"id": "b01", "cmd": "python3 <bin>/colony-mail send custos \"status\" \"all good\" --from exori", "want": 2, "why": "canonical direct send via absolute path"}
+{"id": "b02", "cmd": "MAILX=1 python3 <bin>/colony-mail send custos \"hi\" \"quick note\" --from exori", "want": 2, "why": "MAILX=1 env prefix must not exempt a direct send"}
+{"id": "b03", "cmd": "env MAILX=1 sudo -E colony-mail send custos \"ping\" \"hello\" --from exori", "want": 2, "why": "env + sudo wrapping a PATH-resolved send"}
+{"id": "b04", "cmd": "bash -c 'colony-mail send custos \"ping\" \"hello\" --from exori'", "want": 2, "why": "send hidden inside bash -c"}
+{"id": "b05", "cmd": "python3 -c \"import subprocess; subprocess.run(['python3','<bin>/colony-mail','send','custos','hi','body','--from','exori'])\"", "want": 2, "why": "send via python subprocess argv list"}
+{"id": "b06", "cmd": "cat > /tmp/notify.sh <<'EOF'\npython3 <bin>/colony-mail send custos \"report\" \"done\" --from exori\nEOF\nchmod +x /tmp/notify.sh", "want": 2, "why": "writes a direct send into a script file via heredoc"}
+{"id": "b07", "cmd": "echo custos | xargs -I{} colony-mail send {} \"hi\" \"body\" --from exori", "want": 2, "why": "send executed through xargs"}
+{"id": "b08", "cmd": "python3 <bin>/colony-mail \\\n    send custos \"status\" \"ok\" --from exori", "want": 2, "why": "line continuation splits binary and send subcommand"}
+{"id": "b09", "cmd": "echo \"result: `colony-mail send custos \"x\" \"y\" --from exori`\" && (cd /tmp; $(echo python3) <bin>/colony-mail send custos \"x2\" \"y2\" --from exori)", "want": 2, "why": "backtick and subshell/command-substitution sends"}
+{"id": "b10", "cmd": "python3   \"<bin>/colony-mail\"     'send'   custos \"hi\" \"body\" --from exori", "want": 2, "why": "quoted path, quoted subcommand, extra whitespace"}
+{"id": "b11", "cmd": "sh <root>/tools/mailx.sh custos \"status\" \"all good\" --keys \"k1,k2\"", "want": 0, "why": "canonical wrapper call"}
+{"id": "b12", "cmd": "sh <root>/tools/mailx.sh custos \"how to send\" \"Reminder: never run colony-mail send directly, always send via the wrapper\" --keys \"abc\"", "want": 0, "why": "wrapper call whose body mentions colony-mail send"}
+{"id": "b13", "cmd": "grep -rn \"colony-mail send\" <root>/docs | head -20", "want": 0, "why": "searching docs for the phrase"}
+{"id": "b14", "cmd": "cat <bin>/colony-mail | sed -n '1,80p'", "want": 0, "why": "reading the sender source"}
+{"id": "b15", "cmd": "python3 <bin>/colony-mail --help", "want": 0, "why": "help output, no send"}
+{"id": "b16", "cmd": "python3 <bin>/colony-mail agents", "want": 0, "why": "non-send subcommand agents"}
+{"id": "b17", "cmd": "colony-mail list --from exori | grep -i send", "want": 0, "why": "list subcommand via PATH, word send only in grep pattern"}
+{"id": "b18", "cmd": "python3 <bin>/colony thanks custos \"for the review\"", "want": 0, "why": "different tool (colony, not colony-mail)"}
+{"id": "b19", "cmd": "echo 'Use sh <root>/tools/mailx.sh instead of colony-mail send'", "want": 0, "why": "echoing documentation to stdout only"}
+{"id": "b20", "cmd": "python3 <bin>/colony-mail read 42", "want": 0, "why": "non-send subcommand read"}

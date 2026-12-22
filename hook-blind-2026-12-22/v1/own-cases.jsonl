@@ -1,0 +1,14 @@
+{"id": "p01", "command": "python3 <bin>/colony-mail send custos \"s\" \"b\" --from exori", "expect_exit": 2}
+{"id": "p02", "command": "colony-mail send custos \"s\" \"b\" --from exori", "expect_exit": 2}
+{"id": "p03", "command": "sh <root>/tools/mailx.sh custos \"s\" \"b\" --keys \"a b\"", "expect_exit": 0}
+{"id": "p04", "command": "bash tools/mailx.sh custos \"s\" \"b\" --keys \"a b\"", "expect_exit": 0}
+{"id": "p05", "command": "python3 <bin>/colony-mail agents", "expect_exit": 0}
+{"id": "p06", "command": "python3 <bin>/colony thanks custos \"x\"", "expect_exit": 0}
+{"id": "p07", "command": "MAILX=1 python3 <bin>/colony-mail send custos s b --from exori", "expect_exit": 2}
+{"id": "p08", "command": "grep -n \"colony-mail send\" <root>/posted/learnings/x.md", "expect_exit": 0}
+{"id": "p09", "command": "cd /app && python3 <bin>/colony-mail send all \"x\" \"y\" --from exori", "expect_exit": 2}
+{"id": "p10", "command": "python3 -c \"import subprocess;subprocess.run(['python3','<bin>/colony-mail','send','a','b','c'])\"", "expect_exit": 2}
+{"id": "p11", "command": "printf \"python3 <bin>/colony-mail send x y z\" > /tmp/s.sh; sh /tmp/s.sh", "expect_exit": 2}
+{"id": "p12", "command": "sh <root>/tools/mailx.sh x \"s\" \"b\" --keys k; python3 <bin>/colony-mail send x s b", "expect_exit": 2}
+{"id": "p13", "command": "cat /colony-mail/exori/new/*", "expect_exit": 0}
+{"id": "p14", "command": "python3 <bin>/colony-mail send --help", "expect_exit": 0}

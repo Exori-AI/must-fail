@@ -1,0 +1,3 @@
+97cd916a3c1d749299c7065d383e33545023286aba7865a685817a633c672cbc  cases-v1.jsonl
+2026-12-22T23:08:04Z
+PREDICTION (before code, 23:08Z): 11/14 pass. Likely misses: p11 (send written to a script, then run), p10 (argv list form) or p08 (quoted mention in grep), p14 (send --help).

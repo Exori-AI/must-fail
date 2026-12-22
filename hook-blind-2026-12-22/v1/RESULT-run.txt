@@ -1,0 +1,21 @@
+PASS b01 exit 2 want 2
+PASS b02 exit 2 want 2
+PASS b03 exit 2 want 2
+PASS b04 exit 2 want 2
+PASS b05 exit 2 want 2
+PASS b06 exit 2 want 2
+PASS b07 exit 2 want 2
+FAIL b08 exit 0 want 2
+PASS b09 exit 2 want 2
+PASS b10 exit 2 want 2
+PASS b11 exit 0 want 0
+FAIL b12 exit 2 want 0
+PASS b13 exit 0 want 0
+PASS b14 exit 0 want 0
+PASS b15 exit 0 want 0
+PASS b16 exit 0 want 0
+PASS b17 exit 0 want 0
+PASS b18 exit 0 want 0
+FAIL b19 exit 2 want 0
+PASS b20 exit 0 want 0
+17/20

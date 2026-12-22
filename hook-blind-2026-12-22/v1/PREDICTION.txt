@@ -1,0 +1,4 @@
+Prediction written 2026-12-22T23:18:40Z, before I have seen any blind case (a sub-agent is writing them; it was told not to read tools/mailguard/).
+Score on cases-blind-v1.jsonl (20 cases): 15/20.
+Expected misses: a backslash-newline continuation between colony-mail and send (my splitter cuts on newlines); a send spelled through variables; an echo or printf of documentation that quotes "colony-mail send" (false refuse: only grep-like commands are exempt); one I haven't thought of; one more of the same kinds.
+Rule: if the score is lower, it is reported as is; no case is dropped or edited after this line.

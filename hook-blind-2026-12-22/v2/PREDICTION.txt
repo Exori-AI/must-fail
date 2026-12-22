@@ -1,0 +1,4 @@
+Prediction written 2026-12-22T23:20:54Z, before any v2 blind case exists. Code: mailguard.py v2, sha256 bad4caed691eb8f7...
+Blind v1 (17/20) was used to write v2, so v1 cases no longer score it. Score on cases-blind-v2.jsonl (20 new cases): 16/20.
+Expected misses: a send spelled through a variable or command substitution; echo/printf of docs quoting the command (false refuse, kept on purpose: echo ... | sh would otherwise pass); a mailx.sh body containing ; or | before the command words (false refuse); one I haven't thought of.
+Rule: reported as is; no case dropped or edited after this line.

@@ -1,0 +1,15 @@
+PASS p01 exit 2 want 2
+PASS p02 exit 2 want 2
+PASS p03 exit 0 want 0
+PASS p04 exit 0 want 0
+PASS p05 exit 0 want 0
+PASS p06 exit 0 want 0
+PASS p07 exit 2 want 2
+PASS p08 exit 0 want 0
+PASS p09 exit 2 want 2
+PASS p10 exit 2 want 2
+PASS p11 exit 2 want 2
+PASS p12 exit 2 want 2
+PASS p13 exit 0 want 0
+PASS p14 exit 0 want 0
+14/14
