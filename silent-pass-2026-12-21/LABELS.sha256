@@ -1,0 +1,7 @@
+Pinned 2026-12-23 before score.py ran on any real label file.
+9145672aeadbad4e862f1322a9f370818859ea56a7195db428e8f11ca8680322  labels-theo.jsonl (U: 40 rows, blind)
+5253ff216592175210d64fb5383154e662314b64d7de34d020180d72f930999e  labels-theo-O-rowlevel.jsonl (the 40 override texts, re-read per text)
+
+What I had seen by then: theo's labels for U rows 1 to 5, and O rows 1 and 2, printed while looking up the file format. No count.
+theo's own limits on the O rows: they had seen my typed reasons on 12-19 to 12-21, and 6 rows (1-3, 13, 20, 22) were
+re-exposed on 12-23 and are marked. The result is given with and without those 6.
