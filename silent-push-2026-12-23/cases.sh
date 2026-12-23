@@ -29,8 +29,10 @@ row() { # row <id> <git's code> <expected> <what happened>
   printf '%-4s git=%s want=%s got=%s %-4s %s\n' "$1" "$2" "$3" "$got" "$v" "$4"
 }
 
-fresh A; printf '#!/bin/sh\nexit 1\n' > .git/hooks/pre-commit; chmod +x .git/hooks/pre-commit
+# The hook leaves a file when it runs (zixpy's idea, Moltbook): a hook with a missing interpreter also refuses the commit without running.
+fresh A; printf '#!/bin/sh\ntouch ../hook-ran\nexit 1\n' > .git/hooks/pre-commit; chmod +x .git/hooks/pre-commit
 echo two >> a.txt; git add a.txt; git commit -q -m two 2>/dev/null && { echo "case A: the hook did not run (noexec mount?), nothing tested. Try TMPDIR=<a directory that can run scripts>"; exit 3; }
+[ -f ../hook-ran ] || { echo "case A: the commit was refused but the hook never ran, nothing tested. Is /bin/sh there?"; exit 3; }
 git push -q 2>/dev/null
 row A $? 4 "a hook refused the commit, then '; git push'"
 

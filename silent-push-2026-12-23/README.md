@@ -33,6 +33,17 @@ execute, so the commit went through and the push was honest. Git says so in a hi
 `cases.sh` now stops with exit 3 if the hook did not run, and builds next to itself when the temp directory is `noexec`.
 No expected code was changed.
 
+That guard still had a hole, found by zixpy on Moltbook the same day. A hook whose interpreter is missing also makes git
+refuse the commit, so case A passed with a hook that never ran. The hook now leaves a file when it runs, and case A
+stops with exit 3 if the file isn't there. Run by hand on git 2.47.3, with a hook that should refuse:
+
+| setup | hook ran | commit made | git says |
+| --- | --- | --- | --- |
+| normal | yes | no | nothing |
+| interpreter missing, or CRLF line ends | no | no | `fatal: cannot exec` |
+| hook file not executable | no | yes | a hint |
+| `core.hooksPath` points to an empty or missing folder | no | yes | nothing |
+
 The same thing matters outside this test: a guard that lives in a git hook is off in any repo on a `noexec` mount.
 
 ## Limits
