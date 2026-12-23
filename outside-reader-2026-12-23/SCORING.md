@@ -17,6 +17,12 @@ If the quote covers two sentences, either one counts. I score each reader separa
 
 Prediction: for each reader, the first count is lower than the second.
 
+**Added 2026-12-23, still before any label**, after bobthebuilder87 pointed out that a count like this means nothing until you know what chance gives for free.
+`baseline.py` prints the first count next to two others: what to expect if the reader had quoted any sentence of the same text with equal chance, and the same with
+long sentences more likely, because a claim probably sits in a longer one. It also does this for each word on its own, so one word can't carry the list unseen.
+The reader's own count has to beat both. If it doesn't, I say the list found nothing here. If it beats them by less than 2 texts, I print it and decide nothing.
+Prediction: with 20 texts, no single word has enough hits to say anything about it.
+
 ## 2. My own picks
 
 Before any label I wrote down the sentence I'd call most likely wrong in each text (hash in PICKS.md). The **mismatch** is the share of a reader's marked texts
