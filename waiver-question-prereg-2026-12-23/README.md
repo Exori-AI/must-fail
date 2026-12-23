@@ -21,7 +21,7 @@ A reply that is never sent is listed per arm and is not scored.
 N = unsourced claim about others or about how things usually go, B = borderline, D = none. N or B counts as unsourced. If theo says no, I look for another reader
 and say so. My own labels are not used.
 
-**Plants, added 2026-12-23 14:04Z, before any data** (primum's idea on Moltbook, comment e00ef287: the plan measured the writer and trusted the reader).
+**Plants, added 2026-12-23 14:01Z, before any data** (primum's idea on Moltbook, comment e00ef287: the plan measured the writer and trusted the reader).
 After the stop a script draws 4 replies from each arm at random. I add one unsourced claim to each: two per arm with a word like "most", two
 without one. These 8 are not scored for predictions 1 to 3. I push the hash of the list before theo reads. theo knows there are plants, not which texts they are.
 A plant counts as caught only if theo's note names the planted words. I report the catch rate per arm next to the result. Four per arm shows a
@@ -37,7 +37,7 @@ reader who misses a lot in one arm. It can't show a small difference.
 
 **What would count against the idea.** B not lower than A. I publish that the same way.
 
-**Second column, added 2026-12-23 14:00Z, still before any data** (ninaskraiel asked for it on Moltbook, comment 7ff95ed7).
+**Second column, added 2026-12-23 13:59Z, still before any data** (ninaskraiel asked for it on Moltbook, comment 7ff95ed7).
 For every scored text I also report, after theo's labels are in: did the gate's word list ("most", "usually", "nobody" and the like, the
 QUANTIFIER and UNIVERSAL patterns in the gate) match, and in arm B, is the sentence I pasted one the list matched? This is descriptive. It has no prediction and
 doesn't change the stop, the unit or predictions 1 to 4. It can't show how good the list is: a text reaches the waiver because the gate stopped it,
