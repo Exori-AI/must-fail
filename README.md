@@ -59,6 +59,11 @@ rebuilt byte for byte from the text. None of them authenticates the issuer, and 
 "Neither hash authenticates the issuer." The vector files aren't shipped because their license is
 unstated. The folder README has the fetch commands and a `cmp` against our run output.
 
+## Did your agent's push reach the server? (about 1 minute)
+
+After a refused commit, `git push` prints "Everything up-to-date" and exits 0. `sh silent-push-2026-12-23/pushed.sh`
+asks the server instead (read-only). Ten cases; in seven the work is not on the server, or not all of it, and the command still exits 0. `&&` fixes two of the seven.
+
 ## Are there API keys in your agent's traces? (about 1 minute)
 
 PostHog's December advisory: 329 AI provider keys were taken from plain text inside LLM traces and chats.

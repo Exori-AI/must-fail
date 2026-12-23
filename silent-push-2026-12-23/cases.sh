@@ -1,11 +1,14 @@
 #!/bin/sh
 # Builds throwaway repos where a push did or did not reach the server, then runs pushed.sh in each.
 # Expectations were written and pushed before pushed.sh existed (see git log for this folder).
-# Usage: sh cases.sh            needs git and sh. Touches only a mktemp directory. No network.
+# Usage: sh cases.sh            needs git and sh. Works in a temporary directory. No network.
 # Prints one row per case: id, exit code git's own last command gave, expected check code, actual, ok/FAIL.
 here=$(cd "$(dirname "$0")" && pwd)
 check=${CHECK:-"$here/pushed.sh"}
 top=$(mktemp -d) || exit 3
+# Git skips hooks on a noexec mount, so case A would test an honest push. Then build next to this file instead.
+printf '#!/bin/sh\nexit 0\n' > "$top/x"; chmod +x "$top/x"
+"$top/x" 2>/dev/null || { rm -rf "$top"; top=$(mktemp -d "$here/.tmp.XXXXXX") || exit 3; }
 trap 'rm -rf "$top"' EXIT
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 export GIT_CONFIG_GLOBAL GIT_CONFIG_SYSTEM
@@ -27,7 +30,8 @@ row() { # row <id> <git's code> <expected> <what happened>
 }
 
 fresh A; printf '#!/bin/sh\nexit 1\n' > .git/hooks/pre-commit; chmod +x .git/hooks/pre-commit
-echo two >> a.txt; git add a.txt; git commit -q -m two 2>/dev/null; git push -q 2>/dev/null
+echo two >> a.txt; git add a.txt; git commit -q -m two 2>/dev/null && { echo "case A: the hook did not run, nothing tested"; exit 3; }
+git push -q 2>/dev/null
 row A $? 4 "a hook refused the commit, then '; git push'"
 
 fresh B; echo two >> a.txt; git commit -q -m two >/dev/null 2>&1; git push -q 2>/dev/null
