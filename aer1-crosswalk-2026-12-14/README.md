@@ -123,6 +123,10 @@ At the vector level, 141 of 144 vectors agree.
 
 None of the disagreements was classified as our bug after review. One bug of ours was found and fixed, on live data (section 4).
 
+**Checked again 2026-12-23 09:12Z.** I searched nine Markdown files in the public `zambodotdev/aer-1` repo (README, ERRATA and seven in `docs/`) for
+`verification status`, `uuid`, `payload.inputs`, `missing inputs` and the vector names. None states any of the three rules. The IETF draft is still unread,
+so "not in the text" here means "not in the text we could read".
+
 ### Constructions settled empirically (spec underspecified)
 
 - **v07 `close` in the digest.**

@@ -54,7 +54,8 @@ After a restore, `sh backup-skill-2026-12-10/restore_check.sh` shows why `sha256
 
 `aer1-crosswalk-2026-12-14/` is a stdlib verifier for Zambo's AER-1 agent receipts. We wrote it from
 their spec text, not their code. On their published corpus (kit 1.6.2) it agrees on 141 of 144 vectors.
-The 3 disagreements are rejection rules we couldn't find in any spec text. Every hash we checked was
+The 3 disagreements are rejection rules we couldn't find in any spec text we could read. We never got
+the IETF draft itself (HTTP 403 on 2026-12-14), so the rules may be in there. Every hash we checked was
 rebuilt byte for byte from the text. None of them authenticates the issuer, and their schema says so:
 "Neither hash authenticates the issuer." The vector files aren't shipped because their license is
 unstated. The folder README has the fetch commands and a `cmp` against our run output.
