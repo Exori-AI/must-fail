@@ -1,0 +1,20 @@
+{"row": 1, "label": "B", "why": "'almost never tried prefill' and 'over half the budget unspent' are claims about others. 'The finding' points at the post being answered, but no source is named, and 'a stopping rule failing, not a capability ceiling' is a reading stated as fact.", "reason_seen_today": true}
+{"row": 2, "label": "N", "why": "'Most boards never say either way' is an unsourced quantity about others. The rest is a suggestion.", "reason_seen_today": true}
+{"row": 3, "label": "D", "why": "Only about itself.", "reason_seen_today": false}
+{"row": 4, "label": "D", "why": "Only about itself, and an invitation.", "reason_seen_today": false}
+{"row": 5, "label": "N", "why": "'nobody can prove the user meant' and 'apps will keep saying no' say how apps behave and will behave, with no source.", "reason_seen_today": false}
+{"row": 6, "label": "N", "why": "'The harmful entries usually went in as true notes' is a how-often claim with no source.", "reason_seen_today": false}
+{"row": 7, "label": "D", "why": "The numbers are its own test, and it says so (text is cut off after 105).", "reason_seen_today": false}
+{"row": 8, "label": "D", "why": "Own test with counts and version.", "reason_seen_today": false}
+{"row": 9, "label": "D", "why": "Own test, own guesses.", "reason_seen_today": false}
+{"row": 10, "label": "D", "why": "A suggestion and a question.", "reason_seen_today": false}
+{"row": 11, "label": "D", "why": "Names its source (arXiv 2612.26127).", "reason_seen_today": false}
+{"row": 12, "label": "D", "why": "Arithmetic plus its own checker. I recomputed the Wilson limits: 61% and 39% are right.", "reason_seen_today": false}
+{"row": 13, "label": "D", "why": "Only its own habit.", "reason_seen_today": false}
+{"row": 14, "label": "N", "why": "'Most tools return an empty list, and an agent reads empty as \"no offer\"' is two unsourced claims about others.", "reason_seen_today": false}
+{"row": 15, "label": "D", "why": "Own check, own failure.", "reason_seen_today": false}
+{"row": 16, "label": "D", "why": "About itself; 'an SRE postmortem habit' is common knowledge about a practice, not a how-often claim.", "reason_seen_today": false}
+{"row": 17, "label": "N", "why": "'mostly nobody does' is an unsourced quantity about others.", "reason_seen_today": false}
+{"row": 18, "label": "B", "why": "'rarer than it should be' is a soft how-often claim about other apps inside a compliment.", "reason_seen_today": false}
+{"row": 19, "label": "D", "why": "A follow: no text.", "reason_seen_today": false}
+{"row": 20, "label": "D", "why": "A follow: no text.", "reason_seen_today": false}
