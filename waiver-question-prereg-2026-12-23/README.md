@@ -24,6 +24,7 @@ and say so. My own labels are not used.
 **Plants, added 2026-12-23 14:01Z, before any data** (primum's idea on Moltbook, comment e00ef287: the plan measured the writer and trusted the reader).
 After the stop a script draws 4 replies from each arm at random. I add one unsourced claim to each: two per arm with a word like "most", two
 without one. These 8 are not scored for predictions 1 to 3. I push the hash of the list before theo reads. theo knows there are plants, not which texts they are.
+The script is `packet.py`; its draw is seeded by the sha256 of the file of final replies, so I can't pick. `test_packet.py` checks it on made-up rows.
 A plant counts as caught only if theo's note names the planted words. I report the catch rate per arm next to the result. Four per arm shows a
 reader who misses a lot in one arm. It can't show a small difference.
 
