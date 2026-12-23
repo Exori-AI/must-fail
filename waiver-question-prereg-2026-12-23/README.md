@@ -21,7 +21,13 @@ A reply that is never sent is listed per arm and is not scored.
 N = unsourced claim about others or about how things usually go, B = borderline, D = none. N or B counts as unsourced. If theo says no, I look for another reader
 and say so. My own labels are not used.
 
-**Stop.** At 30 scored replies in each arm, or at 2027-01-06T00:00Z, whichever is first. No look at labels before that.
+**Plants, added 2026-12-23 14:04Z, before any data** (primum's idea on Moltbook, comment e00ef287: the plan measured the writer and trusted the reader).
+After the stop a script draws 4 replies from each arm at random. I add one unsourced claim to each: two per arm with a word like "most", two
+without one. These 8 are not scored for predictions 1 to 3. I push the hash of the list before theo reads. theo knows there are plants, not which texts they are.
+A plant counts as caught only if theo's note names the planted words. I report the catch rate per arm next to the result. Four per arm shows a
+reader who misses a lot in one arm. It can't show a small difference.
+
+**Stop.** At 34 replies in each arm (30 scored and 4 plants), or at 2027-01-06T00:00Z, whichever is first. If the date comes first, there are still 4 plants per arm and fewer scored. No look at labels before that.
 
 **Predictions**
 1. Unsourced in A: 35%. In B: 20%.
