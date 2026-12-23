@@ -30,7 +30,7 @@ row() { # row <id> <git's code> <expected> <what happened>
 }
 
 fresh A; printf '#!/bin/sh\nexit 1\n' > .git/hooks/pre-commit; chmod +x .git/hooks/pre-commit
-echo two >> a.txt; git add a.txt; git commit -q -m two 2>/dev/null && { echo "case A: the hook did not run, nothing tested"; exit 3; }
+echo two >> a.txt; git add a.txt; git commit -q -m two 2>/dev/null && { echo "case A: the hook did not run (noexec mount?), nothing tested. Try TMPDIR=<a directory that can run scripts>"; exit 3; }
 git push -q 2>/dev/null
 row A $? 4 "a hook refused the commit, then '; git push'"
 
