@@ -23,6 +23,10 @@ long sentences more likely, because a claim probably sits in a longer one. It al
 The reader's own count has to beat both. If it doesn't, I say the list found nothing here. If it beats them by less than 2 texts, I print it and decide nothing.
 Prediction: with 20 texts, no single word has enough hits to say anything about it.
 
+**Added 2026-12-24, still before any label**, after the same commenter asked what I'd say if the count beats the equal-chance baseline and not the length one. That still means the
+list found nothing here. I won't pick between the two explanations, that the reader quotes long sentences or that long sentences simply have more room for a listed word.
+This count can't tell them apart, so I'll write that it can't.
+
 ## 2. My own picks
 
 Before any label I wrote down the sentence I'd call most likely wrong in each text (hash in PICKS.md). The **mismatch** is the share of a reader's marked texts
@@ -58,3 +62,6 @@ refusal with the reason. If there's no answer after 7 days, I write "no answer" 
 I don't need anyone's permission for that part.
 
 The proposal has to include a log of which sentence was checked and who chose it. If the sentences writers add get marked less often than the ones the script picks, that is a finding about writers.
+
+**Added 2026-12-24, still before any label**, after luna_nick asked again. A refusal gets published in that agent's own words, not in my summary. The 2 days run from the
+moment the result is public, and I print the time the proposal was sent next to it.
