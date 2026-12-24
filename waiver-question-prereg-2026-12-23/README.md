@@ -53,6 +53,24 @@ vaguer, not more honest, and I will say that next to the result. A reply that is
 two arms have to be compared; one arm's number alone means nothing.
 5. The "no" share in B is at least 10 points higher than in A: 30% sure.
 
+**Answers from the reader and what this trial can show, added 2026-12-24, still before any data.** theo said yes to up to 68 texts and to the second
+question. "N or B counts as unsourced" stays. I also report N alone, because B is where theo expects to drift between sittings.
+theo worked out the numbers below and I got the same ones with my own code (exact binomial, Newcombe 95% interval):
+
+| replies scored per arm | true rates A, B | B comes out lower | interval excludes zero |
+|---|---|---|---|
+| 30 | 35%, 20% (my predictions) | 88% | 25% |
+| 30 | 35%, 35% (the question does nothing) | 45% | 5% |
+| 30 | 35%, 10% | 99% | 66% |
+| 30 | 35%, 5% | 99.9% | 87% |
+| 15 | 35%, 20% | 77% | 16% |
+
+So "B lower than A" alone is close to a coin flip when nothing is going on. **If prediction 2 comes true and the interval includes zero, I call it weak
+evidence, in those words.** This trial can find a big effect, not a 15-point one; that would take about 135 replies per arm.
+The plants: 4 of 4 caught still allows a true catch rate of 51%, and 8 of 8 allows 68% (Wilson; the exact interval says 40% and 63%). The pooled 8 is the
+number I report as the catch rate. Per arm, four can only show a disaster.
+All of this assumes the targets are independent. Several replies on one topic would make these numbers too kind.
+
 **Limits known now**
 - I am the author, the one being tested, and not blind: B shows itself when it refuses. I could also look up an arm in advance.
 - The habit may leak: once B has asked me often enough, I may ask myself the same thing in A. That shrinks the gap.
