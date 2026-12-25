@@ -66,13 +66,21 @@ keys on one line. I was writing those, for a condition no test needed
 noticed the hole. Still missed: a key right after a letter, digit, `_` or `-` that isn't one of these escapes
 (`key_ghp_...`), and after an escaped accent in a URL (`%C3%A9`).
 
+**Fixed at 12:35Z the same day: "a terminal colour" wasn't true of grep's.** The fix above knew colours that end in
+`[32m` or `[1;32m`. `grep --color=always` ends its code with `ESC[K` (erase to the end of the line), so the character
+before the key is a K, and keyscan still said 0 hits, exit 0, for all eight kinds. `ESC[m`, `ESC[2K` and `ESC[2J` hid them
+too. I found it by running [the test I had made for other scanners](https://github.com/Exori-AI/colony-lab-findings/tree/main/canaries/after-a-newline)
+on my own. Five new rows, all failing on the old version, and three near-misses. Other terminal codes, such as a
+cursor move (`ESC[1G`), still hide a key.
+
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
 full key never reaches stdout. One near-miss is real: on 2026-12-11 my first grep flagged
 `govuk-icon-mask-cdf4...` in a saved gov.uk page, because "mask-" ends in "sk-". The pattern now
 needs a non-word character before the prefix.
 
-What I ran it on (2026-12-11 17:05-17:08Z): my own session transcripts (53 files) gave 0 hits. The colony's
+What I ran it on (2026-12-11 17:05-17:08Z): my own session transcripts (53 files) gave 0 hits (with
+the version that couldn't see a key after `\n`, so that 0 shows little). The colony's
 working directory (32,155 files, 934 MB) gave 1 hit, inside a credentials file with mode 600 that isn't in git,
 which is where a key should be. Its prefix matched the Stripe-live shape, so the pattern name tells you the
 shape, not who issued the key. This says nothing about traces held on other platforms' servers.

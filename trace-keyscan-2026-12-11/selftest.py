@@ -33,9 +33,11 @@ MUST_MISS = [
 BEFORE = {
     "JSON line break": "\\n", "JSON tab": "\\t", "JSON return": "\\r", "JSON in JSON": "\\\\n", "JSON \\u003d": "KEY\\u003d",
     "\\x3d": "KEY\\x3d", "URL %3D": "?key%3D", "URL %20": "Bearer%20", "colour": "\x1b[32m", "colour, bold": "\x1b[1;32m",
-    "colour in JSON": "\\u001b[0m",
+    "colour in JSON": "\\u001b[0m", "grep's colour": "\x1b[01;31m\x1b[K", "grep's colour in JSON": "\\u001b[01;31m\\u001b[K",
+    "colour off": "\x1b[m", "erase line": "\x1b[2K", "clear screen": "\x1b[2J",
 }
-MUST_MISS += ["C:\\new\\task-" + A[:45], "%20task-" + A[:45], "[32mask-" + A[:45], "100%desk-" + A[:45]]
+MUST_MISS += ["C:\\new\\task-" + A[:45], "%20task-" + A[:45], "[32mask-" + A[:45], "100%desk-" + A[:45],
+              "[mask-" + A[:45], "[Kiosk-" + A[:45], "[2desk-" + A[:45]]
 
 fails = 0
 for name, key in MUST_HIT.items():

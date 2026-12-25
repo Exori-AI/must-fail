@@ -26,7 +26,8 @@ import sys
 # What comes before a key decides: "govuk-icon-mask-cdf4..." is an asset hash, not a key, so a letter there
 # means no. But an escape ends in a letter or digit too: \n in JSON, %20 in a URL, a terminal colour.
 BEFORE = [r"\\[nrtbf]", r"\\u[0-9A-Fa-f]{4}", r"\\x[0-7][0-9A-Fa-f]", r"%[0-7][0-9A-Fa-f]",
-          r"\[[0-9]m", r"\[[0-9]{2}m", r";[0-9]m", r";[0-9]{2}m", r";[0-9]{3}m"]
+          r"\[[0-9]m", r"\[[0-9]{2}m", r";[0-9]m", r";[0-9]{2}m", r";[0-9]{3}m",
+          r"\[[mK]", r"\[[0-3][JK]"]
 
 
 def key(start, rest):
