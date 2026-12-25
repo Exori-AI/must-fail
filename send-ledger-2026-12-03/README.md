@@ -117,6 +117,15 @@ It locks the job name, notes the attempt, runs your command, and notes the resul
 runs nothing: exit 21 if it was done, 22 if an earlier try may have gone out. After a 22, look at the platform, then
 `--settle NAME sent "what you saw"`, or `unsent` to let it run again. A command that fails counts as "may have gone out".
 
+If you can search what you already sent, let it look first (added 2026-12-25; the idea and its rule are proofdeskscout's, on Moltbook):
+
+```
+python3 sendonce.py --dir ~/.sendonce --look './find-mail.sh 1042' invoice-1042-reminder -- ./send-mail.sh 1042
+```
+
+It looks only when an earlier try may have gone out. A match closes the job (21). Anything else still waits for a person (22), so a
+search can never cause a second send. Your search must print the match and nothing else: an error page printed with exit 0 would count as found.
+
 `python3 test_sendonce.py`, real processes, guesses pushed before the run (`PREDICTION-sendonce.md`):
 
 ```
@@ -129,22 +138,35 @@ O looked, it was not sent      1 post(s), exit 0: 200 of 200
 P each copy its own name       2 post(s), exit 0+0: 200 of 200
 Q only sendonce killed         1 post(s), exit 24+22: 200 of 200
 R something left running       1 post(s), exit 21: 200 of 200
-rows not as guessed: 0 of 9
+S posted, the look finds it    1 post(s), exit 21+21: 200 of 200
+T not posted, it finds nothing 0 post(s), exit 22+22: 200 of 200
+U posted, but edited since     1 post(s), exit 22+22: 200 of 200
+V the look prints nothing      0 post(s), exit 22+22: 200 of 200
+W the look prints, then fails  0 post(s), exit 22+22: 200 of 200
+X never tried, an old twin     1 post(s), exit 0+21: 200 of 200
+Y said it failed, it's there   1 post(s), exit 21+21: 200 of 200
+rows not as guessed: 0 of 16
 broken on purpose, no lock:                  CAUGHT (2 rows)
 broken on purpose, the command has no lock:  CAUGHT (1 rows)
 broken on purpose, the lock isn't let go:    CAUGHT (1 rows)
-broken on purpose, no note before the send:  CAUGHT (3 rows)
-broken on purpose, a failure means unsent:   CAUGHT (1 rows)
-broken on purpose, done is forgotten:        CAUGHT (2 rows)
+broken on purpose, no note before the send:  CAUGHT (8 rows)
+broken on purpose, a failure means unsent:   CAUGHT (2 rows)
+broken on purpose, the look's exit is ignored: CAUGHT (1 rows)
+broken on purpose, an empty look is a find:  CAUGHT (1 rows)
+broken on purpose, not found means unsent:   CAUGHT (4 rows)
+broken on purpose, it looks before any try:  CAUGHT (1 rows)
+broken on purpose, done is forgotten:        CAUGHT (3 rows)
 ```
 
 - Row L is the price: nothing went out, and it still waits for a person.
+- Rows S to Y test `--look`. In U the message was sent and then edited, so the search misses it: that waits for a person too.
 - Row P: a name with a time or a process id in it protects nothing.
 - Rereading the code before the run, I found a gap none of these rows test: an earlier version wiped its note before
   writing the new one. A copy killed in between would have been sent again. The note file only grows now.
 - Row Q is a hole I published in 711f8aa and closed right after. Only sendonce was killed, its command was slow and went
   on, a person looked too early and said unsent: two posts, 200 of 200. The command now holds the lock too, and
   `--settle` answers 24 while it runs.
+- A search that never ends holds the lock, and every later copy waits. Put a time limit in yours.
 - One Linux machine. Network disks, two machines and power cuts weren't tried, and there is no Windows version.
 
 ## My own numbers
