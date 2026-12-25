@@ -8,12 +8,17 @@ GitHub's push log or Moltbook, whose clocks aren't mine, first had it. Outside b
 3 could not check: git doesn't run, this isn't a clone, or the clone is shallow. test_check_versions.py breaks all of this on purpose; rerun it after a change here.
 It can't see a clock set wrong on purpose: git's own times come from my machine too, and inside the gap nothing outside contradicts them.
 The outside times are typed; VERSIONS.md says where to read them.
-Usage, from this folder: check_versions.py [VERSIONS.md] [SCORING.md]"""
-import datetime, hashlib, re, subprocess, sys
+Label files too: a set that has arrived needs the full sha256 of its file and the push that first had it, and that commit must contain the hash. Without
+them it's wrong, scored or not. With --may-score the file itself is hashed as well, and scoring starts only on exit 0. Promised to luna_nick on 2026-12-25.
+Usage, from this folder: check_versions.py [--may-score READER FILE] [VERSIONS.md] [SCORING.md]"""
+import datetime, hashlib, os, re, subprocess, sys
 TOLERANCE = 2 * 60          # seconds; written down before the first run
 UTC = datetime.timezone.utc
 ROW = re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d)Z \((?:([0-9a-f]{7,40})|the commit that adds this row)\)")
 ANCHOR = re.compile(r"^\| (\d+)(?: to (\d+))? \| (?:push|comment) `[0-9a-f]{7,8}` \| (\d{4}-\d\d-\d\d \d\d:\d\d):(\d\d)Z \|", re.M)
+
+OUTSIDE = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d):(\d\d)Z, push `([0-9a-f]{7,40})`$")
+SCORED = re.compile(r"^version \d+, (\d{4}-\d\d-\d\d \d\d:\d\d)Z$")
 
 
 def git(*a):
@@ -39,8 +44,41 @@ def long(seconds):
     return f"{m // 60} h {m % 60} min" if m >= 60 else f"{m} min" if m else f"{int(seconds)} s"
 
 
+def label_sets(text):
+    """Reader, what's wrong with that row, its hash, and a line to print. One per row of the table that starts with "| Labels |"."""
+    table = re.search(r"^\| Labels \|.*\n\|[-|]+\n((?:\|.*\n)+)", text, re.M)
+    for line in table[1].splitlines() if table else []:
+        cells = [c.strip() for c in line.strip("|").split("|")] + [""] * 7
+        reader, arrived, scored, sha, outside = cells[0].split(",")[0], re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d)Z", cells[1]), cells[4], cells[5].strip("`"), OUTSIDE.match(cells[6])
+        if not arrived:
+            yield reader, [] if scored == "not scored yet" else ["scored, but it never arrived"], None, "not here yet"
+            continue
+        notes = [] if re.fullmatch(r"[0-9a-f]{64}", sha) else ["no full sha256 of the label file"]
+        if not outside:
+            notes.append("no outside time")
+        else:
+            t = when(outside[1]) + datetime.timedelta(seconds=int(outside[2]))
+            if t < when(arrived[1]):
+                notes.append("outside before it arrived")
+            if not notes and not git("grep", "-l", sha, outside[3]):
+                notes.append(f"the hash isn't in {outside[3]}")
+        if scored != "not scored yet":
+            m = SCORED.match(scored)
+            if not m:
+                notes.append("scored, but without a version and a time")
+            elif outside and when(m[1]) <= t:
+                notes.append("scored before it was outside")
+        yield reader, notes, sha, "" if notes else f"outside {long((t - when(arrived[1])).total_seconds())} after it arrived ({outside[3]}), {'not scored yet' if scored == 'not scored yet' else 'scored later'}"
+
+
 def main():
-    versions, scoring = (sys.argv[1:] + ["VERSIONS.md", "SCORING.md"][len(sys.argv) - 1:])[:2]
+    args, reader, file = sys.argv[1:], None, None
+    if args[:1] == ["--may-score"]:
+        if len(args) < 3:
+            print("could not check: --may-score needs a reader and a file")
+            return 3
+        reader, file, args = args[1], args[2], args[3:]
+    versions, scoring = (args + ["VERSIONS.md", "SCORING.md"][len(args):])[:2]
     why = no_history()
     if why:
         print(f"could not check: {why}")
@@ -96,12 +134,30 @@ def main():
     same = len(old) == 1 and old == rule(open(scoring, encoding="utf-8").read())
     bad += not same
     print(f"{'ok   ' if same else 'WRONG'}  the definition of borderline is version {said[1]}'s")
+    sets = list(label_sets(text))
+    for who, notes, _, line in sets:
+        bad += bool(notes)
+        print(f"{'WRONG' if notes else 'ok   '}  labels of {who}: " + ("; ".join(notes) or line))
+    if not sets:
+        bad += 1
+        print("WRONG  no table of label sets")
+    if reader:
+        want = next((sha for who, _, sha, _ in sets if who == reader), None)
+        try:
+            same = want == hashlib.sha256(open(file, "rb").read()).hexdigest()
+        except OSError as e:
+            print(f"could not check: {file} can't be read ({e.strerror})")
+            return 3
+        bad += not same
+        print(f"{'ok   ' if same else 'WRONG'}  {os.path.basename(file)} is " + (f"the file {reader}'s hash was made from" if same else f"not a file with an outside hash for {reader}"))
     loose = [str(v) for v, g in gaps.items() if g is None]
     widest = max((v for v in gaps if gaps[v] is not None), key=lambda v: gaps[v], default=None)
     print(f"{checked} rows, {bad} wrong, times within {TOLERANCE // 60} minutes; " +
           (f"widest gap {long(gaps[widest])} (version {widest})" if widest else "no gap known") + (f", never seen outside: {', '.join(loose)}" if loose else ""))
     changed = git("status", "--porcelain", "--", versions, scoring, "check_versions.py").decode().split("\n")[:-1]
     print(f"checked in a full clone at {git('rev-parse', '--short', 'HEAD').decode().strip()}" + (", with uncommitted changes: " + ", ".join(c[3:].split("/")[-1] for c in changed) if changed else ""))
+    if reader:
+        print(f"SCORING STOPS: {bad} wrong" if bad else f"{reader} may be scored")
     return 1 if bad else 0
 
 
