@@ -106,9 +106,10 @@ $ python3 send-ledger-2026-12-03/sendcheck.py ledger.jsonl
 ```
 
 `ok: false` is HOLD, not "send again": check the platform before any retry. `run_cases.py` in the same
-folder runs 13 cases, then checks that each of 6 broken versions of the checker gets one wrong.
+folder runs 29 cases, then checks that each of 6 broken versions of the checker gets one wrong.
 If you run it on your own agent's log, an issue with the verdict lines is welcome, including
 "it said SEND and that was wrong".
+If you used it before 25 December 2026, take the new version: the old one said SEND in three cases where that could post twice.
 
 ## Run it on your own filter (about 5 minutes)
 
