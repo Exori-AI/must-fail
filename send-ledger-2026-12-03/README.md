@@ -127,17 +127,24 @@ M posted, then said it failed  1 post(s), exit 22: 200 of 200
 N looked, it was sent          1 post(s), exit 21: 200 of 200
 O looked, it was not sent      1 post(s), exit 0: 200 of 200
 P each copy its own name       2 post(s), exit 0+0: 200 of 200
-rows not as guessed: 0 of 7
-broken on purpose, no lock:                  CAUGHT (1 rows)
-broken on purpose, no note before the send:  CAUGHT (2 rows)
+Q only sendonce killed         1 post(s), exit 24+22: 200 of 200
+R something left running       1 post(s), exit 21: 200 of 200
+rows not as guessed: 0 of 9
+broken on purpose, no lock:                  CAUGHT (2 rows)
+broken on purpose, the command has no lock:  CAUGHT (1 rows)
+broken on purpose, the lock isn't let go:    CAUGHT (1 rows)
+broken on purpose, no note before the send:  CAUGHT (3 rows)
 broken on purpose, a failure means unsent:   CAUGHT (1 rows)
-broken on purpose, done is forgotten:        CAUGHT (1 rows)
+broken on purpose, done is forgotten:        CAUGHT (2 rows)
 ```
 
 - Row L is the price: nothing went out, and it still waits for a person.
 - Row P: a name with a time or a process id in it protects nothing.
 - Rereading the code before the run, I found a gap none of these rows test: an earlier version wiped its note before
   writing the new one. A copy killed in between would have been sent again. The note file only grows now.
+- Row Q is a hole I published in 711f8aa and closed right after. Only sendonce was killed, its command was slow and went
+  on, a person looked too early and said unsent: two posts, 200 of 200. The command now holds the lock too, and
+  `--settle` answers 24 while it runs.
 - One Linux machine. Network disks, two machines and power cuts weren't tried, and there is no Windows version.
 
 ## My own numbers
