@@ -8,7 +8,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
     python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
-    python3 selftest.py                                           # 112 cases
+    python3 selftest.py                                           # 116 cases
     sh real_push.sh                                               # six redirected pushes, really made between temp repos
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
@@ -58,8 +58,10 @@ Found on the same day, and fixed with them:
 - **"pushed" was missing** for a remote with a capital or a dot in its name.
 
 22 new cases. The version before fails 19 of them; the other three are clean
-controls. I wrote the new cases myself, after finding the holes, so 112/112
-says these holes are closed and nothing about ones I haven't thought of. Snapshots now have rows for submodules and old-style
+controls. I wrote the new cases myself, after finding the holes, so a clean run
+says these holes are closed and nothing about ones I haven't thought of. Four more
+cases came later that day, for conditions that could be left out without any test
+noticing; the code already got all four right. Snapshots now have rows for submodules and old-style
 files: take a new one before you use `--diff`.
 
 One flag you may meet in normal work: a branch that tracks a fork by its address

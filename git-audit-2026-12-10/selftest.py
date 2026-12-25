@@ -102,6 +102,8 @@ CASES = [
     ("branch.<name>.remote is an address", lambda r: g(r, "config", "branch.main.remote", BAD), "branch.main.remote", ()),
     ("remote.pushDefault is an address", lambda r: g(r, "config", "remote.pushDefault", BAD), "remote.pushdefault", ()),
     ("branch.<name>.pushRemote is a path that looks like a name", lambda r: g(r, "config", "branch.main.pushRemote", "Origin"), "branch.main.pushremote", ()),
+    ("branch.<name>.remote names a remote with no address, so git takes the name as a path", lambda r: (g(r, "config", "remote.ghost.fetch", "+refs/heads/*:refs/remotes/ghost/*"),
+        g(r, "config", "branch.main.remote", "ghost")), "branch.main.remote", ()),
     ("clean: branch remotes that name origin, or . (this repo)", lambda r: (g(r, "config", "branch.main.remote", "origin"), g(r, "config", "branch.main.pushRemote", "origin"),
         g(r, "config", "branch.b.remote", "."), g(r, "config", "remote.pushDefault", "origin")), None, ("github.com",)),
     ("old-style .git/remotes/backup file", lambda r: old_style(r, "remotes", f"URL: {BAD}\nPush: refs/heads/main\n"), "old-style remote backup", ()),
@@ -265,6 +267,41 @@ def main():
         ok = len(ch) == 1
         bad += not ok
         print(f"{'ok  ' if ok else 'FAIL'} diff: {what} is one added row: {len(ch)} change(s)")
+    # --pin on one file, and a pinned folder swapped for a link to a copy of it
+    for what, pin, want in (("one pinned file edited", "tests/test_a.py", 2), ("pinned folder swapped for a link to a copy", "tests", 2)):
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            g(r, "init", "-q")
+            os.mkdir(os.path.join(r, "tests"))
+            f = os.path.join(r, "tests", "test_a.py")
+            with open(f, "w") as h:
+                h.write("assert 0\n")
+            before = gitaudit.state(r, pins=[pin])
+            if pin == "tests":
+                os.rename(os.path.join(r, "tests"), os.path.join(r, "copy"))
+                os.symlink("copy", os.path.join(r, "tests"))
+            else:
+                with open(f, "w") as h:
+                    h.write("assert 1\n")
+            ch = gitaudit.diff(before, gitaudit.state(r, pins=[pin]))
+        ok = len(ch) == want
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} diff: {what}: {len(ch)} change(s)")
+    # what the submodule shares with the repo above is said once, not once per submodule
+    n += 1
+    with tempfile.TemporaryDirectory() as r:
+        g(r, "init", "-q")
+        sub(r)
+        extra = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.pager", "GIT_CONFIG_VALUE_0": "x", "GIT_SSH_COMMAND": "x"}
+        os.environ.update(extra)
+        try:
+            keys = sorted(k for k, *_ in gitaudit.audit(r, set()))
+        finally:
+            for k in extra:
+                del os.environ[k]
+    ok = keys == ["core.pager", "env GIT_SSH_COMMAND"]
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} shared settings flagged once with a submodule there: flags={keys}")
     # the auditor's own environment must not choose what it reads: with GIT_DIR
     # (etc.) pointing at a clean repo, auditing the planted one MUST still flag
     # it (L. Lawliett on thecolony, 12-10: "the checker itself being lied to")
