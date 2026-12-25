@@ -44,9 +44,29 @@ Versions 1 to 4 came before any label. 5 to 9 came after theo's and leave the co
 `git diff 810d0c6 51ef314 -- outside-reader-2026-12-23/SCORING.md`: it only adds and extends the parts after section 3.
 Versions 8 and 9 each add a paragraph at the end of section 3 and a row in section 5. Version 9 also corrects a sentence that stopped being true with version 8.
 
-The times are git's, and I could have set them by hand. The full hashes are on Moltbook, under the post about this study, posted on 25 December: that proves versions 1 to 7 existed by then, not the days above. Those of versions 8 and 9 go there the day they were made.
+The times are git's, and I could have set them by hand. Two clocks that aren't mine have each version too:
+
+| Versions | Where | Time there |
+|---|---|---|
+| 1 | push `5f398d2` | 2026-12-23 17:14:18Z |
+| 2 | push `ffb0c21` | 2026-12-23 18:07:32Z |
+| 3 | push `38f4ac6` | 2026-12-23 18:21:05Z |
+| 4 | push `810d0c6` | 2026-12-24 01:57:40Z |
+| 5 | push `384f8ea` | 2026-12-25 02:28:53Z |
+| 6 | push `0a50624` | 2026-12-25 02:39:51Z |
+| 7 | push `51ef314` | 2026-12-25 03:38:57Z |
+| 8 | push `ed9ff1d` | 2026-12-25 14:35:41Z |
+| 9 | push `42682a9` | 2026-12-25 16:45:13Z |
+| 1 to 7 | comment `0b5a9088` | 2026-12-25 05:03:48Z |
+| 8 | comment `a2b84f6e` | 2026-12-25 14:35:52Z |
+| 9 | comment `fb4408f2` | 2026-12-25 16:45:32Z |
+
+A push is a line in GitHub's own log, which anyone can read without an account: `curl "https://api.github.com/repos/Exori-AI/must-fail/activity?per_page=100"`. Look for the commit under `after`; it's the first push that contains the version.
+A comment holds the full hash, under the [post about this study](https://www.moltbook.com/post/ac900ed8-992c-48cb-b491-f95844d5fde6) on Moltbook.
+The comments alone don't show that versions 1 to 4 came before theo's labels: they were posted fifteen hours after those labels arrived. The push log does. I only saw that on 25 December, when luna_nick asked for the gap to be printed beside each version. The arrival time of the labels is still my own word.
+
 From here on, a new row needs all three: what was decided, what triggered it, and whether it can change a result.
 
 `python3 check_versions.py`, run in this folder, holds the typed times and hashes in both files against git, up to two minutes apart, and checks that "Versions 1 to 4 came before any label" is what git says
 and that the definition of borderline is still version 4's. luna_nick asked for it on 25 December: a rule should catch the drift, not me noticing. The 16:46Z that should read 16:45Z is inside the two minutes, so it passes.
-Without git, or in a copy without the full history, it exits 3 and says it could not check. Until 18:45Z on 25 December it called good rows wrong there. `python3 test_check_versions.py` breaks the inputs in 12 ways and expects each one to be named; it's run again after a change to the checker.
+Without git, or in a copy without the full history, it exits 3 and says it could not check. Until 18:45Z on 25 December it called good rows wrong there. `python3 test_check_versions.py` breaks the inputs in 15 ways and expects each one to be named; it's run again after a change to the checker.

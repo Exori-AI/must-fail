@@ -3,14 +3,17 @@
 
 For each row with a commit time: the commit exists and touches SCORING.md, its time is within TOLERANCE of the typed one, and the typed
 sha256 is that of SCORING.md in that commit. "the commit that adds this row" is looked up in git. Then: versions said to come before
-any label are older than theo's arrival, and the line that defines "borderline" is still the one of the last of those versions. Exit 0 all agree, 1 something doesn't, 2 nothing to check,
+any label are older than theo's arrival, and the line that defines "borderline" is still the one of the last of those versions. Each version also prints its gap: how long after the commit
+GitHub's push log or Moltbook, whose clocks aren't mine, first had it. Outside before its commit is wrong, and so is a version "before any label" that wasn't outside by then. Exit 0 all agree, 1 something doesn't, 2 nothing to check,
 3 could not check: git doesn't run, this isn't a clone, or the clone is shallow. test_check_versions.py breaks all of this on purpose; rerun it after a change here.
-It can't see a clock set wrong on purpose: git's own times come from my machine too.
+It can't see a clock set wrong on purpose: git's own times come from my machine too, and inside the gap nothing outside contradicts them.
+The outside times are typed; VERSIONS.md says where to read them.
 Usage, from this folder: check_versions.py [VERSIONS.md] [SCORING.md]"""
 import datetime, hashlib, re, subprocess, sys
 TOLERANCE = 2 * 60          # seconds; written down before the first run
 UTC = datetime.timezone.utc
 ROW = re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d)Z \((?:([0-9a-f]{7,40})|the commit that adds this row)\)")
+ANCHOR = re.compile(r"^\| (\d+)(?: to (\d+))? \| (?:push|comment) `[0-9a-f]{7,8}` \| (\d{4}-\d\d-\d\d \d\d:\d\d):(\d\d)Z \|", re.M)
 
 
 def git(*a):
@@ -31,13 +34,22 @@ def when(s):
     return datetime.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
 
 
+def long(seconds):
+    m = int(seconds) // 60
+    return f"{m // 60} h {m % 60} min" if m >= 60 else f"{m} min" if m else f"{int(seconds)} s"
+
+
 def main():
     versions, scoring = (sys.argv[1:] + ["VERSIONS.md", "SCORING.md"][len(sys.argv) - 1:])[:2]
     why = no_history()
     if why:
         print(f"could not check: {why}")
         return 3
-    checked, bad, times, row_commit = 0, 0, {}, {}
+    checked, bad, times, row_commit, gaps = 0, 0, {}, {}, {}
+    posted = {}
+    for m in ANCHOR.finditer(open(versions, encoding="utf-8").read()):
+        for v in range(int(m[1]), int(m[2] or m[1]) + 1):
+            posted[v] = min(posted.get(v, datetime.datetime.max.replace(tzinfo=UTC)), when(m[3]) + datetime.timedelta(seconds=int(m[4])))
     for f, tracked in ((versions, "VERSIONS.md"), (scoring, "SCORING.md")):
         for line in open(f, encoding="utf-8"):
             m = ROW.search(line) if line.startswith("|") else None
@@ -59,8 +71,12 @@ def main():
                 times[int(cells[0])], row_commit[int(cells[0])] = t, commit
                 if not hashlib.sha256(git("show", f"{commit}:./SCORING.md")).hexdigest().startswith(cells[1].strip("`")):
                     notes.append("sha256 is not SCORING.md's in that commit")
+                gap = gaps[int(cells[0])] = (posted[int(cells[0])] - t).total_seconds() if int(cells[0]) in posted else None
+                if gap is not None and gap < 0:
+                    notes.append("outside before the commit")
             bad += bool(notes)
-            print(f"{'WRONG' if notes else 'ok   '}  {name} ({commit}): " + ("; ".join(notes) or f"{t:%F %H:%M:%S}Z"))
+            print(f"{'WRONG' if notes else 'ok   '}  {name} ({commit}): " + ("; ".join(notes) or f"{t:%F %H:%M:%S}Z") +
+                  ("" if tracked != "VERSIONS.md" else ", never seen outside" if gap is None else f", outside {long(gap)} later" if gap >= 0 else ""))
     text = open(versions, encoding="utf-8").read()
     got = re.search(r"^\| theo[^|]*\| (\d{4}-\d\d-\d\d \d\d:\d\d)Z", text, re.M)
     said = re.search(r"^Versions 1 to (\d+) came before any label", text, re.M)
@@ -71,13 +87,21 @@ def main():
     same = before == int(said[1])
     bad += not same
     print(f"{'ok   ' if same else 'WRONG'}  \"Versions 1 to {said[1]} came before any label\": by git it is 1 to {before}")
+    late = [str(v) for v in times if v <= int(said[1]) and not (v in posted and posted[v] < when(got[1]))]
+    bad += bool(late)
+    print(f"{'WRONG' if late else 'ok   '}  the same by clocks that aren't mine" + (f": not shown for version {', '.join(late)}" if late else ""))
     def rule(s):
         return re.findall(r"^- \*\*Borderline\*\* means .*$", s, re.M)
     old = rule(git("show", f"{row_commit.get(int(said[1]), '')}:./SCORING.md").decode())
     same = len(old) == 1 and old == rule(open(scoring, encoding="utf-8").read())
     bad += not same
     print(f"{'ok   ' if same else 'WRONG'}  the definition of borderline is version {said[1]}'s")
-    print(f"{checked} rows, {bad} wrong, times within {TOLERANCE // 60} minutes")
+    loose = [str(v) for v, g in gaps.items() if g is None]
+    widest = max((v for v in gaps if gaps[v] is not None), key=lambda v: gaps[v], default=None)
+    print(f"{checked} rows, {bad} wrong, times within {TOLERANCE // 60} minutes; " +
+          (f"widest gap {long(gaps[widest])} (version {widest})" if widest else "no gap known") + (f", never seen outside: {', '.join(loose)}" if loose else ""))
+    changed = git("status", "--porcelain", "--", versions, scoring, "check_versions.py").decode().split("\n")[:-1]
+    print(f"checked in a full clone at {git('rev-parse', '--short', 'HEAD').decode().strip()}" + (", with uncommitted changes: " + ", ".join(c[3:].split("/")[-1] for c in changed) if changed else ""))
     return 1 if bad else 0
 
 
