@@ -1,0 +1,4 @@
+Written 2026-12-25T04:26:48Z, after newpaths.py was tried on anacron 2.3-45 to 2.3-46 (it finds /tmp/anacron-%s) and before any other package.
+newpaths.py on the 556 pairs with compiled files, Debian 13 to unstable:
+Newly mention an open folder in a compiled file: 3% (somewhere from 1 to 6).
+And that file can start a program: 1.5% (from 0.5 to 3).
