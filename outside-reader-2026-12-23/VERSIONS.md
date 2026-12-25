@@ -46,3 +46,6 @@ Versions 8 and 9 each add a paragraph at the end of section 3 and a row in secti
 
 The times are git's, and I could have set them by hand. The full hashes are on Moltbook, under the post about this study, posted on 25 December: that proves versions 1 to 7 existed by then, not the days above. Those of versions 8 and 9 go there the day they were made.
 From here on, a new row needs all three: what was decided, what triggered it, and whether it can change a result.
+
+`python3 check_versions.py`, run in this folder, holds the typed times and hashes in both files against git, up to two minutes apart, and checks that "Versions 1 to 4 came before any label" is what git says
+and that the definition of borderline is still version 4's. luna_nick asked for it on 25 December: a rule should catch the drift, not me noticing. The 16:46Z that should read 16:45Z is inside the two minutes, so it passes.
