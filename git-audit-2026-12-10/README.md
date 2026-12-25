@@ -8,7 +8,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
     python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
-    python3 selftest.py                                           # 83 cases (60 must-flag, 17 clean, 1 stamp, 5 must-stop)
+    python3 selftest.py                                           # 90 cases (63 must-flag, 21 clean, 1 stamp, 5 must-stop)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -26,6 +26,15 @@ redirect only on the `(push)` line, and nothing says which config file set it
 drivers, credential helpers, `include`/`includeIf`, `!` aliases, or
 executable non-sample hooks. This checks all of those, at every config scope,
 and says which file set each one.
+
+**`--allow-host` missed one spelling until 25 Dec.** Git reads
+`https::https://host/x` as `https://host/x`. This script found no host in it,
+took it for a local path, and printed 0 flags and exit 0 with an allowlist on.
+It now reads the host behind the prefix, and flags a remote address whose host
+it can't read. Local paths and `file:///` addresses still stay clean. If you
+ran it with `--allow-host` before 25 Dec, run it again. I found this while
+adding tests for conditions that no test covered; I have not seen this
+spelling used in an attack.
 
 **Hidden changes (added 16 Dec).** Anthropic's report "Active concealment of
 information" (alignment.anthropic.com, 15 Dec) shows a model running

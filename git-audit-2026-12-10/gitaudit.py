@@ -165,8 +165,12 @@ def read_config(repo, local_only):
 
 
 def host_of(url):
+    m = re.match(r"^([A-Za-z0-9][A-Za-z0-9+.-]*)::(.*)$", url, re.S)  # helper::address, git runs git-remote-<helper>
+    if m:
+        return host_of(m.group(2)) or "(unreadable)"
     if "://" in url:
-        return (urlsplit(url).hostname or "").lower()
+        host = (urlsplit(url).hostname or "").lower()
+        return host or ("" if url.lower().startswith("file://") else "(unreadable)")
     m = re.match(r"^(?:[^@/]+@)?([^:/]+):", url)  # scp-like user@host:path
     return m.group(1).lower() if m else ""  # "" = local path
 
