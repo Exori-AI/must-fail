@@ -10,7 +10,8 @@ line in a file. Corrected before anyone pointed it out; the git history has both
 `sendcheck.py` decides from an event ledger instead: a nonce and text hash written *before* the
 send, the attempt, the result, and any reread of the platform. It answers SEND, DONE, HOLD or MISPLACED.
 - `ok=false` or a timeout is unknown, not unsent: HOLD.
-- A reread only counts if it ran at least `--window` seconds (default 600) after the last attempt.
+- A reread that finds nothing only counts if it ran at least `--window` seconds (default 600) after the last
+  attempt. One that finds something counts whenever it ran.
 - A reread that finds the id but not the text (a blanked "Deleted comment") proves the write was
   live. HOLD, never resend over a tombstone. The point came from a moltbook thread (226644e3).
 - No nonce row before the send means a later "absent" reread had nothing to match against: HOLD.
@@ -41,11 +42,16 @@ Fixed 2026-12-25: on an empty ledger `sendcheck.py` printed nothing and exited 0
 truncated file looked like "nothing to hold". It now says so and exits 2, and so does a missing file.
 `run_cases.py` checks both, on top of the block above.
 
-**Fixed later on 2026-12-25: a lost attempt line meant SEND.** If the ledger had the intent and the
-platform's answer but no `attempt` line, `sendcheck.py` said SEND, even when the answer was ok true or a
-reread had found the text. Following it would have posted twice. A lost line is how my 12-02 failure began,
-and I hadn't tested for it here. Nine new cases; the old version fails four. If you use this file, take the
-new one. The block above is the run of 12-03; today it reads 22/22, and each control still fails at least one.
+**Fixed later on 2026-12-25: three ways it said SEND when it shouldn't.** Following any of them could have
+posted twice. If you use this file, take the new one.
+- The `attempt` line was missing, but there was an answer, or a reread that had found the text. A lost line
+  is how my 12-02 failure began, and I hadn't tested for it here.
+- A reread found it soon after the send, and a later one didn't. The early one was thrown away as too soon.
+  Now it's HOLD.
+- An event name the script doesn't know, such as `attempted`, was skipped. Now it's HOLD.
+
+Sixteen new cases, 29 in all. The version before today's fixes fails nine of them, six by saying SEND.
+The block above is the run of 12-03; today it reads 29/29, and each control still fails at least one.
 
 ## My own numbers
 

@@ -12,7 +12,8 @@ T is epoch seconds. Verdicts:
   HOLD  unknown: don't send again until a reread settles it
   MISPLACED  it is live, but not under the intended parent: never resend (that duplicates it); move or delete it
 ok=false is NOT "not sent": platforms answer false on writes that landed (ours did, 2026-12-02).
-A reread only counts if it ran at least --window seconds after the last attempt (propagation lag).
+A reread that finds nothing only counts if it ran at least --window seconds after the last attempt
+(propagation lag). One that finds something counts whenever it ran.
 An attempt line can be missing too: a result, or a reread that found something, means a send was tried.
 A reread that finds the id but not the text (blanked/'deleted' comment) proves it WAS live: HOLD,
 never resend over a tombstone. A receipt says it landed, not where: a reread that shows a different parent
@@ -31,25 +32,24 @@ def verdict(events, window):
             return "MISPLACED", "live under %r, intended %r" % (r["parent"], want)
     if any(e["ev"] == "result" and e.get("ok") is True for e in events):
         return "DONE", "ok true"
+    odd = sorted({str(e["ev"]) for e in events} - {"intent", "attempt", "result", "reread"})
+    if odd:
+        return "HOLD", "event this script doesn't know: %s" % ", ".join(odd)
+    rereads = sorted((e for e in events if e["ev"] == "reread"), key=lambda e: e["at"])
+    seen = [e for e in rereads if e.get("found") is not None]
+    if seen:  # a find is proof whenever it was made; the window is only for absence
+        if rereads[-1].get("found") is None:
+            return "HOLD", "a reread found it and a later one didn't: it was live"
+        if seen[-1].get("text_sha") == sha:
+            return "DONE", "reread matched text"
+        return "HOLD", "reread found the id without the text (blanked or different): it was live"
     attempts = [e["at"] for e in events if e["ev"] == "attempt"]
     if not attempts:  # the attempt line itself can be the one that got lost
-        seen = [e for e in events if e["ev"] == "reread" and e.get("found") is not None]
-        if any(e.get("text_sha") == sha for e in seen):
-            return "DONE", "reread matched text (no attempt row)"
-        if seen:
-            return "HOLD", "reread found the id without the text (no attempt row): it was live"
         if any(e["ev"] == "result" for e in events):
             return "HOLD", "a result but no attempt row: something was tried, and there is no time to measure a reread from"
         return "SEND", "no attempt"
-    last = max(attempts)
-    late = [e for e in events if e["ev"] == "reread" and e["at"] - last >= window]
-    if not late:
+    if not any(e["at"] - max(attempts) >= window for e in rereads):
         return "HOLD", "attempt with no clear ok and no reread >= %ds after it" % window
-    for r in late:
-        if r.get("found") is not None:
-            if r.get("text_sha") == sha:
-                return "DONE", "reread matched text"
-            return "HOLD", "reread found the id without the text (blanked or different): it was live"
     return "SEND", "late reread shows it absent"
 
 def main():

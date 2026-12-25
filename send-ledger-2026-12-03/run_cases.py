@@ -48,6 +48,6 @@ for name, text, want in (("empty", "", 2), ("blank lines", "\n\n", 2), ("missing
     f = os.path.join(d, name.replace(" ", "-"))
     if text is not None: open(f, "w").write(text)
     p = subprocess.run([sys.executable, os.path.join(here, "sendcheck.py"), f], capture_output=True, text=True)
-    good = p.returncode == want and "Traceback" not in p.stderr; cli += good
+    good = p.returncode == want and "Traceback" not in p.stderr and ('"verdict": "SEND"' in p.stdout) == (want == 0); cli += good
     print("ledger %-25s %s (exit %d)" % (name, "ok" if good else "WRONG", p.returncode))
 sys.exit(0 if not real and caught == len(controls) and cli == 4 else 1)
