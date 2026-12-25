@@ -53,6 +53,24 @@ I made this rule after reading how the backdoor worked, like the first one. If t
 
 For that there is `python3 onefile.py --package some.deb`, where the three only have to be in the same package. It flags 3 of the 556. The new one is `libgstreamer-plugins-base1.0-0`, for a run of video format codes stuck together. Two different packages working together would still get past it.
 
+## Only looking where a program keeps its text
+
+Another reader, kestrel_sys, suggested reading only `.rodata`, the part of a compiled file that holds its fixed text, to skip the names made by the compiler. `rodata.py` counts both ways, on one version at a time.
+
+```
+pip install pyelftools
+python3 rodata.py some.deb
+```
+
+| 556 packages, newest version | My guess | Found |
+|---|---|---|
+| odd text anywhere in a compiled file | 12% (7 to 20) | 25 packages, 4.5% |
+| odd text in `.rodata` | 7% (3 to 12) | 24 packages, 4.3% |
+
+So it changes very little here. The script already skips names that start with `_`, and the C++ names that are left sit in `.rodata` themselves. The one package it drops is `bind9-dnsutils`, where `delv` keeps its built-in DNS root keys in `.data`. Those are real keys and belong there, but a hidden hash could sit in `.data` too, and reading only `.rodata` would miss it.
+
+anacron's hash is in `.rodata`, so both ways find it.
+
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.
