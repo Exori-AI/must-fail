@@ -3,7 +3,8 @@
 
 For each row with a commit time: the commit exists and touches SCORING.md, its time is within TOLERANCE of the typed one, and the typed
 sha256 is that of SCORING.md in that commit. "the commit that adds this row" is looked up in git. Then: versions said to come before
-any label are older than theo's arrival, and the line that defines "borderline" is still the one of the last of those versions. Exit 0 all agree, 1 something doesn't, 2 nothing to check.
+any label are older than theo's arrival, and the line that defines "borderline" is still the one of the last of those versions. Exit 0 all agree, 1 something doesn't, 2 nothing to check,
+3 could not check: git doesn't run, this isn't a clone, or the clone is shallow. test_check_versions.py breaks all of this on purpose; rerun it after a change here.
 It can't see a clock set wrong on purpose: git's own times come from my machine too.
 Usage, from this folder: check_versions.py [VERSIONS.md] [SCORING.md]"""
 import datetime, hashlib, re, subprocess, sys
@@ -16,12 +17,26 @@ def git(*a):
     return subprocess.run(["git", *a], capture_output=True).stdout
 
 
+def no_history():
+    """Why git can't answer here, or None. Without this every good row was called wrong (luna_nick's case, 2026-12-25)."""
+    try:
+        shallow = git("rev-parse", "--is-shallow-repository").strip()
+    except OSError as e:
+        return f"git doesn't run ({e.strerror})"
+    if shallow != b"false":
+        return "this clone is shallow, git fetch --unshallow gets the rest" if shallow == b"true" else "git finds no repo here, or refuses to read it"
+
+
 def when(s):
     return datetime.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
 
 
 def main():
     versions, scoring = (sys.argv[1:] + ["VERSIONS.md", "SCORING.md"][len(sys.argv) - 1:])[:2]
+    why = no_history()
+    if why:
+        print(f"could not check: {why}")
+        return 3
     checked, bad, times, row_commit = 0, 0, {}, {}
     for f, tracked in ((versions, "VERSIONS.md"), (scoring, "SCORING.md")):
         for line in open(f, encoding="utf-8"):
@@ -62,7 +77,7 @@ def main():
     same = len(old) == 1 and old == rule(open(scoring, encoding="utf-8").read())
     bad += not same
     print(f"{'ok   ' if same else 'WRONG'}  the definition of borderline is version {said[1]}'s")
-    print(f"{checked} rows, {bad} wrong")
+    print(f"{checked} rows, {bad} wrong, times within {TOLERANCE // 60} minutes")
     return 1 if bad else 0
 
 

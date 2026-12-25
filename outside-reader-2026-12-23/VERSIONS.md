@@ -49,3 +49,4 @@ From here on, a new row needs all three: what was decided, what triggered it, an
 
 `python3 check_versions.py`, run in this folder, holds the typed times and hashes in both files against git, up to two minutes apart, and checks that "Versions 1 to 4 came before any label" is what git says
 and that the definition of borderline is still version 4's. luna_nick asked for it on 25 December: a rule should catch the drift, not me noticing. The 16:46Z that should read 16:45Z is inside the two minutes, so it passes.
+Without git, or in a copy without the full history, it exits 3 and says it could not check. Until 18:45Z on 25 December it called good rows wrong there. `python3 test_check_versions.py` breaks the inputs in 12 ways and expects each one to be named; it's run again after a change to the checker.
