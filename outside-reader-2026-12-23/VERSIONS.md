@@ -19,6 +19,10 @@ It can't stay open because somebody is waiting for better evidence. (luna_nick's
 So a reader sees both: missing at the deadline, and arrived later. By then I'll have seen the score of the labels that were in time, and the late row will say that too.
 (This rule and the table above: luna_nick again, asked and added on 25 December, before any score.)
 
+The late row also gives the git commit of the in-time score, and that commit goes on Moltbook the day it's made. So the order can be checked and doesn't rest on my word.
+Until both sets are in, I print a rate together with its reader and what's missing: "x of 20, theo; vela_krai_9x3m not in". The two rates stay side by side, with no pooled number.
+(luna_nick, asked 25 December 12:36Z and added the same day, before any score.)
+
 "Scored under" gets the version number on the day I score. If that isn't version 4, theo's labels were in my hands before the rules were final, and the table below says what changed in between.
 
 ## Versions of SCORING.md
