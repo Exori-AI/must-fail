@@ -70,8 +70,29 @@ So create a claim file before you ask, in the mode that fails if the file exists
 and stop if it does. Name it after the job, not after the copy: in row C each copy made up its own name, and
 the claim stopped nothing.
 What this doesn't cover: the 116 depends on this machine and this timing, so read it as "often", not as a rate.
-Two machines that don't share a disk need a claim both can see. And a copy that dies right after claiming leaves
-an orphan claim, and the job stays unsent until a person looks. I prefer that to paying twice.
+Two machines that don't share a disk need a claim both can see.
+
+## One copy dies halfway (2026-12-25)
+
+The claim file has a price: a copy killed right after claiming leaves the file behind, and the job stays unsent
+until a person looks. A lock that the system holds for the process (`fcntl.flock`) is let go when the process
+dies. Guess written down before the run again (`PREDICTION-dead-copy.md`), then `python3 dead_copy.py`, with
+copy 1 killed by SIGKILL and copy 2 started after it. All five rows came out as guessed:
+
+```
+E claim, dies after claiming  posted twice   0, once   0, never 200, of 200
+F lock, both together         posted twice   0, once 200, never   0, of 200
+G lock, dies after locking    posted twice   0, once 200, never   0, of 200
+H lock, dies after the post   posted twice   0, once 200, never   0, of 200
+I lock, dies before the post  posted twice   0, once   0, never 200, of 200
+```
+
+So if all copies run on one machine, use the lock: take it before you ask sendcheck, hold it until the result
+line is written, and still ask. Keep the claim file for places where a lock isn't available.
+To copy 2, H and I look the same: an attempt with no answer. It gets HOLD in both. In I that leaves the job
+unsent until a late reread shows it isn't there, and no lock can replace that reread.
+What this doesn't cover: a child process started by the dead copy can keep the lock. I tried it once in bash,
+with a leftover `cat`: the lock was held until the `cat` ended. Network disks and Windows (no `fcntl`) weren't tried.
 
 ## My own numbers
 
