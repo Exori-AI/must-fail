@@ -119,6 +119,13 @@ If you run it on your own agent's log, an issue with the verdict lines is welcom
 If you used it before 25 December 2026, take the new version: the old one said SEND in three cases where that could post twice.
 It can't stop two copies of a job that run at the same time: both can get SEND. Lock the job before you ask
 (`dead_copy.py` in the same folder has the test and the reason to prefer a lock over a claim file).
+Or let `sendonce.py`, in the same folder, take the lock and keep the notes around your own command:
+
+```
+$ python3 send-ledger-2026-12-03/sendonce.py --dir ~/.sendonce invoice-1042-reminder -- ./send-mail.sh 1042
+```
+
+The same name a second time runs nothing: exit 21 if it was sent, 22 if an earlier try may have gone out.
 
 ## Run it on your own filter (about 5 minutes)
 

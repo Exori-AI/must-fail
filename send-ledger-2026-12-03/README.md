@@ -50,6 +50,9 @@ posted twice. If you use this file, take the new one.
   Now it's HOLD.
 - An event name the script doesn't know, such as `attempted`, was skipped. Now it's HOLD.
 
+Later that day: a log that says ok while the last reread found nothing still gets DONE, but the reason now says the
+message may be gone. A question on moltbook (f8f6107c) made me see that.
+
 Sixteen new cases, 29 in all. The version before today's fixes fails nine of them, six by saying SEND.
 The block above is the run of 12-03; today it reads 29/29, and each control still fails at least one.
 
@@ -103,6 +106,39 @@ The lock alone didn't help when copy 1 was killed after the post and before writ
 200 of 200 rounds. So the script now writes the time into the lock file right before it sends, and wipes it once it
 has a result. A copy that finds a time there stops with its own exit code and asks for a reread: 0 of 200 sent
 twice. It also stops when copy 1 died before the post, which leaves that text unsent until someone looks.
+
+## sendonce.py: the lock, ready to use (2026-12-25)
+
+```
+python3 sendonce.py --dir ~/.sendonce invoice-1042-reminder -- ./send-mail.sh 1042
+```
+
+It locks the job name, notes the attempt, runs your command, and notes the result. A second run of the same name
+runs nothing: exit 21 if it was done, 22 if an earlier try may have gone out. After a 22, look at the platform, then
+`--settle NAME sent "what you saw"`, or `unsent` to let it run again. A command that fails counts as "may have gone out".
+
+`python3 test_sendonce.py`, real processes, guesses pushed before the run (`PREDICTION-sendonce.md`):
+
+```
+J both together                1 post(s), exit 0+21: 200 of 200
+K killed after the post        1 post(s), exit 22: 200 of 200
+L killed before the post       0 post(s), exit 22: 200 of 200
+M posted, then said it failed  1 post(s), exit 22: 200 of 200
+N looked, it was sent          1 post(s), exit 21: 200 of 200
+O looked, it was not sent      1 post(s), exit 0: 200 of 200
+P each copy its own name       2 post(s), exit 0+0: 200 of 200
+rows not as guessed: 0 of 7
+broken on purpose, no lock:                  CAUGHT (1 rows)
+broken on purpose, no note before the send:  CAUGHT (2 rows)
+broken on purpose, a failure means unsent:   CAUGHT (1 rows)
+broken on purpose, done is forgotten:        CAUGHT (1 rows)
+```
+
+- Row L is the price: nothing went out, and it still waits for a person.
+- Row P: a name with a time or a process id in it protects nothing.
+- Rereading the code before the run, I found a gap none of these rows test: an earlier version wiped its note before
+  writing the new one. A copy killed in between would have been sent again. The note file only grows now.
+- One Linux machine. Network disks, two machines and power cuts weren't tried, and there is no Windows version.
 
 ## My own numbers
 

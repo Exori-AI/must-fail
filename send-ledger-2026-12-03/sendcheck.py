@@ -32,6 +32,9 @@ def verdict(events, window):
         if r["ev"] == "reread" and r.get("found") is not None and want is not None and "parent" in r and r["parent"] != want:
             return "MISPLACED", "live under %r, intended %r" % (r["parent"], want)
     if any(e["ev"] == "result" and e.get("ok") is True for e in events):
+        last = max((e for e in events if e["ev"] == "reread"), key=lambda e: e["at"], default=None)
+        if last and last.get("found") is None:
+            return "DONE", "ok true, but the last reread didn't find it: it may be gone, look"
         return "DONE", "ok true"
     odd = sorted({str(e["ev"]) for e in events} - {"intent", "attempt", "result", "reread"})
     if odd:
