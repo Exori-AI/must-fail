@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Does sendonce.py send at most once? Real processes, a local file as the platform. Exit 0 = every row as guessed.
+  python3 test_sendonce.py [rounds]      default 200; the guesses are in PREDICTION-sendonce.md
+"""
+import os, signal, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.join(HERE, "sendonce.py")
+POST = "echo x >> $OUT"
+
+def start(tool, d, job, sh, **kw):
+    return subprocess.Popen([sys.executable, tool, "--dir", d + "/state", job, "--", "sh", "-c", sh],
+                            env=dict(os.environ, OUT=d + "/out"), stderr=subprocess.DEVNULL, start_new_session=True, **kw)
+
+def posts(d):
+    return len(open(d + "/out").readlines()) if os.path.exists(d + "/out") else 0
+
+def killed(tool, d, sh):
+    """The command says when it has got this far, then hangs on its input until the whole group is killed."""
+    with start(tool, d, "job", sh + "; echo here; read hang", stdin=subprocess.PIPE, stdout=subprocess.PIPE) as p:
+        p.stdout.readline()
+        os.killpg(p.pid, signal.SIGKILL)
+
+def both(tool, d, names=("job", "job"), sh=POST):
+    ps = [start(tool, d, n, sh) for n in names]
+    return tuple(sorted(p.wait() for p in ps))
+
+def one(tool, d, sh=POST):
+    return (start(tool, d, "job", sh).wait(),)
+
+def after(first):
+    def row(tool, d):
+        first(tool, d)
+        return one(tool, d)
+    return row
+
+def settle(word):
+    def row(tool, d):
+        killed(tool, d, "true" if word == "unsent" else POST)
+        subprocess.run([sys.executable, tool, "--dir", d + "/state", "--settle", "job", word, "looked"], stdout=subprocess.DEVNULL)
+        return one(tool, d)
+    return row
+
+ROWS = [  # name, what happens, posts expected, exit codes expected
+    ("J both together", both, 1, (0, 21)),
+    ("K killed after the post", after(lambda t, d: killed(t, d, POST)), 1, (22,)),
+    ("L killed before the post", after(lambda t, d: killed(t, d, "true")), 0, (22,)),
+    ("M posted, then said it failed", after(lambda t, d: one(t, d, POST + "; exit 1")), 1, (22,)),
+    ("N looked, it was sent", settle("sent"), 1, (21,)),
+    ("O looked, it was not sent", settle("unsent"), 1, (0,)),
+    ("P each copy its own name", lambda t, d: both(t, d, ("job-1", "job-2")), 2, (0, 0)),
+]
+
+def run(tool, rounds, show=True):
+    wrong = 0
+    for name, what, want, codes in ROWS:
+        seen = {}
+        for _ in range(rounds):
+            with tempfile.TemporaryDirectory() as d:
+                got = what(tool, d)
+                key = (posts(d), got)
+                seen[key] = seen.get(key, 0) + 1
+        ok = seen.get((want, codes), 0)
+        wrong += ok != rounds
+        if show:
+            print("%-30s %d post(s), exit %s: %d of %d%s" % (name, want, "+".join(map(str, codes)), ok, rounds,
+                  "" if ok == rounds else "   ALL " + str(seen)))
+    return wrong
+
+MUTANTS = {
+    "no lock": ("        fcntl.flock(fh, fcntl.LOCK_EX)\n", ""),
+    "no note before the send": ('        note(fh, "trying', '        str("trying'),
+    "a failure means unsent": ('note(fh, "failed', 'note(fh, "unsent'),
+    "done is forgotten": ('note(fh, "done %s %s"', 'note(fh, "unsent %s %s"'),
+}
+
+if __name__ == "__main__":
+    rounds = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+    bad = run(TOOL, rounds)
+    print("rows not as guessed: %d of %d" % (bad, len(ROWS)))
+    missed = 0
+    for name, (a, b) in MUTANTS.items():
+        src = open(TOOL).read()
+        assert src.count(a) == 1, name
+        with tempfile.TemporaryDirectory() as d:
+            m = os.path.join(d, "sendonce.py")
+            open(m, "w").write(src.replace(a, b))
+            w = run(m, 20, show=False)
+        missed += not w
+        print("broken on purpose, %-25s %s" % (name + ":", "CAUGHT (%d rows)" % w if w else "MISSED"))
+    sys.exit(1 if bad or missed else 0)

@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""sendonce: run a command that sends something, at most once per job name, on one machine.
+
+  python3 sendonce.py --dir STATE JOB -- command args...      run it, unless JOB was done or may have been
+  python3 sendonce.py --dir STATE --settle JOB sent|unsent "what you saw"     after you looked for yourself
+
+JOB names the message, not the run: "invoice-1042-reminder", never a time or a process id. Two names = two sends.
+It takes a lock, notes the time, runs the command, then notes the result. The system lets the lock go when this
+process dies, and the note stays, so the next copy can tell "never tried" from "tried, and nobody knows".
+Exit 0   the command ran now and exited 0: JOB is done
+     21  JOB was done earlier; nothing ran
+     22  an earlier try never reported success, so it may have gone out; nothing ran. Look, then --settle
+     23  the command ran now and failed. A failed send can still have landed: the next run gives 22
+     2   used wrongly, the command never started, or no fcntl here (Windows)
+A second copy waits for the first, then gets 21 or 22.
+Not covered: machines that don't share STATE, network disks, and a command that sends twice by itself.
+Standard library only.
+"""
+import argparse, hashlib, os, subprocess, sys, time
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+def note(fh, text):
+    fh.seek(0)
+    fh.truncate()
+    fh.write(text + "\n")
+    fh.flush()
+    os.fsync(fh.fileno())
+
+def main(argv):
+    own, cmd = (argv[:argv.index("--")], argv[argv.index("--") + 1:]) if "--" in argv else (argv, [])
+    p = argparse.ArgumentParser(usage="sendonce.py --dir STATE JOB -- command... | --dir STATE --settle JOB sent|unsent WHY")
+    p.add_argument("--dir", required=True)
+    p.add_argument("--settle", action="store_true")
+    p.add_argument("job")
+    p.add_argument("rest", nargs="*")
+    a = p.parse_args(own)
+    if a.settle and (cmd or len(a.rest) != 2 or a.rest[0] not in ("sent", "unsent") or not a.rest[1].strip()):
+        p.error('--settle needs: JOB sent|unsent "what you saw"')
+    if not a.settle and (a.rest or not cmd):
+        p.error("put -- before the command")
+    if not a.job.strip():
+        p.error("JOB is empty")
+    try:
+        import fcntl
+    except ImportError:
+        p.error("no fcntl on this system")
+    os.makedirs(a.dir, exist_ok=True)
+    path = os.path.join(a.dir, hashlib.sha256(a.job.encode()).hexdigest()[:32])
+    with open(path, "a+", encoding="utf-8") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        was = fh.read().strip()
+        if a.settle:
+            note(fh, "%s %s settled by hand: %s" % ("done" if a.rest[0] == "sent" else "unsent", now(), a.rest[1]))
+            print("was: %s" % (was or "nothing noted"))
+            return 0
+        if was.startswith("done"):
+            print("ALREADY DONE, nothing ran: %s" % was, file=sys.stderr)
+            return 21
+        if was and not was.startswith("unsent"):
+            print("MAY HAVE GONE OUT, nothing ran: %s. Look first, then --settle." % was, file=sys.stderr)
+            return 22
+        note(fh, "trying %s %s" % (now(), a.job))
+        try:
+            code = subprocess.run(cmd).returncode
+        except OSError as e:
+            note(fh, "unsent %s the command never started: %s" % (now(), e))
+            print("the command never started: %s" % e, file=sys.stderr)
+            return 2
+        if code:
+            note(fh, "failed %s exit %d %s" % (now(), code, a.job))
+            print("the command failed (exit %d). It may still have gone out: look, then --settle." % code, file=sys.stderr)
+            return 23
+        note(fh, "done %s %s" % (now(), a.job))
+        return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
