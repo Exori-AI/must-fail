@@ -15,7 +15,7 @@ BREAKS = [  # name, file, pattern, replacement, exit, a piece of the line that m
     ("one version too many before the labels", "VERSIONS.md", r"Versions 1 to 4 came", "Versions 1 to 5 came", 1, "by git it is 1 to 4"),
     ("the meaning of borderline moved", "SCORING.md", r"(- \*\*Borderline\*\* means )", r"\1roughly ", 1, "WRONG  the definition of borderline"),
     ("a hash posted before its commit", "VERSIONS.md", r"(\| 2026-12-25 1)4(:35:41Z)", r"\g<1>3\2", 1, "outside before the commit"),
-    ("a version whose hash was never posted", "VERSIONS.md", r"(?m)^\| 8 \| (push|comment) .*\n", "", 0, "never seen outside: 8"),
+    ("a version whose hash was never posted", "VERSIONS.md", r"(?m)^\| 9 \| (push|comment) .*\n", "", 0, "never seen outside: 9"),
     ("only the late comment is left for version 2", "VERSIONS.md", r"(?m)^\| 2 \| push .*\n", "", 1, "not shown for version 2"),
     ("no rows left to check", "both", r"(?m)^\|.*\n", "", 2, "nothing to check"),
 ]
