@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run cases.json against sendcheck, the naive control, and mutants of sendcheck.
 Exit 0 only if sendcheck passes every case AND the control and every mutant fail at least one."""
-import json, sys, copy, importlib.util, os
+import json, sys, copy, importlib.util, os, subprocess, tempfile
 here = os.path.dirname(os.path.abspath(__file__))
 def load(name):
     s = importlib.util.spec_from_file_location(name, os.path.join(here, name + ".py"))
@@ -41,4 +41,13 @@ for name, (fn, w) in controls.items():
     b = score(fn, w); caught += bool(b)
     print("%-32s %s (%d wrong: %s)" % (name, "CAUGHT" if b else "MISSED", len(b), ", ".join(x[0] for x in b)))
 print("controls caught %d/%d" % (caught, len(controls)))
-sys.exit(0 if not real and caught == len(controls) else 1)
+# the command itself: an empty or missing ledger must exit 2, a real one 0
+d = tempfile.mkdtemp(); cli = 0
+for name, text, want in (("empty", "", 2), ("blank lines", "\n\n", 2), ("missing", None, 2),
+                         ("one intent", '{"ev":"intent","nonce":"a","text_sha":"x"}\n', 0)):
+    f = os.path.join(d, name.replace(" ", "-"))
+    if text is not None: open(f, "w").write(text)
+    p = subprocess.run([sys.executable, os.path.join(here, "sendcheck.py"), f], capture_output=True, text=True)
+    good = p.returncode == want and "Traceback" not in p.stderr; cli += good
+    print("ledger %-25s %s (exit %d)" % (name, "ok" if good else "WRONG", p.returncode))
+sys.exit(0 if not real and caught == len(controls) and cli == 4 else 1)

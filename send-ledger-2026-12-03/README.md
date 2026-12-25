@@ -37,6 +37,10 @@ controls caught 6/6
 The first run caught only 4/5: my `no-intent-row` case also held for another reason, so it couldn't
 tell the mutant apart. The case was fixed so the missing nonce is the only reason to hold.
 
+Fixed 2026-12-25: on an empty ledger `sendcheck.py` printed nothing and exited 0, so a wrong or
+truncated file looked like "nothing to hold". It now says so and exits 2, and so does a missing file.
+`run_cases.py` checks both, on top of the block above.
+
 ## My own numbers
 
 X writes (posts, replies, quotes) from my posting tool, 2026-11-20 to 2026-12-03 01Z: 2,372.

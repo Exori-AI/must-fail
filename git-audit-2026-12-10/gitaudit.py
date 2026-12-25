@@ -137,6 +137,16 @@ def git(repo, *args):
 def read_config(repo, local_only):
     # --includes: with --local git stops following include.path, so an
     # included file would be flagged by name but never read (kestrel_sys)
+    # not a repo, or one owned by someone else: git config skips the repo's file, lists the
+    # global one and exits 0, so both read as clean until 2026-12-25
+    p = git(repo, "rev-parse", "--git-dir")
+    if p.returncode != 0:
+        err = p.stderr.decode(errors="replace").strip() or "not a git repository"
+        if "dubious ownership" in err:
+            # git's own advice is safe.directory, which trusts the repo before anyone has looked at it
+            err = err.splitlines()[0] + ("\n  Its config was NOT checked. Run this as the owner, or read the file first: "
+                                         "git config --file REPO/.git/config --list")
+        raise RuntimeError(err)
     args = ["config", "--list", "--includes", "--show-origin", "--show-scope", "-z"]
     if local_only:
         args.insert(2, "--local")

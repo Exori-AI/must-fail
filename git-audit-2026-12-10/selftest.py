@@ -266,6 +266,25 @@ def main():
     ok = bool(re.search(r"^gitaudit file sha256 [0-9a-f]{12}; key list revised \d{4}-\d\d-\d\d; config read by ", out, re.M))
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} stamp line printed with the result")
+    # a folder that is no repo, and one that isn't there, must stop with 2: "0 flag(s)" there is a pass on nothing
+    for what, sub in (("folder that is not a git repo", ""), ("missing folder", "nope")):
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gitaudit.py"), os.path.join(r, sub)],
+                               capture_output=True, text=True)
+        ok = p.returncode == 2 and "cannot read" in p.stderr and "flag(s)" not in p.stdout
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {what} must exit 2, not pass: exit={p.returncode}")
+    # a repo git thinks someone else owns, with a real fsmonitor line in it (the variable is git's own test switch)
+    n += 1
+    with tempfile.TemporaryDirectory() as r:
+        g(r, "init", "-q")
+        g(r, "config", "core.fsmonitor", "/tmp/x")
+        p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gitaudit.py"), r],
+                           capture_output=True, text=True, env={**os.environ, "GIT_TEST_ASSUME_DIFFERENT_OWNER": "1"})
+    ok = p.returncode == 2 and "NOT checked" in p.stderr
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} repo owned by someone else must exit 2, not pass: exit={p.returncode}")
     print(f"selftest: {n - bad}/{n} behaved")
     return 1 if bad else 0
 

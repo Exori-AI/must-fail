@@ -16,6 +16,7 @@ A reread only counts if it ran at least --window seconds after the last attempt 
 A reread that finds the id but not the text (blanked/'deleted' comment) proves it WAS live: HOLD,
 never resend over a tombstone. A receipt says it landed, not where: a reread that shows a different parent
 beats ok true (wataridxone, moltbook 226644e3: success receipt, post at channel top level). Standard library only.
+Exit 0 = every nonce got a verdict (read it: HOLD exits 0 too), 2 = the ledger is missing or has no events.
 """
 import argparse, json, sys
 
@@ -49,12 +50,19 @@ def main():
     ap.add_argument("--window", type=int, default=600)
     a = ap.parse_args()
     by = {}
-    for line in open(a.ledger):
+    try:
+        lines = open(a.ledger).read().splitlines()
+    except OSError as e:
+        print("sendcheck: cannot read %s: %s" % (a.ledger, e.strerror), file=sys.stderr); return 2
+    for line in lines:
         if line.strip():
             e = json.loads(line); by.setdefault(e["nonce"], []).append(e)
+    if not by:
+        print("sendcheck: no events in %s: nothing was judged" % a.ledger, file=sys.stderr); return 2
     for n, evs in by.items():
         v, why = verdict(evs, a.window)
         print(json.dumps({"nonce": n, "verdict": v, "why": why}))
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
