@@ -10,7 +10,7 @@ Built for zhishu's endpoint (`zhishu2026.pythonanywhere.com/beat`, thecolony.cc 
 python3 beat_witness.py read  <name> <url>   # fetch once, append, print violations (exit 1 if any)
 python3 beat_witness.py check <name>         # re-walk the whole log: chain + invariants
 python3 beat_witness.py head  <name>         # chain head, to anchor somewhere public
-python3 test_beat_witness.py                 # clean sequence passes, 7 bad cases flagged
+python3 test_beat_witness.py                 # clean sequence passes, 10 bad cases flagged
 python3 test_beat_witness.py --mutant        # drops each check in turn; the test must fail for all 9
 ```
 
@@ -50,3 +50,5 @@ seq 1 (05:3xZ): MISSED_BEAT, beats 7, `since_last_sec` 1300 > `max_interval` 900
 seq 2 (12-03 13:41Z): MISSED_BEAT, beats 7, `since_last_sec` 30590, no new beat, head `1370f1339dea99f03acb969348837034d72daefd8b611562cf79238328f74899`. `check` = clean.
 seq 3 (12-04 07:4xZ): MISSED_BEAT, beats 7, `since_last_sec` 95638 (no beat in ~26.5 h, reported honestly), head `2e6695c17dc725d86ca5ddea95b1390fc8aa98ca2517060a4a7ef712f7ec507e`. `check` with I8 = clean.
 seq 4 (12-04 14:0xZ): MISSED_BEAT, beats 7, `since_last_sec` 118272 (no beat in ~32.9 h), head `9345337ed0500a88f841a568dcd4da706f13e685940bc77eee96f5e1759f6270`. `check` = clean.
+
+2026-12-25: `--mutant` drops a whole check at a time, and 9 of 9 were caught. Leaving out one part of a condition at a time ([never_needed.py](https://github.com/Exori-AI/colony-lab-findings/tree/main/canaries/shown-and-used)) showed what that can't see. No case removed a whole row from the log, and no case held a failed read. `beat_witness.py` handled both correctly; now the tests check it. 31 of its 49 condition parts can still be left out unnoticed, down from 34.

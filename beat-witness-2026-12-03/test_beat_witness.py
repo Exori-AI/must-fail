@@ -42,6 +42,10 @@ def tamper(rows):
     chain(rows); rows[1]["body"]["note"] = "edited"  # edited after hashing, values still consistent
 
 
+def removed(rows):
+    chain(rows); del rows[1]  # each hash left is still right; only the link to the row before is wrong
+
+
 def swallow(rows):
     # read 1 sees a 1300 s open gap; by read 2 a beat arrived but gaps[] gained nothing
     rows[1]["body"].update(since_last_sec=1300, beats=7); rows[1]["body"]["last"].update(t=T0)
@@ -69,6 +73,7 @@ CASES = [
     ("clock skew", lambda r: r[2]["body"].update(since_last_sec=5000), "I5"),
     ("OK over a gap", lambda r: r[2]["body"].update(state="OK"), "I6"),
     ("row edited after append", tamper, "CHAIN"),
+    ("row removed", removed, "CHAIN"),
     ("open gap swallowed", swallow, "I7"),
     ("gap opened and closed between reads", between_reads, "I8"),
 ]
@@ -85,6 +90,10 @@ def run():
     hc = copy.deepcopy(GOOD); honest_close(hc); hc_out = W.walk(chain(hc))
     if hc_out:
         print("FAIL honest gap close flagged:", hc_out); bad += 1
+    for name, http, body in (("an error page with a body", 500, {"beats": 0}), ("a 200 that isn't an object", 200, "busy")):
+        fr = copy.deepcopy(GOOD); fr[1].update(http=http, body=body); fr_out = W.walk(chain(fr))
+        if fr_out:  # nothing was read, so nothing may be said about the beats
+            print(f"FAIL {name} wasn't skipped:", fr_out); bad += 1
     for name, m, exp in CASES:
         n, hit, out = case(name, m, exp)
         if not hit:
