@@ -6,10 +6,12 @@ inside LLM traces, AI chats and SQL queries. Output is MASKED: a hit prints its 
 name, the first 6 characters and the length. It never prints a whole key, so the report itself
 is safe to paste.
 
-    python3 keyscan.py <file-or-dir> [...]
+    python3 keyscan.py [--strict] <file-or-dir> [...]
 
 Exit 0 no key-shaped string found, 1 at least one found, 2 bad arguments, or nothing found but a file
 or folder could not be read (it is named), or there was no file at all. Read-only, stdlib only.
+Files that don't look like text (a zip, a picture, a database) are read but a key inside them can't be
+seen. They are counted in the last line. With --strict each one is named and a clean run exits 2.
 A clean run means "none of these shapes", not "no secrets": passwords, session cookies and
 keys with no fixed prefix have no shape to match.
 """
@@ -34,6 +36,7 @@ PATTERNS = [
 COMPILED = [(n, re.compile(p)) for n, p in PATTERNS]
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 MAX_BYTES = 50 * 1024 * 1024
+CONTROL = bytes(b for b in range(1, 32) if b not in b"\t\n\r\f\b\x1b")
 
 
 def mask(s):
@@ -62,6 +65,18 @@ def scan_bytes(data):
     return out
 
 
+def looks_like_text(data):
+    """False for a zip, a picture, a database: more than 1 control byte in 100, zero bytes left out."""
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        try:
+            data = data.decode("utf-16").encode("utf-8")
+        except UnicodeDecodeError:
+            pass
+    data = data.replace(b"\0", b"")
+    odd = len(data) - len(data.translate(None, CONTROL))
+    return odd * 100 <= len(data)
+
+
 def files(paths, unread):
     for p in paths:
         if os.path.isfile(p):
@@ -79,8 +94,11 @@ def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 2
+    strict = "--strict" in argv
+    argv = [a for a in argv if a != "--strict"]
     hits = scanned = 0
     unread = []
+    opaque = []
     try:
         for f in files(argv, unread):
             try:
@@ -97,6 +115,8 @@ def main(argv):
                     unread.append(f)
                 continue
             scanned += 1
+            if not looks_like_text(data):
+                opaque.append(f)
             for no, name, masked in scan_bytes(data):
                 hits += 1
                 print(f"{f}:{no}: {name} {masked}")
@@ -105,11 +125,18 @@ def main(argv):
         return 2
     for f in unread:
         print(f"NOT READ {f}")
-    print(f"keyscan: {hits} hit(s) in {scanned} file(s), {len(unread)} not read (no permission, or >50MB)")
+    if strict:
+        for f in opaque:
+            print(f"NOT TEXT {f}")
+    print(f"keyscan: {hits} hit(s) in {scanned} file(s), {len(unread)} not read (no permission, or >50MB)"
+          + (f", {len(opaque)} not text (a key inside can't be seen)" if opaque else ""))
     if hits:
         return 1
     if unread or not scanned:
         print("keyscan: this is not a clean run, " + ("see NOT READ above" if unread else "there was no file to read"))
+        return 2
+    if strict and opaque:
+        print("keyscan: this is not a clean run, see NOT TEXT above")
         return 2
     print("keyscan: none of the known key shapes; this does not show there are no secrets")
     return 0

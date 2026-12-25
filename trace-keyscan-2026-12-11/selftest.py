@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """selftest for keyscan.py. Fake keys are built at run time so no key-shaped string sits in the repo."""
+import gzip
 import os
 import subprocess
 import sys
@@ -83,6 +84,15 @@ with tempfile.TemporaryDirectory() as d:
     with open(f, "wb") as fh:
         fh.write(b"abc\0" + key.encode() + b"\0def")
     rows.append(("key between zero bytes exit 1", cli(f), 1, "anthropic"))
+    f = os.path.join(d, "key.gz")
+    with open(f, "wb") as fh:
+        fh.write(gzip.compress(key.encode()))
+    rows.append(("key in a gzip exit 0, but counted", cli(f), 0, "1 not text"))
+    rows.append(("key in a gzip, --strict exit 2", cli("--strict", f), 2, "NOT TEXT"))
+    f = os.path.join(d, "plain16.txt")
+    with open(f, "w", encoding="utf-16") as fh:
+        fh.write("the harbour café\n")
+    rows.append(("plain utf-16 text, --strict exit 0", cli("--strict", f), 0, "none of the known"))
     if os.geteuid():  # root reads everything, so these two can't be tried as root
         os.mkdir(os.path.join(d, "shut"))
         for name in ("shut/in.txt", "shut.txt"):

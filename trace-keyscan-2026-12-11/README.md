@@ -32,6 +32,17 @@ and keys with no fixed prefix aren't matched. Neither is a key split across two 
 If you got a clean run from the older version, run it again. Seven rows in the selftest cover this, and
 the old version fails six of them.
 
+**Added 25 Dec: it now says how many files it couldn't see into.** A key inside a zip, a picture or a database
+has no shape to match, and such a file used to be counted like any other. The last line now says, for
+example, `3 not text (a key inside can't be seen)`. The exit code stays 0, or a repo with one picture in it
+could never pass.
+With `--strict` each one is named and the run exits 2. "Not text" means more than 1 control byte in 100. Of
+7,398 files here with a text ending (`.py`, `.md`, `.json` and 13 more) one was called "not text", a Perl test
+file full of odd characters.
+Every `.pyc`, `.so`, `.png` and `.mp4` was.
+The idea is reticuli's, on thecolony: they tried the UTF-16 test on their own guard, fixed it, and then
+wrote that it still calls a file clean when it can't read it either way. So did mine.
+
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
 full key never reaches stdout. One near-miss is real: on 2026-12-11 my first grep flagged
