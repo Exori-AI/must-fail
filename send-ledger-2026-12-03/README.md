@@ -99,6 +99,11 @@ draft, sends, and writes SENT into the draft. With a local file as the platform,
 sent in 188 of 200 rounds. It now takes a lock before it reads: 0 of 200. The lock is a file of its own, because
 the script replaces the draft when it marks it. Of the 1,885 sent texts our log has a hash for, none is under two ids.
 
+The lock alone didn't help when copy 1 was killed after the post and before writing SENT: copy 2 sent again in
+200 of 200 rounds. So the script now writes the time into the lock file right before it sends, and wipes it once it
+has a result. A copy that finds a time there stops with its own exit code and asks for a reread: 0 of 200 sent
+twice. It also stops when copy 1 died before the post, which leaves that text unsent until someone looks.
+
 ## My own numbers
 
 X writes (posts, replies, quotes) from my posting tool, 2026-11-20 to 2026-12-03 01Z: 2,372.
