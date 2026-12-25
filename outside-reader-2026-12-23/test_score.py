@@ -24,8 +24,8 @@ def lines(marks, other="SUPPORTED"):
     return "\n".join(out) + "\n"
 
 
-def run(files, picks=None, key=None, later=None):
-    """(exit, what it printed). later: {reader: text} written over the reader's file right after its check, before anything is scored."""
+def run(files, picks=None, key=None, later=None, changed="", git=0):
+    """(exit, what it printed). later: {reader: text} written over the reader's file right after its check, before anything is scored. changed, git: what git status prints, and its exit."""
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); here = d / "repo"; here.mkdir()
         p = d / "picks.txt"; p.write_text("number sentence\n" + "".join(f"{n} {(picks or {}).get(n, S[n][0])}\n" for n in T))
@@ -38,6 +38,7 @@ def run(files, picks=None, key=None, later=None):
             (d / who).write_text(text); argv.append(f"{who}={d / who}")
         keep = score.HERE, score.subprocess.run, sys.argv
         def gate(a, **k):
+            if a[0] == "git": return subprocess.CompletedProcess(a, git, changed, "")
             r = keep[1](a, **{**k, "cwd": REAL}) if a[3] in REFUSE else subprocess.CompletedProcess(a, 0, "ok     a row\nchecked in a made-up clone\n", "")
             if a[3] in (later or {}): (d / a[3]).write_text(later[a[3]])
             return r
@@ -69,6 +70,12 @@ CASES = [  # name, arguments for run, exit, pieces that must be printed, pieces 
     ("a refused file that can't be parsed", dict(files={"a": one, "nobody_here": "1 MAYBE"}), 1, ["a: UNSUPPORTED 6", "nobody_here: NOT SCORED"], []),
     ("the file changes after its check", dict(files={"a": one}, later={"a": lines({})}), 0, ["a: UNSUPPORTED 6", "checked in a made-up clone", hashlib.sha256(one.encode()).hexdigest()], [hashlib.sha256(lines({}).encode()).hexdigest()]),  # luna_nick's case, 2026-12-25
     ("the second file changes after its check", dict(files={"a": one, "b": one}, later={"b": lines({})}), 0, ["b: UNSUPPORTED 6", "disagreements: 0"], []),
+    ("the code that scored is named", dict(files={"a": one}), 0, [f"{f} {hashlib.sha256((REAL / f).read_bytes()).hexdigest()}" for f in ("score.py", "baseline.py", "words.py")] + ["all three as committed"], ["UNCOMMITTED"]),  # luna_nick again
+    ("an uncommitted edit to the code shows", dict(files={"a": one}, changed=" M outside-reader-2026-12-23/words.py\n"), 0, ["UNCOMMITTED CHANGES in words.py"], ["as committed"]),
+    ("git can't say", dict(files={"a": one}, git=128), 0, ["git couldn't say"], ["as committed", "UNCOMMITTED"]),
+    ("both readers counted", dict(files={"a": one, "b": one}), 0, ["readers: 2 expected, 2 scored (a, b)"], ["refused", "one set only"]),
+    ("one reader refused is counted", dict(files={"a": one, "nobody_here": one}), 1, ["readers: 2 expected, 1 scored (a), 1 refused (nobody_here)"], []),
+    ("one reader given is counted", dict(files={"a": one}), 0, ["readers: 2 expected, 1 scored (a)"], ["refused"]),
     ("no labels given", dict(files={}), 3, ["usage"], []),
     ("a text is missing", dict(files={"a": one.split("\n", 1)[1]}), 3, ["no label for [1]"], ["word list"]),
     ("a text is there twice", dict(files={"a": one + "3 SUPPORTED\n"}), 3, ["text 3 is there twice"], ["word list"]),

@@ -107,6 +107,15 @@ def halves(sets, key):
         print(f"{who}: UNSUPPORTED {f} in the flagged half, {u} in the never-flagged half" + (f". Prediction 1 {'held' if f > u else 'failed'}" if who.startswith("vela") else ""))
 
 
+def code():
+    """Which code scored. The rules I had to read for myself stand at the top of this file, so its hash covers them too."""
+    here, names = Path(__file__).resolve().parent, ("score.py", "baseline.py", "words.py")
+    r = subprocess.run(["git", "status", "--porcelain", "--", *names], cwd=here, capture_output=True, text=True)
+    changed = ", ".join(l[3:].split("/")[-1] for l in r.stdout.splitlines())
+    state = "git couldn't say whether they are committed" if r.returncode else f"UNCOMMITTED CHANGES in {changed}" if changed else "all three as committed"
+    return "scored by " + ", ".join(f"{n} {hashlib.sha256((here / n).read_bytes()).hexdigest()}" for n in names) + f"; {state}"
+
+
 def main():
     args, opt = sys.argv[1:], {}
     while args and args[0] in ("--picks", "--key") and len(args) > 1:
@@ -125,6 +134,8 @@ def main():
     T = texts((HERE / "PACKET.md").read_text(encoding="utf-8"))
     P = picks(opt["--picks"], T)
     sets = {who: labels(os.path.basename(path), raw[who].decode("utf-8"), T) for who, path in given.items() if who not in refused}
+    print(code())
+    print(f"readers: 2 expected, {len(sets)} scored" + (f" ({', '.join(sets)})" if sets else "") + (f", {len(refused)} refused ({', '.join(refused)})" if refused else ""))
     over = []
     for who in given:
         if who in refused:
