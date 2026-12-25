@@ -40,3 +40,4 @@ if __name__ == '__main__':
                 n, out = look(os.path.join(a, f), whole); total += bool(n); hit += bool(out)
                 for p, odd in out: print(f, p, len(odd), 'odd texts:', *odd[:40], flush=True)
         print(total, 'packages with compiled files;', hit, 'flagged')
+        if not total: sys.exit(2)  # nothing was looked at

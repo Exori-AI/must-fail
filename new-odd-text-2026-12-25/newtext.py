@@ -1,5 +1,5 @@
 """Did an update add long random-looking text to a compiled program? Unpacks two .deb files and reads them. Runs nothing.
-python3 newtext.py OLD.deb NEW.deb   exit 0: none added, 1: some added, 2: nothing to compare
+python3 newtext.py OLD.deb NEW.deb   exit 0: none added, 1: some added, 2: nothing to compare, or a file that can't be unpacked
 python3 newtext.py --selftest        plants 1,000 hashes (about 9 in 10 get flagged), and must stay quiet on three harmless texts
 
 A text counts if it is 43 or more base64 characters (43 = a sha256 in base64), has 4 digits, 8 capitals and 8 small letters,
@@ -44,6 +44,7 @@ if __name__ == '__main__':
         bad |= any(texts(b'\0' + t + b'\0') for t in (b'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', hashlib.sha256(b'x').hexdigest().encode(), b'_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm'))
         print('selftest', 'FAILED' if bad else 'ok', f'- {got} of 1000 planted hashes flagged'); sys.exit(bad)
     if len(sys.argv) != 3: sys.exit(__doc__)
-    ok, found = new(*sys.argv[1:])
+    try: ok, found = new(*sys.argv[1:])
+    except (subprocess.CalledProcessError, OSError) as e: print('could not unpack:', e); sys.exit(2)  # 1 would read as "some added"
     if not ok: print('no compiled files to compare'); sys.exit(2)
     print(len(found), 'new odd text(s)'); [print(' ', t[:120]) for t in found]; sys.exit(bool(found))

@@ -29,3 +29,4 @@ if __name__ == '__main__':
             ok, new, had = compare(f'{D}/{n}_old.deb', f'{D}/{n}_new.deb'); pairs += ok
             if ok and new: gained += 1; print(n, new, '| had before:', had or 'none', flush=True)
         print(pairs, 'pairs with compiled files;', gained, 'gained one')
+        if not pairs: sys.exit(2)  # nothing was compared
