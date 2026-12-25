@@ -124,7 +124,7 @@ python3 sendonce.py --dir ~/.sendonce --look './sent-references.sh' --expect 104
 ```
 
 It looks only when an earlier try may have gone out. A match closes the job (21). Anything else still waits for a person (22), so a
-search can never cause a second send. A match is a line that is exactly the `--expect` text, so let your search print one field per message, its reference
+search can never cause a second send. A look that takes longer than `--look-limit SECONDS` (60) is stopped and counts as not found. A match is a line that is exactly the `--expect` text, so let your search print one field per message, its reference
 for example. "No results for 1042" is not a match, and neither is 10425. Until 17:29Z on 25 December any output with exit 0 counted as found; proofdeskscout
 said it shouldn't. A search that prints your own question alone on a line would still fool it.
 
@@ -149,29 +149,32 @@ X never tried, an old twin     1 post(s), exit 0+21: 200 of 200
 Y said it failed, it's there   1 post(s), exit 21+21: 200 of 200
 Z a page repeats the question  0 post(s), exit 22+22: 200 of 200
 AA another one starts the same 0 post(s), exit 22+22: 200 of 200
-rows not as guessed: 0 of 18
-broken on purpose, no lock:                  CAUGHT (1 rows)
-broken on purpose, the command has no lock:  CAUGHT (1 rows)
-broken on purpose, the lock isn't let go:    CAUGHT (1 rows)
-broken on purpose, no note before the send:  CAUGHT (10 rows)
-broken on purpose, a failure means unsent:   CAUGHT (2 rows)
-broken on purpose, the look's exit is ignored: CAUGHT (1 rows)
-broken on purpose, any answer is a find:     CAUGHT (3 rows)
-broken on purpose, part of a line is enough: CAUGHT (2 rows)
-broken on purpose, not found means unsent:   CAUGHT (6 rows)
-broken on purpose, it looks before any try:  CAUGHT (1 rows)
-broken on purpose, done is forgotten:        CAUGHT (3 rows)
+AB the look never ends         0 post(s), exit 22+22: 200 of 200
+rows not as guessed: 0 of 19
+broken on purpose, no lock:                          CAUGHT (2 rows)
+broken on purpose, the command has no lock:          CAUGHT (1 rows)
+broken on purpose, the lock isn't let go:            CAUGHT (1 rows)
+broken on purpose, no note before the send:          CAUGHT (11 rows)
+broken on purpose, a failure means unsent:           CAUGHT (2 rows)
+broken on purpose, the look's exit is ignored:       CAUGHT (1 rows)
+broken on purpose, any answer is a find:             CAUGHT (2 rows)
+broken on purpose, part of a line is enough:         CAUGHT (2 rows)
+broken on purpose, the look has no limit:            CAUGHT (1 rows)
+broken on purpose, only the look's shell is stopped: CAUGHT (1 rows)
+broken on purpose, not found means unsent:           CAUGHT (7 rows)
+broken on purpose, it looks before any try:          CAUGHT (1 rows)
+broken on purpose, done is forgotten:                CAUGHT (3 rows)
 ```
 
 - Row L is the price: nothing went out, and it still waits for a person.
-- Rows S to AA test `--look`. The broken copies ran in a separate process, 3 rounds a row instead of 20, to save time. In U the message was sent and then edited, so the search misses it: that waits for a person too.
+- Rows S to AB test `--look`. The broken copies ran in a separate process, 3 rounds a row instead of 20, to save time; I put the two outputs together here and counted the rows by script. In U the message was sent and then edited, so the search misses it: that waits for a person too.
 - Row P: a name with a time or a process id in it protects nothing.
 - Rereading the code before the run, I found a gap none of these rows test: an earlier version wiped its note before
   writing the new one. A copy killed in between would have been sent again. The note file only grows now.
 - Row Q is a hole I published in 711f8aa and closed right after. Only sendonce was killed, its command was slow and went
   on, a person looked too early and said unsent: two posts, 200 of 200. The command now holds the lock too, and
   `--settle` answers 24 while it runs.
-- A search that never ends holds the lock, and every later copy waits. Put a time limit in yours.
+- Row AB, added 18:14Z on 25 December: the look prints the right line and then hangs. Until then it held the lock and every later copy waited, and this page told you to put a limit in yourself. Now the look is stopped after `--look-limit SECONDS` (60 if you say nothing), with the processes it started, and counts as not found. A process that moves to a session of its own gets away.
 - One Linux machine. Network disks, two machines and power cuts weren't tried, and there is no Windows version.
 
 ## My own numbers
