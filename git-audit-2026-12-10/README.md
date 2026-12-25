@@ -10,6 +10,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
     python3 selftest.py                                           # 116 cases
     sh real_push.sh                                               # six redirected pushes, really made between temp repos
+    sh dry_run.sh                                                 # what `git push --dry-run -v` shows for nine redirects
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -92,6 +93,13 @@ against someone who can edit the hook, set `core.hooksPath` or type
 a hint. That's how my first run got "sent" on every line: `/tmp` is mounted that
 way here. The script now checks first that a hook can stop a push at all, and
 exits 2 if not.
+
+**No script at hand? `git push --dry-run -v` names the real address.** Look at
+the `Pushing to` line. In nine redirects between temp repos it named the other
+repo nine times and sent nothing; `git remote -v` showed four of them
+(`sh dry_run.sh` repeats it, git 2.47.3). Keep the `-v`: without it, git leaves
+the address out when there is nothing left to push. It speaks only for the push
+you type after it, it does contact that server, and it runs your pre-push hook.
 
 **`--allow-host` missed one spelling until 25 Dec.** Git reads
 `https::https://host/x` as `https://host/x`. This script found no host in it,
