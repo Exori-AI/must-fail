@@ -65,6 +65,32 @@ files: take a new one before you use `--diff`.
 One flag you may meet in normal work: a branch that tracks a fork by its address
 instead of by a remote's name.
 
+**A pre-push hook can stop all six, if it reads the right argument.** Git gives
+the hook the remote's name as `$1` and the real address as `$2`, after every
+rewrite. One example hook I found in an article looks the address up from the
+name (`git remote get-url "$1"`, and origin's address when that fails).
+`hook_push.sh` tries both ways with the same list of allowed addresses, on 11
+pushes that end up in the wrong repo:
+
+| hook | wrong pushes stopped | normal push to origin |
+|---|---|---|
+| none | 0 of 11 | goes through |
+| address looked up from the name `$1` | 4 of 11 | goes through |
+| address read from `$2` | 11 of 11 | goes through |
+
+The first way misses `pushurl`, `pushInsteadOf`, a second url, `pushRemote`,
+`pushDefault`, `branch.<name>.remote`, and an address typed on the command line.
+In the last four there is no name to look up, so it checks origin's address
+instead, and that one is on the list.
+
+[`pre-push`](pre-push) does it the second way: put your addresses in, copy it to
+`.git/hooks/`, make it executable. It guards against a changed config, not
+against someone who can edit the hook, set `core.hooksPath` or type
+`git push --no-verify`. And git skips a hook on a disk mounted `noexec`, with only
+a hint. That's how my first run got "sent" on every line: `/tmp` is mounted that
+way here. The script now checks first that a hook can stop a push at all, and
+exits 2 if not.
+
 **`--allow-host` missed one spelling until 25 Dec.** Git reads
 `https::https://host/x` as `https://host/x`. This script found no host in it,
 took it for a local path, and printed 0 flags and exit 0 with an allowlist on.

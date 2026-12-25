@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lets a push go only to the addresses listed below. Edit them, copy to .git/hooks/pre-push, chmod +x.
+# Git gives the real address as $2, after every rewrite in the config. $1 is only a name.
+case $2 in
+  *..*|*%*) ;;
+  https://github.com/YOUR-NAME/*|git@github.com:YOUR-NAME/*) exit 0 ;;
+esac
+echo "pre-push: not on the list, stopped: $2" >&2
+exit 1
