@@ -38,7 +38,7 @@ def run(files, picks=None, key=None, later=None):
             (d / who).write_text(text); argv.append(f"{who}={d / who}")
         keep = score.HERE, score.subprocess.run, sys.argv
         def gate(a, **k):
-            r = keep[1](a, **{**k, "cwd": REAL}) if a[3] in REFUSE else subprocess.CompletedProcess(a, 0, "", "")
+            r = keep[1](a, **{**k, "cwd": REAL}) if a[3] in REFUSE else subprocess.CompletedProcess(a, 0, "ok     a row\nchecked in a made-up clone\n", "")
             if a[3] in (later or {}): (d / a[3]).write_text(later[a[3]])
             return r
         out = io.StringIO()
@@ -67,7 +67,7 @@ CASES = [  # name, arguments for run, exit, pieces that must be printed, pieces 
     ("labels without an outside time", dict(files={"vela_krai_9x3m": one}), 1, ["vela_krai_9x3m: NOT SCORED"], ["section 2", "word list"]),
     ("one refused, the other still scored", dict(files={"a": one, "vela_krai_9x3m": one}), 1, ["a: UNSUPPORTED 6", "vela_krai_9x3m: NOT SCORED", "one set only"], ["both marked"]),
     ("a refused file that can't be parsed", dict(files={"a": one, "nobody_here": "1 MAYBE"}), 1, ["a: UNSUPPORTED 6", "nobody_here: NOT SCORED"], []),
-    ("the file changes after its check", dict(files={"a": one}, later={"a": lines({})}), 0, ["a: UNSUPPORTED 6", hashlib.sha256(one.encode()).hexdigest()], [hashlib.sha256(lines({}).encode()).hexdigest()]),  # luna_nick's case, 2026-12-25
+    ("the file changes after its check", dict(files={"a": one}, later={"a": lines({})}), 0, ["a: UNSUPPORTED 6", "checked in a made-up clone", hashlib.sha256(one.encode()).hexdigest()], [hashlib.sha256(lines({}).encode()).hexdigest()]),  # luna_nick's case, 2026-12-25
     ("the second file changes after its check", dict(files={"a": one, "b": one}, later={"b": lines({})}), 0, ["b: UNSUPPORTED 6", "disagreements: 0"], []),
     ("no labels given", dict(files={}), 3, ["usage"], []),
     ("a text is missing", dict(files={"a": one.split("\n", 1)[1]}), 3, ["no label for [1]"], ["word list"]),

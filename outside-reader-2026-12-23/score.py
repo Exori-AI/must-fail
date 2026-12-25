@@ -112,7 +112,7 @@ def main():
     while args and args[0] in ("--picks", "--key") and len(args) > 1:
         opt[args[0]], args = args[1], args[2:]
     if "--picks" not in opt or not args or len(args) > 2 or any("=" not in a for a in args): stop("usage: score.py --picks PICKS [--key KEY] READER=FILE [READER=FILE]")
-    given, raw, refused = dict(a.split("=", 1) for a in args), {}, {}
+    given, raw, passed, refused = dict(a.split("=", 1) for a in args), {}, {}, {}
     for who, path in given.items():
         try: raw[who] = Path(path).read_bytes()
         except OSError as e: stop(f"{os.path.basename(path)}: {e.strerror}")
@@ -121,6 +121,7 @@ def main():
             copy.write_bytes(raw[who])
             r = subprocess.run([sys.executable, "check_versions.py", "--may-score", who, str(copy)], cwd=HERE, capture_output=True, text=True)
         if r.returncode: refused[who] = "; ".join(l for l in r.stdout.splitlines() if l.startswith(("WRONG", "could not"))) or f"the check ended with exit {r.returncode}"
+        else: passed[who] = (r.stdout.splitlines() or ["the check printed nothing"])[-1]
     T = texts((HERE / "PACKET.md").read_text(encoding="utf-8"))
     P = picks(opt["--picks"], T)
     sets = {who: labels(os.path.basename(path), raw[who].decode("utf-8"), T) for who, path in given.items() if who not in refused}
@@ -131,7 +132,7 @@ def main():
             continue
         L = sets[who]; count = lambda x: sum(l == x for l, _ in L.values())
         print(f"{who}: UNSUPPORTED {count('UNSUPPORTED')}, SUPPORTED {count('SUPPORTED')}, CANT_TELL {count('CANT_TELL')} of {len(T)}")
-        print(f"  checked and scored: sha256 {hashlib.sha256(raw[who]).hexdigest()}")
+        print(f"  checked and scored: sha256 {hashlib.sha256(raw[who]).hexdigest()}, {passed[who]}")
         word_list(L, T)
         m, n = mismatch(L, T, P)
         print(f"  my pick was another sentence in {m} of {n} marked texts" + ("; fewer than 6, decides nothing" if n < 6 else ""))
