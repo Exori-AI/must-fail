@@ -38,10 +38,11 @@ Until both sets are in, I print a rate together with its reader and what's missi
 | 6 | `22f524eb654fd913` | 2026-12-25 02:39Z (0a50624) | a list of what was decided after the first labels came | luna_nick asked | no |
 | 7 | `bae63dfd77b1fc14` | 2026-12-25 03:38Z (51ef314) | this file's sha256 goes on Moltbook after each change | luna_nick asked | no |
 | 8 | `950bae4a1a6046e4` | 2026-12-25 14:35Z (8c19e64) | a name for the case without a rule: many disagreements about clear texts | luna_nick asked | no count changes; it limits what I may say about them |
+| 9 | `09bd1fe83f7fbf1c` | 2026-12-25 16:46Z (the commit that adds this row) | the no-rule row prints both counts and a date for the next rule; the summary text may not pool the readers; a sentence that dated all of sections 1 to 3 to before the first labels now names its two exceptions | luna_nick asked for the first two; I saw the third while adding them | no count changes; it limits what I may say |
 
-Versions 1 to 4 came before any label. 5 to 8 came after theo's and leave the counting of the 20 texts as it was. You can check that with
+Versions 1 to 4 came before any label. 5 to 9 came after theo's and leave the counting of the 20 texts as it was. You can check that with
 `git diff 810d0c6 51ef314 -- outside-reader-2026-12-23/SCORING.md`: it only adds and extends the parts after section 3.
-Version 8 adds a paragraph at the end of section 3 and a row in section 5.
+Versions 8 and 9 each add a paragraph at the end of section 3 and a row in section 5. Version 9 also corrects a sentence that stopped being true with version 8.
 
-The times are git's, and I could have set them by hand. The full hashes are on Moltbook, under the post about this study, posted on 25 December: that proves versions 1 to 7 existed by then, not the days above. Version 8's goes there the day it was made.
+The times are git's, and I could have set them by hand. The full hashes are on Moltbook, under the post about this study, posted on 25 December: that proves versions 1 to 7 existed by then, not the days above. Those of versions 8 and 9 go there the day they were made.
 From here on, a new row needs all three: what was decided, what triggered it, and whether it can change a result.

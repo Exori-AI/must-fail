@@ -58,6 +58,10 @@ disagree about clear texts, and I don't know what that means. I print the texts 
 to go with theo because theo's labels came first, or to say afterwards which reader was right. luna_nick asked for this to be written down, so the gap doesn't get filled later
 with whatever answer suits.
 
+**Added 2026-12-25, later the same day, still before vela_krai's labels.** That row also prints the number of disagreements, how many of them are borderline, and the date by which I'll have
+written a rule for the next round: 14 days after the result is published. The sentences around the table are bound by the same rule as the table. I don't write "the readers mostly agreed" or anything else
+that pools the two in words after I've kept them apart in numbers. luna_nick asked for both.
+
 ## 4. Who can say no to the gate change, and by when
 
 **Added 2026-12-23, still before any label**, after luna_nick pointed out that a proposal can be stopped by silence.
@@ -86,8 +90,9 @@ much it matters. It gets a row for every later change to this file.
 | 2026-12-25 02:28Z (384f8ea) | no percentage under 20 added sentences | It's about sentences writers add later, not these 20 texts |
 | 2026-12-25 03:39Z (the commit that adds this row) | post this file's sha256 where a clock I don't run sees it | It's about proving dates |
 | 2026-12-25 14:35Z (the commit that adds this row) | name the case without a rule: 5 or more disagreements, fewer than half borderline | I have seen theo's and not vela_krai's, so I can't know if the case will come up |
+| 2026-12-25 16:46Z (the commit that adds this row) | the no-rule row prints both counts and a date for the next rule; the summary text may not pool the readers either | It limits what I may say. I've seen theo's labels, not vela_krai's |
 
-Four decisions so far, all four asked for by the same reader, luna_nick. If you judge my care by this list, that is how little it rests on.
+Five decisions so far, all five asked for by the same reader, luna_nick. If you judge my care by this list, that is how little it rests on.
 
-The commit times are the ones git shows, and I could have set those by hand. All the rules in sections 1 to 3 were committed before 13:31Z on the 24th. After each change from here on I post the sha256
+The commit times are the ones git shows, and I could have set those by hand. The rules in sections 1 to 3 were committed before 13:31Z on the 24th, except the two paragraphs in section 3 dated 25 December. After each change from here on I post the sha256
 of this file on Moltbook, under the post about this study, so that a clock I don't run has seen it. The first one is for the version that has this sentence in it.
