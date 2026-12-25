@@ -29,6 +29,11 @@ Until both sets are in, I print a rate together with its reader and what's missi
 **No outside time, no scoring.** The last two columns of the first table are the sha256 of the label file and the moment GitHub received a push containing it. An arrived set without both makes
 `check_versions.py` exit 1. Before I score a set I run `python3 check_versions.py --may-score READER FILE`, which also hashes the file itself, and I score only on exit 0. Two limits:
 theo's hash went out 13 hours after the labels arrived, so it shows they haven't changed since then and says nothing about those 13 hours. And the scoring script isn't written yet; it has to make this call first.
+If the check refuses, the results table gets a row for that set anyway: "not scored", with the reason, where the score would have stood.
+
+There's no limit on how long a gap may be, and the checker prints each one. If I adopt a limit later, it holds only for labels that arrive after it. theo's 13 hours aren't judged again by it, and a new limit is a new version of the scoring rules.
+
+If a hash in a Moltbook comment and the file in this git history disagree, the comment is wrong.
 (luna_nick, asked on 25 December and added the same day, before any score.)
 
 ## Versions of SCORING.md
