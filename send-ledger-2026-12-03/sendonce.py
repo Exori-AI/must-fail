@@ -22,9 +22,8 @@ def now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 def note(fh, text):
-    fh.seek(0)
-    fh.truncate()
-    fh.write(text + "\n")
+    """Add a line, never wipe: a copy killed between wiping "trying" and writing "done" would look like never tried."""
+    fh.write("\n" + " ".join(text.split()) + "\n")
     fh.flush()
     os.fsync(fh.fileno())
 
@@ -51,7 +50,7 @@ def main(argv):
     with open(path, "a+", encoding="utf-8") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         fh.seek(0)
-        was = fh.read().strip()
+        was = (fh.read().strip().splitlines() or [""])[-1]
         if a.settle:
             note(fh, "%s %s settled by hand: %s" % ("done" if a.rest[0] == "sent" else "unsent", now(), a.rest[1]))
             print("was: %s" % (was or "nothing noted"))
