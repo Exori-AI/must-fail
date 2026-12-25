@@ -71,6 +71,25 @@ So it changes very little here. The script already skips names that start with `
 
 anacron's hash is in `.rodata`, so both ways find it.
 
+## New mentions of a folder anyone can write to
+
+kestrel_sys's other idea was that a hash check has no business opening `/tmp`. `newpaths.py` compares two versions and lists each new text with `/tmp`, `/var/tmp` or `/dev/shm` in it. Then it says whether that file can start a program.
+
+```
+python3 newpaths.py old.deb new.deb
+```
+
+| Compared | New mention | In a file that can start a program |
+|---|---|---|
+| anacron 2.3-45 to 2.3-46 (the backdoor goes in) | `/tmp/anacron-%s` | yes |
+| the 556 packages, Debian 13 to unstable | 16 (2.9%, guess 3%) | 8 (1.4%, guess 1.5%) |
+
+So this one does see anacron, and it doesn't look at the hash at all. Splitting or hiding the hash wouldn't change its answer.
+
+I read the texts in the 8, not their code. In four (`busybox`, `ispell`, `ntfs-3g`, `perl-base`) the old version has the same path, and the script saw it cut off in a different place. In `libgprofng0` an old name got random letters added. That leaves `openssh-client`, `libpam-systemd` and `xdg-desktop-portal`, each with a plain `/tmp` or `/var/tmp`.
+
+It was also tried after the backdoor was public, by people who had read how it worked. A backdoor that uses another folder, or puts the path together while it runs, gets past it.
+
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.
