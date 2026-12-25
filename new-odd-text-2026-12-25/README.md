@@ -39,6 +39,18 @@ On the same 600 packages, 8 of the 556 gained one. My guess was 4%, and it was 1
 
 anacron isn't among them. Its job is to start other programs, so it asked for `execl` before the backdoor and after it. This check would have said nothing.
 
+## A third check, when there's no older version
+
+The same reader asked about a program that was born with its second hash inside. Then there is nothing to compare. `onefile.py` takes one version and flags a file only if it can start a program, can hash, and holds an odd text.
+
+```
+python3 onefile.py some.deb
+```
+
+It flags the two backdoored anacron versions I tried (2.3-46 and 2.3-53) and neither of the clean ones (2.3-45 and 2.3-53.1). On the newest versions of the 556 packages it flags 2, `libapt-pkg7.0` and `libvte-2.91-0`. I read all 40 texts in those two, and they are C++ names. My guess was 1%, and it was 0.4%.
+
+I made this rule after reading how the backdoor worked, like the first one. If the hash and the program start sit in two different files, it sees nothing.
+
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.

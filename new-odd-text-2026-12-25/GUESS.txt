@@ -1,3 +1,6 @@
 Guess, written 2026-12-25T02:10:53Z before the count: under 3% of the compiled files on this machine get flagged.
 Guess 2, written 2026-12-25T02:13:38Z before the count: newtext.py flags 6% of package updates. (Chance I put on it being under 10%: 65%.)
 Guess 3, written 2026-12-25T02:23:02Z before the count (popular.py): of the 600 most installed Debian packages that changed between 13 and unstable, newtext.py flags 3%, and none of the flags is a second backdoor of this shape.
+Guess 4, written 2026-12-25T02:29:31Z before the count (caps.py): anacron 2.3-45 to 2.3-46 adds no new call that starts a program (it already had one, running jobs is its work). Of the 556 popular pairs, 4% add a call that starts a program (exec*, system, popen, posix_spawn*) they didn't have before.
+Guess 5, written 2026-12-25T02:40:47Z before the count (born.py): one version alone, no old one to compare. A compiled file is flagged if it can start a program AND can hash (sha256 table or a hash function it asks for) AND holds an odd text. Anacron 2.3-46 and 2.3-53 flagged, 2.3-45 and 2.3-53.1 not; of the 556 packages' newest versions, 1% flagged (5 or 6).
+(born.py is what onefile.py was called then. The guesses went public together with the results, not before them.)
