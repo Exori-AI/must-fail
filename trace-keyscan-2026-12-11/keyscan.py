@@ -47,7 +47,8 @@ PATTERNS = [
 ]
 COMPILED = [(n, re.compile(p)) for n, p in PATTERNS]
 # a terminal code: ESC as itself, as \u001b \x1b \033 \e, or as ^[
-CODE = re.compile(r"(?:\x1b|\\+(?:u001[bB]|x1[bB]|033|e)|\^\[)\[[0-9;?]*[A-Za-z]")
+CODE = re.compile(r"(?:\x1b|\\+(?:u001[bB]|x1[bB]|033|e)|\^\[)\[[0-9;?]*[A-Za-z]"
+                  r"|(?:\x1b|\\+(?:u001[bB]|x1[bB]|033))(?:[()][0-9A-Z]|[78c])")
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 MAX_BYTES = 50 * 1024 * 1024
 CONTROL = bytes(b for b in range(1, 32) if b not in b"\t\n\r\f\b\x1b")

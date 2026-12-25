@@ -61,8 +61,10 @@ for what, before in BEFORE.items():
 for what, esc in (("", "\x1b"), (" in JSON", "\\u001b")):
     cut = {n: f"KEY={esc}[01;31m{esc}[K{k[:5]}{esc}[m{esc}[K{k[5:]}" for n, k in MUST_HIT.items()}
     glued = {n: f"{esc}[32mINFO{esc}[0m{esc}[1G{k}" for n, k in MUST_HIT.items()}
-    for how, lines in (("cut by grep's colour", cut), ("after a word and a cursor move", glued)):
-        missed = [n for n, l in lines.items() if [h[1] for h in keyscan.scan_text(l)] != [n]]
+    short = {(n, c): f"{esc}{c}{k}" for n, k in MUST_HIT.items() for c in ("(B", "7", "8", "c")}
+    rows = [("cut by grep's colour", cut), ("after a word and a cursor move", glued), ("after ESC(B, ESC7, ESC8, ESCc", short)]
+    for how, lines in rows:
+        missed = [n for n, l in lines.items() if [h[1] for h in keyscan.scan_text(l)] != [n if isinstance(n, str) else n[0]]]
         ok = not missed
         fails += not ok
         print(("ok  " if ok else "FAIL"), "all 8 found", how + what, "" if ok else f"missed {missed}")

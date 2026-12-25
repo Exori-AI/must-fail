@@ -75,8 +75,9 @@ on my own. Five new rows, all failing on the old version, and three near-misses.
 **And at 12:41Z: colour codes inside a key.** Run `grep --color=always ghp_` and grep puts its codes around `ghp_`, in the
 middle of the key. With each of the eight kinds of key cut that way, keyscan found none of them. It now reads a line that has terminal codes in it
 twice, once with the codes taken out and once with a space for each, so a cursor move (`ESC[1G`) no longer hides a key
-either. Four new rows, all failing on the old version. Not covered: codes that don't start with `ESC[`, such as links and
-window titles.
+either. Four new rows, all failing on the old version. I first wrote here that links and window titles still hide a key.
+That was a guess, and wrong: it finds a key after either. What did hide one was `ESC(B`, `ESC7`, `ESC8` and `ESCc`
+(character set, save and restore the cursor, reset). Fixed too, with two more rows.
 
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
