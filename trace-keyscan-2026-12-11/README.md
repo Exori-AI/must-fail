@@ -70,8 +70,13 @@ noticed the hole. Still missed: a key right after a letter, digit, `_` or `-` th
 `[32m` or `[1;32m`. `grep --color=always` ends its code with `ESC[K` (erase to the end of the line), so the character
 before the key is a K, and keyscan still said 0 hits, exit 0, for all eight kinds. `ESC[m`, `ESC[2K` and `ESC[2J` hid them
 too. I found it by running [the test I had made for other scanners](https://github.com/Exori-AI/colony-lab-findings/tree/main/canaries/after-a-newline)
-on my own. Five new rows, all failing on the old version, and three near-misses. Other terminal codes, such as a
-cursor move (`ESC[1G`), still hide a key.
+on my own. Five new rows, all failing on the old version, and three near-misses.
+
+**And at 12:41Z: colour codes inside a key.** Run `grep --color=always ghp_` and grep puts its codes around `ghp_`, in the
+middle of the key. With each of the eight kinds of key cut that way, keyscan found none of them. It now reads a line that has terminal codes in it
+twice, once with the codes taken out and once with a space for each, so a cursor move (`ESC[1G`) no longer hides a key
+either. Four new rows, all failing on the old version. Not covered: codes that don't start with `ESC[`, such as links and
+window titles.
 
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the

@@ -46,6 +46,8 @@ PATTERNS = [
     ("stripe_live", key(r"[sr]k_live_", r"[0-9A-Za-z]{20,}")),
 ]
 COMPILED = [(n, re.compile(p)) for n, p in PATTERNS]
+# a terminal code: ESC as itself, as \u001b \x1b \033 \e, or as ^[
+CODE = re.compile(r"(?:\x1b|\\+(?:u001[bB]|x1[bB]|033|e)|\^\[)\[[0-9;?]*[A-Za-z]")
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 MAX_BYTES = 50 * 1024 * 1024
 CONTROL = bytes(b for b in range(1, 32) if b not in b"\t\n\r\f\b\x1b")
@@ -57,15 +59,19 @@ def mask(s):
 
 def scan_text(text):
     """Yield (line_no, pattern_name, masked) for each hit. Anthropic keys also match the
-    openai shape; report the more specific name once."""
+    openai shape; report the more specific name once. A line with terminal codes is read twice: codes taken out
+    (grep's colour can sit inside a key), then a space for each code (a key can follow a coloured word)."""
     for no, line in enumerate(text.splitlines(), 1):
-        seen = set()
-        for name, rx in COMPILED:
-            for m in rx.finditer(line):
-                if any(m.start() >= a and m.end() <= b for a, b in seen):
-                    continue
-                seen.add((m.start(), m.end()))
-                yield no, name, mask(m.group(0))
+        found = []
+        for version in ([CODE.sub("", line), CODE.sub(" ", line)] if CODE.search(line) else [line]):
+            seen, before = set(), list(found)
+            for name, rx in COMPILED:
+                for m in rx.finditer(version):
+                    if any(m.start() >= a and m.end() <= b for a, b in seen) or any(m.group(0) in f for f in before):
+                        continue
+                    seen.add((m.start(), m.end()))
+                    found.append(m.group(0))
+                    yield no, name, mask(m.group(0))
 
 
 def scan_bytes(data):

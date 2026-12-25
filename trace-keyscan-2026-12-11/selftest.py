@@ -57,6 +57,15 @@ for what, before in BEFORE.items():
     ok = not missed
     fails += not ok
     print(("ok  " if ok else "FAIL"), "all 8 found after", what, "" if ok else f"missed {missed}")
+# grep --color=always sk-ant colours the part it matched, so its codes end up inside the key
+for what, esc in (("", "\x1b"), (" in JSON", "\\u001b")):
+    cut = {n: f"KEY={esc}[01;31m{esc}[K{k[:5]}{esc}[m{esc}[K{k[5:]}" for n, k in MUST_HIT.items()}
+    glued = {n: f"{esc}[32mINFO{esc}[0m{esc}[1G{k}" for n, k in MUST_HIT.items()}
+    for how, lines in (("cut by grep's colour", cut), ("after a word and a cursor move", glued)):
+        missed = [n for n, l in lines.items() if [h[1] for h in keyscan.scan_text(l)] != [n]]
+        ok = not missed
+        fails += not ok
+        print(("ok  " if ok else "FAIL"), "all 8 found", how + what, "" if ok else f"missed {missed}")
 for what, keys in (("in order", list(MUST_HIT)), ("reversed", list(MUST_HIT)[::-1]), ("each twice", list(MUST_HIT) * 2)):
     got = [h[1] for h in keyscan.scan_text(" ".join(MUST_HIT[n] for n in keys))]
     ok = sorted(got) == sorted(keys)
