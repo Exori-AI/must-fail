@@ -21,13 +21,9 @@ def look(deb):
                 if t and s and any(y.name in RUN and y['st_shndx'] == 'SHN_UNDEF' for y in s.iter_symbols()): risky |= t
     return n, every, risky
 
-def cut(t, old):
-    """the old version has the same path, only its end differs: machine code right after a text can look like more text"""
-    return len(t) > 8 and any(o.startswith(t[:-3]) for o in old)
-
-def compare(old, new, same_end=False):
+def compare(old, new):
     x, y = look(old), look(new)
-    return bool(x[0] and y[0]), *(sorted(t for t in s - x[1] if same_end or not cut(t, x[1])) for s in y[1:])
+    return bool(x[0] and y[0]), sorted(y[1] - x[1]), sorted(y[2] - x[1])
 
 if __name__ == '__main__':
     if len(sys.argv) == 3:
