@@ -2,7 +2,7 @@
 """Does sendonce.py send at most once? Real processes, a local file as the platform. Exit 0 = every row as guessed.
   python3 test_sendonce.py [rounds] [other sendonce.py]      default 200; the guesses are in PREDICTION-sendonce.md
 """
-import os, signal, subprocess, sys, tempfile
+import os, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "sendonce.py")
@@ -35,14 +35,20 @@ def after(first):
         return one(tool, d)
     return row
 
-def looks(first, look):
+def looks(first, look, *limit):
     """After `first`, a copy that may look, then one that may not. The second shows what was noted."""
     def row(tool, d):
         first(tool, d)
         env = dict(os.environ, OUT=d + "/out")
-        cmd = [sys.executable, tool, "--dir", d + "/state", "--look", look, "--expect", "x", "job", "--", "sh", "-c", POST]
+        cmd = [sys.executable, tool, "--dir", d + "/state", "--look", look, "--expect", "x", *limit, "job", "--", "sh", "-c", POST]
         return subprocess.run(cmd, env=env, stderr=subprocess.DEVNULL).returncode, start(tool, d, "job", POST).wait()
     return row
+
+def hangs(tool, d):
+    """The look prints the right line, then hangs. What it started would post later: that has to be stopped too."""
+    got = looks(lambda t, d: killed(t, d, "true"), "echo x; (sleep 1.5; echo x >> $OUT); true", "--look-limit", "0.3")(tool, d)
+    time.sleep(1.6)
+    return got
 
 def settle(word):
     def row(tool, d):
@@ -96,6 +102,7 @@ ROWS = [  # name, what happens, posts expected, exit codes expected
     ("Y said it failed, it's there", looks(lambda t, d: one(t, d, POST + "; exit 1"), FIND), 1, (21, 21)),
     ("Z a page repeats the question", looks(lambda t, d: killed(t, d, "true"), "echo no results for x"), 0, (22, 22)),
     ("AA another one starts the same", looks(lambda t, d: killed(t, d, "true"), "echo x2"), 0, (22, 22)),
+    ("AB the look never ends", hangs, 0, (22, 22)),
 ]
 
 def run(tool, rounds, show=True):
@@ -122,9 +129,11 @@ MUTANTS = {
     "the lock isn't let go": ("        fcntl.flock(fh, fcntl.LOCK_UN)  #", "        #"),
     "no note before the send": ('        note(fh, "trying', '        str("trying'),
     "a failure means unsent": ('note(fh, "failed', 'note(fh, "unsent'),
-    "the look's exit is ignored": ("saw.returncode == 0 and a", "a"),
-    "any answer is a find": ("saw.returncode == 0 and a.expect.strip() in lines", "saw.returncode == 0"),
-    "part of a line is enough": ("a.expect.strip() in lines", "a.expect.strip() in str(lines)"),
+    "the look's exit is ignored": ("if saw.returncode == 0 else []", ""),
+    "any answer is a find": ("if a.expect.strip() in ask(a.look, a.look_limit)", "if ask(a.look, a.look_limit)"),
+    "part of a line is enough": ("in ask(a.look, a.look_limit)", "in str(ask(a.look, a.look_limit))"),
+    "the look has no limit": ("timeout=limit", "timeout=None"),
+    "only the look's shell is stopped": ("os.killpg(saw.pid, signal.SIGKILL)", "saw.kill()"),
     "not found means unsent": ('            print("MAY HAVE', '            if a.look: note(fh, "unsent")\n            print("MAY HAVE'),
     "it looks before any try": ('if was and not was.startswith("unsent"):', 'if a.look or was and not was.startswith("unsent"):'),
     "done is forgotten": ('note(fh, "done %s %s"', 'note(fh, "unsent %s %s"'),

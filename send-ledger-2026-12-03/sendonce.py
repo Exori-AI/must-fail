@@ -18,12 +18,13 @@ Exit 0   the command ran now and exited 0: JOB is done
 then JOB is noted as done, exit 21. Anything else changes nothing, exit 22. It can close a job and never send one again.
 So let it print one field of each record (the reference, say) and give that reference as TEXT. A page that says
 "no results for TEXT" isn't a match. A search that prints your own question alone on a line would be: don't use one.
+It gets 60 seconds, or --look-limit SECONDS. Then it's stopped, with the processes it started (not one that moved to its own session), and that counts as not found.
 A second copy waits for the first, then gets 21 or 22. The command holds the lock too, so if only sendonce dies
 while the command goes on, the next copy waits for the command.
 Not covered: machines that don't share STATE, network disks, and a command that sends twice by itself.
 Standard library only.
 """
-import argparse, hashlib, os, subprocess, sys, time
+import argparse, hashlib, os, signal, subprocess, sys, time
 
 def now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -34,6 +35,17 @@ def note(fh, text):
     fh.flush()
     os.fsync(fh.fileno())
 
+def ask(look, limit):
+    """What the look printed, as lines, or none if it failed or took too long."""
+    with subprocess.Popen(look, shell=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, start_new_session=True) as saw:
+        try:
+            out = saw.communicate(timeout=limit)[0]
+        except subprocess.TimeoutExpired:
+            os.killpg(saw.pid, signal.SIGKILL)
+            print("the look took more than %g s and was stopped." % limit, file=sys.stderr)
+            return []
+    return [x.strip() for x in out.decode("utf-8", "replace").splitlines()] if saw.returncode == 0 else []
+
 def main(argv):
     own, cmd = (argv[:argv.index("--")], argv[argv.index("--") + 1:]) if "--" in argv else (argv, [])
     p = argparse.ArgumentParser(usage="sendonce.py --dir STATE [--look CMD --expect TEXT] JOB -- command... | --dir STATE --settle JOB sent|unsent WHY")
@@ -41,6 +53,7 @@ def main(argv):
     p.add_argument("--settle", action="store_true")
     p.add_argument("--look")
     p.add_argument("--expect")
+    p.add_argument("--look-limit", type=float, default=60)
     p.add_argument("job")
     p.add_argument("rest", nargs="*")
     a = p.parse_args(own)
@@ -50,6 +63,8 @@ def main(argv):
         p.error("--look and --settle don't go together")
     if (a.look is None) != (a.expect is None) or a.expect is not None and not a.expect.strip():
         p.error("--look needs --expect TEXT, the line that proves it went out, and the other way round")
+    if not 0 < a.look_limit <= 86400:
+        p.error("--look-limit is a number of seconds, more than 0 and at most a day")
     if not a.settle and (a.rest or not cmd):
         p.error("put -- before the command")
     if not a.job.strip():
@@ -77,9 +92,7 @@ def main(argv):
             return 21
         if was and not was.startswith("unsent"):
             if a.look:
-                saw = subprocess.run(a.look, shell=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE)
-                lines = [x.strip() for x in saw.stdout.decode("utf-8", "replace").splitlines()]
-                if saw.returncode == 0 and a.expect.strip() in lines:
+                if a.expect.strip() in ask(a.look, a.look_limit):
                     note(fh, "done %s found by --look: %s" % (now(), a.expect[:200]))
                     print("FOUND, noted as done, nothing sent: %s" % a.expect[:200], file=sys.stderr)
                     return 21

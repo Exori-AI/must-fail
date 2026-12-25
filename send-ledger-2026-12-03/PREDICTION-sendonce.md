@@ -69,3 +69,18 @@ output has to be TEXT and nothing else.
 My guess: 200 of 200 in all eighteen rows, and 11 of 11 broken copies caught. "Part of a line is enough" should fail Z and AA only.
 I ran each row once before pushing this, so it isn't a blind guess. The rounds now run four at a time, each in its own folder; the
 one I trust least for that reason is "no lock", which needs two processes to meet in a short gap.
+
+## The look gets a time limit, one more row, written before its 200-round run (2026-12-25)
+
+Until now a `--look` that never ended kept the lock, and the next copy waited for it. The README told people to put a limit in
+their own search. Now `sendonce.py` stops the look after 60 seconds, or `--look-limit SECONDS`, together with the processes it started. One that moved to a session of its own would get away.
+A stopped look counts as not found, even if it had already printed the right line.
+
+| row | posts | exits |
+|---|---|---|
+| AB killed before the post; the look prints the right line, hangs, and a process it started would post 1.5 s later; limit 0.3 s | 0 | 22 and 22 |
+
+My guess: 200 of 200 in all nineteen rows, and 13 of 13 broken copies caught. The two new ones ("the look has no limit", "only the look's
+shell is stopped") should each fail AB and nothing else. "Any answer is a find" should now fail two rows, Z and AA, where it failed three before,
+because a look that prints nothing can no longer count as found in that broken copy.
+I ran each row once before pushing this, so it isn't a blind guess. I haven't run any broken copy yet.
