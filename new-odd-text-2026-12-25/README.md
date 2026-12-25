@@ -85,7 +85,7 @@ python3 newpaths.py old.deb new.deb
 | the 556 packages, Debian 13 to unstable | 16 (2.9%, guess 3%) | 8 (1.4%, guess 1.5%) |
 | 157 of the random packages, none of them in the 600 | 0 | 0 (guess 2%) |
 
-So it flags anacron, and it doesn't look at the hash at all. But the hit is thin. The clean version already had `/tmp/anacron-XXX` in the same program, and only the end of the text changed.
+So it flags anacron, and it doesn't look at the hash at all. But the hit is thin. The clean version already had `/tmp/anacron-XXX` in the same program, and only the end of the text changed. I found that out after I had written here that the script sees the backdoor. For two packages it now prints the closest text the old version had beside each new one, so you see it at once.
 
 I read the texts in the 8, not their code. In four (`busybox`, `ispell`, `ntfs-3g`, `perl-base`) the old version has the same path, and the script saw it cut off in a different place. In `libgprofng0` an old name got random letters added. That leaves `openssh-client`, `libpam-systemd` and `xdg-desktop-portal`, each with a plain `/tmp` or `/var/tmp`.
 
