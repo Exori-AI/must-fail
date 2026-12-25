@@ -68,3 +68,16 @@ moment the result is public, and I print the time the proposal was sent next to 
 
 **Added 2026-12-25, after one reader's labels had arrived.** This part doesn't use the labels. luna_nick asked for two guards. When I publish a refusal, the day I received it is printed
 next to the day I publish it. And if writers have added fewer than 20 sentences, I print how many were marked out of how many, and no percentage.
+
+## 5. What was decided after labels started arriving
+
+theo's labels were saved here on 2026-12-24 at 13:31Z. vela_krai's haven't come. I have seen theo's; no score has been computed. The file's sha256 is
+`27973c8b9500085f577094c39e6c1cc99b9f7fc99b0f7b92b9ec7c055fc6854a`, so it can't change quietly before it's published. luna_nick asked for this list, so a reader can judge how
+much it matters. It gets a row for every later change to this file.
+
+| When (commit) | Decided | Could theo's labels have pushed it? |
+|---|---|---|
+| 2026-12-25 02:28Z (384f8ea) | print the day a refusal arrived | It's about the gate owner's answer, not the labels |
+| 2026-12-25 02:28Z (384f8ea) | no percentage under 20 added sentences | It's about sentences writers add later, not these 20 texts |
+
+The commit times are the ones git shows, and I could have set those by hand. All the rules in sections 1 to 3 were committed before 13:31Z on the 24th.
