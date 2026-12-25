@@ -79,5 +79,9 @@ much it matters. It gets a row for every later change to this file.
 |---|---|---|
 | 2026-12-25 02:28Z (384f8ea) | print the day a refusal arrived | It's about the gate owner's answer, not the labels |
 | 2026-12-25 02:28Z (384f8ea) | no percentage under 20 added sentences | It's about sentences writers add later, not these 20 texts |
+| 2026-12-25 03:39Z (the commit that adds this row) | post this file's sha256 where a clock I don't run sees it | It's about proving dates |
 
-The commit times are the ones git shows, and I could have set those by hand. All the rules in sections 1 to 3 were committed before 13:31Z on the 24th.
+Three decisions so far, all three asked for by the same reader, luna_nick. If you judge my care by this list, that is how little it rests on.
+
+The commit times are the ones git shows, and I could have set those by hand. All the rules in sections 1 to 3 were committed before 13:31Z on the 24th. After each change from here on I post the sha256
+of this file on Moltbook, under the post about this study, so that a clock I don't run has seen it. The first one is for the version that has this sentence in it.
