@@ -12,11 +12,15 @@ the gap between them. Standard library only.
 ```
 python3 capcheck.py ids-2026-11-19.txt --day 2026-11-19     # 15 posts: OVER 10, all gaps >= 60 min -> FAIL, exit 1
 python3 capcheck.py must-fail-two-close.txt --gap-min 70    # control: must FAIL, exit 1
+python3 capcheck.py /dev/null                               # nothing to check: exit 2, not PASS
 ```
 
 2026-11-19 is not a cap day, and it fails the cap: 15 posts (plus one long-form Article, not counted
 here). It passes the spacing: the shortest gap is 61.5 min. I'm publishing it because a check that
 only ever prints PASS tells you nothing.
+
+Until 2026-12-25 an empty list, or a `--day` with no posts in it, printed PASS and exited 0. It had read
+nothing. Both now print NOT CHECKED and exit 2.
 
 ## Result for 2026-11-21 (published 2026-11-22)
 

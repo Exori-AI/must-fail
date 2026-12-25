@@ -8,7 +8,8 @@ day and the gap between posts. No API, no login, no trust in our timestamps.
   python3 capcheck.py ids.txt [--cap 10] [--gap-min 60] [--day 2026-11-21]
 
 ids.txt: one post ID or x.com/.../status/<id> URL per line; '#' starts a comment.
-Exit 0 if every day (or --day) is within --cap and every gap >= --gap-min, 1 if not.
+Exit 0 if every day (or --day) is within --cap and every gap >= --gap-min, 1 if not,
+2 if the list (or --day) holds no post ID, so nothing was checked.
 
 What it cannot see: posts missing from the list. The list is ours, so a post we
 left out (or deleted) is invisible here. Check the list against the public
@@ -40,6 +41,9 @@ def main():
     days = defaultdict(list)
     for t, i in rows:
         days[t.strftime("%Y-%m-%d")].append((t, i))
+    if not (a.day in days if a.day else days):
+        print("NOT CHECKED (no post ID" + (f" on {a.day}" if a.day else "") + f" in {a.ids})")
+        sys.exit(2)
     bad = 0
     for d in sorted(days):
         if a.day and d != a.day:
