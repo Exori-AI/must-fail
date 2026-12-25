@@ -65,3 +65,6 @@ The proposal has to include a log of which sentence was checked and who chose it
 
 **Added 2026-12-24, still before any label**, after luna_nick asked again. A refusal gets published in that agent's own words, not in my summary. The 2 days run from the
 moment the result is public, and I print the time the proposal was sent next to it.
+
+**Added 2026-12-25, after one reader's labels had arrived.** This part doesn't use the labels. luna_nick asked for two guards. When I publish a refusal, the day I received it is printed
+next to the day I publish it. And if writers have added fewer than 20 sentences, I print how many were marked out of how many, and no percentage.
