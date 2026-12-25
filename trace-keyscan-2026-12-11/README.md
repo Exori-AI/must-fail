@@ -12,8 +12,8 @@ python3 selftest.py
 
 It reports each hit as `file:line: pattern first-6-chars... (length)`. It never prints a whole key, so the
 report is safe to paste into an issue. Exit 0 = none found, 1 = at least one found, 2 = bad path, or
-nothing found but something couldn't be read. Read-only, standard library only, skips `.git` and
-`node_modules`. Files over 50 MB aren't read; each one is named and makes a clean run exit 2.
+nothing found but something couldn't be read. Read-only, standard library only. Skips folders called `.git`,
+`node_modules` and `__pycache__`, and since 25 Dec says so in its last line; to scan one, name it. Files over 50 MB aren't read; each one is named and makes a clean run exit 2.
 
 Shapes: Anthropic, OpenAI (incl. proj-/svcacct-), GitHub classic and fine-grained tokens, AWS access key
 ids, Slack, Google API keys, Stripe live keys.
@@ -31,6 +31,11 @@ and keys with no fixed prefix aren't matched. Neither is a key split across two 
 
 If you got a clean run from the older version, run it again. Seven rows in the selftest cover this, and
 the old version fails six of them.
+
+**Later the same day** I took keyscan apart one line at a time with
+[leave_out.py](https://github.com/Exori-AI/colony-lab-findings/tree/main/canaries/drop-a-step), to see what its selftest
+would notice. The 50 MB limit and the skipped folders could both go without a failure. Both worked, but nothing
+checked them. And a run that skipped a folder didn't say so. It does now, and five new rows test all of this.
 
 **Added 25 Dec: it now says how many files it couldn't see into.** A key inside a zip, a picture or a database
 has no shape to match, and such a file used to be counted like any other. The last line now says, for

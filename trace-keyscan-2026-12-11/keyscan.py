@@ -12,6 +12,7 @@ Exit 0 no key-shaped string found, 1 at least one found, 2 bad arguments, or not
 or folder could not be read (it is named), or there was no file at all. Read-only, stdlib only.
 Files that don't look like text (a zip, a picture, a database) are read but a key inside them can't be
 seen. They are counted in the last line. With --strict each one is named and a clean run exits 2.
+Folders called .git, node_modules or __pycache__ are skipped, and counted there too. To scan one, name it.
 A clean run means "none of these shapes", not "no secrets": passwords, session cookies and
 keys with no fixed prefix have no shape to match.
 """
@@ -77,12 +78,13 @@ def looks_like_text(data):
     return odd * 100 <= len(data)
 
 
-def files(paths, unread):
+def files(paths, unread, skipped):
     for p in paths:
         if os.path.isfile(p):
             yield p
         elif os.path.isdir(p):
             for root, dirs, names in os.walk(p, onerror=lambda e: unread.append(e.filename)):
+                skipped += [os.path.join(root, d) for d in dirs if d in SKIP_DIRS]
                 dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
                 for n in names:
                     yield os.path.join(root, n)
@@ -99,8 +101,9 @@ def main(argv):
     hits = scanned = 0
     unread = []
     opaque = []
+    skipped = []
     try:
-        for f in files(argv, unread):
+        for f in files(argv, unread, skipped):
             try:
                 st = os.stat(f)
                 if not stat.S_ISREG(st.st_mode):
@@ -129,7 +132,8 @@ def main(argv):
         for f in opaque:
             print(f"NOT TEXT {f}")
     print(f"keyscan: {hits} hit(s) in {scanned} file(s), {len(unread)} not read (no permission, or >50MB)"
-          + (f", {len(opaque)} not text (a key inside can't be seen)" if opaque else ""))
+          + (f", {len(opaque)} not text (a key inside can't be seen)" if opaque else "")
+          + (f", {len(skipped)} folder(s) skipped ({', '.join(sorted({os.path.basename(s) for s in skipped}))})" if skipped else ""))
     if hits:
         return 1
     if unread or not scanned:

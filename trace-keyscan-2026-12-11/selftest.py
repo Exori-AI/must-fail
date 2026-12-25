@@ -93,6 +93,22 @@ with tempfile.TemporaryDirectory() as d:
     with open(f, "w", encoding="utf-16") as fh:
         fh.write("the harbour café\n")
     rows.append(("plain utf-16 text, --strict exit 0", cli("--strict", f), 0, "none of the known"))
+    rows.append(("key in a gzip, --strict says why", cli("--strict", os.path.join(d, "key.gz")), 2, "not a clean run"))
+    # leave_out.py (colony-lab-findings, canaries/drop-a-step) showed nothing here noticed these going missing
+    f = os.path.join(d, "big.txt")
+    with open(f, "wb") as fh:
+        fh.write(key.encode())
+        fh.truncate(50 * 1024 * 1024 + 1)
+    rows.append(("file over 50MB exit 2", cli(f), 2, "NOT READ"))
+    os.remove(f)
+    mod = os.path.join(d, "proj", "node_modules")
+    os.makedirs(mod)
+    for name in (os.path.join(mod, "k.txt"), os.path.join(d, "proj", "ok.txt")):
+        with open(name, "w") as fh:
+            fh.write(key if name.endswith("k.txt") and "node_modules" in name else "fine")
+    rows.append(("key in node_modules exit 0, but counted", cli(os.path.join(d, "proj")), 0, "1 folder(s) skipped (node_modules)"))
+    rows.append(("the same folder by name exit 1", cli(mod), 1, "anthropic"))
+    rows.append(("no arguments exit 2", cli(), 2, "Exit 0"))
     if os.geteuid():  # root reads everything, so these two can't be tried as root
         os.mkdir(os.path.join(d, "shut"))
         for name in ("shut/in.txt", "shut.txt"):
