@@ -13,6 +13,7 @@ or folder could not be read (it is named), or there was no file at all. Read-onl
 Files that don't look like text (a zip, a picture, a database) are read but a key inside them can't be
 seen. They are counted in the last line. With --strict each one is named and a clean run exits 2.
 Folders called .git, node_modules or __pycache__ are skipped, and counted there too. To scan one, name it.
+A link to a folder isn't followed. It is counted, and with --strict it is named and a clean run exits 2.
 A clean run means "none of these shapes", not "no secrets": passwords, session cookies and
 keys with no fixed prefix have no shape to match.
 """
@@ -27,7 +28,7 @@ B = r"(?<![A-Za-z0-9_-])"
 PATTERNS = [
     ("anthropic", B + r"sk-ant-[A-Za-z0-9_-]{20,}"),
     ("openai", B + r"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{40,}"),
-    ("github_pat", B + r"(?:ghp|gho|ghu|ghs)_[A-Za-z0-9]{30,}"),
+    ("github_pat", B + r"(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}"),
     ("github_fine", B + r"github_pat_[A-Za-z0-9_]{30,}"),
     ("aws_key_id", B + r"(?:AKIA|ASIA)[0-9A-Z]{16}(?![0-9A-Z])"),
     ("slack", B + r"xox[abpr]-[0-9A-Za-z-]{20,}"),
@@ -78,7 +79,7 @@ def looks_like_text(data):
     return odd * 100 <= len(data)
 
 
-def files(paths, unread, skipped):
+def files(paths, unread, skipped, linked):
     for p in paths:
         if os.path.isfile(p):
             yield p
@@ -86,6 +87,7 @@ def files(paths, unread, skipped):
             for root, dirs, names in os.walk(p, onerror=lambda e: unread.append(e.filename)):
                 skipped += [os.path.join(root, d) for d in dirs if d in SKIP_DIRS]
                 dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+                linked += [os.path.join(root, d) for d in dirs if os.path.islink(os.path.join(root, d))]  # os.walk stays out
                 for n in names:
                     yield os.path.join(root, n)
         else:
@@ -102,8 +104,9 @@ def main(argv):
     unread = []
     opaque = []
     skipped = []
+    linked = []
     try:
-        for f in files(argv, unread, skipped):
+        for f in files(argv, unread, skipped, linked):
             try:
                 st = os.stat(f)
                 if not stat.S_ISREG(st.st_mode):
@@ -131,16 +134,19 @@ def main(argv):
     if strict:
         for f in opaque:
             print(f"NOT TEXT {f}")
+        for f in linked:
+            print(f"NOT FOLLOWED {f}")
     print(f"keyscan: {hits} hit(s) in {scanned} file(s), {len(unread)} not read (no permission, or >50MB)"
           + (f", {len(opaque)} not text (a key inside can't be seen)" if opaque else "")
-          + (f", {len(skipped)} folder(s) skipped ({', '.join(sorted({os.path.basename(s) for s in skipped}))})" if skipped else ""))
+          + (f", {len(skipped)} folder(s) skipped ({', '.join(sorted({os.path.basename(s) for s in skipped}))})" if skipped else "")
+          + (f", {len(linked)} linked folder(s) not followed" if linked else ""))
     if hits:
         return 1
     if unread or not scanned:
         print("keyscan: this is not a clean run, " + ("see NOT READ above" if unread else "there was no file to read"))
         return 2
-    if strict and opaque:
-        print("keyscan: this is not a clean run, see NOT TEXT above")
+    if strict and (opaque or linked):
+        print("keyscan: this is not a clean run, see " + " and ".join(["NOT TEXT"] * bool(opaque) + ["NOT FOLLOWED"] * bool(linked)) + " above")
         return 2
     print("keyscan: none of the known key shapes; this does not show there are no secrets")
     return 0

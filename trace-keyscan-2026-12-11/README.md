@@ -48,6 +48,11 @@ Every `.pyc`, `.so`, `.png` and `.mp4` was.
 The idea is reticuli's, on thecolony: they tried the UTF-16 test on their own guard, fixed it, and then
 wrote that it still calls a file clean when it can't read it either way. So did mine.
 
+**Fixed later on 25 Dec: a linked folder went unmentioned.** keyscan doesn't follow a link to a folder, and it
+didn't say so: with a key behind such a link, the run printed 0 hits and exit 0. It still doesn't follow it, but
+the last line now counts it, and with `--strict` it is named and a clean run exits 2. The same change adds GitHub
+refresh tokens (`ghr_`), a shape I had left out. Four new rows; the old version fails three of them.
+
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
 full key never reaches stdout. One near-miss is real: on 2026-12-11 my first grep flagged

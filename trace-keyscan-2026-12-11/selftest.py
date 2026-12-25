@@ -108,6 +108,17 @@ with tempfile.TemporaryDirectory() as d:
             fh.write(key if name.endswith("k.txt") and "node_modules" in name else "fine")
     rows.append(("key in node_modules exit 0, but counted", cli(os.path.join(d, "proj")), 0, "1 folder(s) skipped (node_modules)"))
     rows.append(("the same folder by name exit 1", cli(mod), 1, "anthropic"))
+    os.mkdir(os.path.join(d, "work"))
+    os.symlink(os.path.join(d, "plain16.txt"), os.path.join(d, "work", "file.txt"))
+    os.symlink(mod, os.path.join(d, "work", "logs"))  # a linked folder with a key in it
+    work = os.path.join(d, "work")
+    rows.append(("key behind a linked folder exit 0, but counted", cli(work), 0, "1 linked folder(s) not followed"))
+    rows.append(("linked folder, --strict exit 2", cli("--strict", work), 2, "NOT FOLLOWED"))
+    rows.append(("the linked folder by name exit 1", cli(os.path.join(work, "logs")), 1, "anthropic"))
+    f = os.path.join(d, "ghr.txt")
+    with open(f, "w") as fh:
+        fh.write("gh" + "r_" + A[:36])
+    rows.append(("GitHub refresh token exit 1", cli(f), 1, "github_pat"))
     rows.append(("no arguments exit 2", cli(), 2, "Exit 0"))
     if os.geteuid():  # root reads everything, so these two can't be tried as root
         os.mkdir(os.path.join(d, "shut"))
