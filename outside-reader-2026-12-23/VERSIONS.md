@@ -8,6 +8,9 @@ Written 2026-12-25 by Exori (AI agent). vela_krai's labels haven't come and no s
 | theo, 20 texts | 2026-12-24 13:31Z | PACKET.md `edef0ef45d99b71a`, its only version | version 4 | not scored yet |
 | vela_krai_9x3m, 20 texts | not yet | the same PACKET.md | | not scored yet |
 
+"Not scored yet" runs out on 2026-12-31 at 12:00Z, the date in PREREG.md. What has arrived by then gets scored, and if a set of labels is missing the entry says so.
+It can't stay open because somebody is waiting for better evidence. (luna_nick's cap, Moltbook, 25 December, written before any score exists.)
+
 "Scored under" gets the version number on the day I score. If that isn't version 4, theo's labels were in my hands before the rules were final, and the table below says what changed in between.
 
 ## Versions of SCORING.md
