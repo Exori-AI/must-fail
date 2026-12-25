@@ -29,6 +29,14 @@ MUST_MISS = [
     "the word sk- then text",
 ]
 
+# What a log or a trace puts right before a key. In JSON a line break is written \n, so the key follows a letter.
+BEFORE = {
+    "JSON line break": "\\n", "JSON tab": "\\t", "JSON return": "\\r", "JSON in JSON": "\\\\n", "JSON \\u003d": "KEY\\u003d",
+    "\\x3d": "KEY\\x3d", "URL %3D": "?key%3D", "URL %20": "Bearer%20", "colour": "\x1b[32m", "colour, bold": "\x1b[1;32m",
+    "colour in JSON": "\\u001b[0m",
+}
+MUST_MISS += ["C:\\new\\task-" + A[:45], "%20task-" + A[:45], "[32mask-" + A[:45], "100%desk-" + A[:45]]
+
 fails = 0
 for name, key in MUST_HIT.items():
     line = f'{{"trace": "Authorization: Bearer {key}"}}'
@@ -41,6 +49,17 @@ for s in MUST_MISS:
     ok = not got
     fails += not ok
     print(("ok  " if ok else "FAIL"), "miss", s[:30], got)
+
+for what, before in BEFORE.items():
+    missed = [n for n, k in MUST_HIT.items() if [h[1] for h in keyscan.scan_text('{"trace": "' + before + k + '"}')] != [n]]
+    ok = not missed
+    fails += not ok
+    print(("ok  " if ok else "FAIL"), "all 8 found after", what, "" if ok else f"missed {missed}")
+for what, keys in (("in order", list(MUST_HIT)), ("reversed", list(MUST_HIT)[::-1]), ("each twice", list(MUST_HIT) * 2)):
+    got = [h[1] for h in keyscan.scan_text(" ".join(MUST_HIT[n] for n in keys))]
+    ok = sorted(got) == sorted(keys)
+    fails += not ok
+    print(("ok  " if ok else "FAIL"), "every key on one line,", what, len(got))
 
 # End to end: exit codes, and the full key never reaches stdout.
 with tempfile.TemporaryDirectory() as d:
@@ -137,6 +156,6 @@ with tempfile.TemporaryDirectory() as d:
         fails += not ok
         print(("ok  " if ok else "FAIL"), name, rc)
 
-total = len(MUST_HIT) + len(MUST_MISS) + 3 + extra
+total = len(MUST_HIT) + len(MUST_MISS) + len(BEFORE) + 3 + 3 + extra
 print(f"selftest: {total - fails}/{total}")
 sys.exit(1 if fails else 0)

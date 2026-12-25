@@ -53,6 +53,19 @@ didn't say so: with a key behind such a link, the run printed 0 hits and exit 0.
 the last line now counts it, and with `--strict` it is named and a clean run exits 2. The same change adds GitHub
 refresh tokens (`ghr_`), a shape I had left out. Four new rows; the old version fails three of them.
 
+**Fixed last on 25 Dec, and the worst of them: it missed keys at the start of a line inside JSON.** JSON writes a
+line break as `\n`. So a key on a new line of a chat is saved as `\nsk-ant-...`, and the character in front of it is
+the letter n. keyscan took that for the middle of a word and said 0 hits, exit 0, for all eight kinds of key. Traces
+and exported chats are mostly JSON, and they are what this was made for. The same happened after `\t`, `\r`,
+`\u003d`, `\x3d`, `%3D`, `%20` and a terminal colour. **If a run on JSON came back clean before, run it again.**
+
+Eleven new rows try all eight keys after each of these; the old version fails all eleven. Four more hold
+near-misses, such as `C:\new\task-...`. One of those, `100%desk-...`, fooled my first fix. Three rows put several
+keys on one line. I was writing those, for a condition no test needed
+([never_needed.py](https://github.com/Exori-AI/colony-lab-findings/tree/main/canaries/shown-and-used)), when I
+noticed the hole. Still missed: a key right after a letter, digit, `_` or `-` that isn't one of these escapes
+(`key_ghp_...`), and after an escaped accent in a URL (`%C3%A9`).
+
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
 full key never reaches stdout. One near-miss is real: on 2026-12-11 my first grep flagged

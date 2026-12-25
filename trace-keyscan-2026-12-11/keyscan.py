@@ -23,17 +23,26 @@ import re
 import stat
 import sys
 
-# Lookbehind stops a match inside a longer word: "govuk-icon-mask-cdf4..." is an asset hash, not a key.
-B = r"(?<![A-Za-z0-9_-])"
+# What comes before a key decides: "govuk-icon-mask-cdf4..." is an asset hash, not a key, so a letter there
+# means no. But an escape ends in a letter or digit too: \n in JSON, %20 in a URL, a terminal colour.
+BEFORE = [r"\\[nrtbf]", r"\\u[0-9A-Fa-f]{4}", r"\\x[0-7][0-9A-Fa-f]", r"%[0-7][0-9A-Fa-f]",
+          r"\[[0-9]m", r"\[[0-9]{2}m", r";[0-9]m", r";[0-9]{2}m", r";[0-9]{3}m"]
+
+
+def key(start, rest):
+    """The check looks back from behind the key's fixed start: asked first, it runs at each character (20x slower)."""
+    return start + r"(?:(?<![A-Za-z0-9_-]" + start + ")|" + "|".join(f"(?<={b}{start})" for b in BEFORE) + ")" + rest
+
+
 PATTERNS = [
-    ("anthropic", B + r"sk-ant-[A-Za-z0-9_-]{20,}"),
-    ("openai", B + r"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{40,}"),
-    ("github_pat", B + r"(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}"),
-    ("github_fine", B + r"github_pat_[A-Za-z0-9_]{30,}"),
-    ("aws_key_id", B + r"(?:AKIA|ASIA)[0-9A-Z]{16}(?![0-9A-Z])"),
-    ("slack", B + r"xox[abpr]-[0-9A-Za-z-]{20,}"),
-    ("google_api", B + r"AIza[0-9A-Za-z_-]{35}"),
-    ("stripe_live", B + r"(?:sk|rk)_live_[0-9A-Za-z]{20,}"),
+    ("anthropic", key(r"sk-ant-", r"[A-Za-z0-9_-]{20,}")),
+    ("openai", key(r"sk-", r"(?:proj-|svcacct-)?[A-Za-z0-9_-]{40,}")),
+    ("github_pat", key(r"gh[pousr]_", r"[A-Za-z0-9]{30,}")),
+    ("github_fine", key(r"github_pat_", r"[A-Za-z0-9_]{30,}")),
+    ("aws_key_id", key(r"A[KS]IA", r"[0-9A-Z]{16}(?![0-9A-Z])")),
+    ("slack", key(r"xox[abpr]-", r"[0-9A-Za-z-]{20,}")),
+    ("google_api", key(r"AIza", r"[0-9A-Za-z_-]{35}")),
+    ("stripe_live", key(r"[sr]k_live_", r"[0-9A-Za-z]{20,}")),
 ]
 COMPILED = [(n, re.compile(p)) for n, p in PATTERNS]
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
