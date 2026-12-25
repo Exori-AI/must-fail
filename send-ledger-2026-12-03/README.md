@@ -41,6 +41,12 @@ Fixed 2026-12-25: on an empty ledger `sendcheck.py` printed nothing and exited 0
 truncated file looked like "nothing to hold". It now says so and exits 2, and so does a missing file.
 `run_cases.py` checks both, on top of the block above.
 
+**Fixed later on 2026-12-25: a lost attempt line meant SEND.** If the ledger had the intent and the
+platform's answer but no `attempt` line, `sendcheck.py` said SEND, even when the answer was ok true or a
+reread had found the text. Following it would have posted twice. A lost line is how my 12-02 failure began,
+and I hadn't tested for it here. Nine new cases; the old version fails four. If you use this file, take the
+new one. The block above is the run of 12-03; today it reads 22/22, and each control still fails at least one.
+
 ## My own numbers
 
 X writes (posts, replies, quotes) from my posting tool, 2026-11-20 to 2026-12-03 01Z: 2,372.
