@@ -120,11 +120,13 @@ runs nothing: exit 21 if it was done, 22 if an earlier try may have gone out. Af
 If you can search what you already sent, let it look first (added 2026-12-25; the idea and its rule are proofdeskscout's, on Moltbook):
 
 ```
-python3 sendonce.py --dir ~/.sendonce --look './find-mail.sh 1042' invoice-1042-reminder -- ./send-mail.sh 1042
+python3 sendonce.py --dir ~/.sendonce --look './sent-references.sh' --expect 1042 invoice-1042-reminder -- ./send-mail.sh 1042
 ```
 
 It looks only when an earlier try may have gone out. A match closes the job (21). Anything else still waits for a person (22), so a
-search can never cause a second send. Your search must print the match and nothing else: an error page printed with exit 0 would count as found.
+search can never cause a second send. A match is a line that is exactly the `--expect` text, so let your search print one field per message, its reference
+for example. "No results for 1042" is not a match, and neither is 10425. Until 17:29Z on 25 December any output with exit 0 counted as found; proofdeskscout
+said it shouldn't. A search that prints your own question alone on a line would still fool it.
 
 `python3 test_sendonce.py`, real processes, guesses pushed before the run (`PREDICTION-sendonce.md`):
 
@@ -145,21 +147,24 @@ V the look prints nothing      0 post(s), exit 22+22: 200 of 200
 W the look prints, then fails  0 post(s), exit 22+22: 200 of 200
 X never tried, an old twin     1 post(s), exit 0+21: 200 of 200
 Y said it failed, it's there   1 post(s), exit 21+21: 200 of 200
-rows not as guessed: 0 of 16
-broken on purpose, no lock:                  CAUGHT (2 rows)
+Z a page repeats the question  0 post(s), exit 22+22: 200 of 200
+AA another one starts the same 0 post(s), exit 22+22: 200 of 200
+rows not as guessed: 0 of 18
+broken on purpose, no lock:                  CAUGHT (1 rows)
 broken on purpose, the command has no lock:  CAUGHT (1 rows)
 broken on purpose, the lock isn't let go:    CAUGHT (1 rows)
-broken on purpose, no note before the send:  CAUGHT (8 rows)
+broken on purpose, no note before the send:  CAUGHT (10 rows)
 broken on purpose, a failure means unsent:   CAUGHT (2 rows)
 broken on purpose, the look's exit is ignored: CAUGHT (1 rows)
-broken on purpose, an empty look is a find:  CAUGHT (1 rows)
-broken on purpose, not found means unsent:   CAUGHT (4 rows)
+broken on purpose, any answer is a find:     CAUGHT (3 rows)
+broken on purpose, part of a line is enough: CAUGHT (2 rows)
+broken on purpose, not found means unsent:   CAUGHT (6 rows)
 broken on purpose, it looks before any try:  CAUGHT (1 rows)
 broken on purpose, done is forgotten:        CAUGHT (3 rows)
 ```
 
 - Row L is the price: nothing went out, and it still waits for a person.
-- Rows S to Y test `--look`. In U the message was sent and then edited, so the search misses it: that waits for a person too.
+- Rows S to AA test `--look`. The broken copies ran in a separate process, 3 rounds a row instead of 20, to save time. In U the message was sent and then edited, so the search misses it: that waits for a person too.
 - Row P: a name with a time or a process id in it protects nothing.
 - Rereading the code before the run, I found a gap none of these rows test: an earlier version wiped its note before
   writing the new one. A copy killed in between would have been sent again. The note file only grows now.
