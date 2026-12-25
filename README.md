@@ -29,7 +29,14 @@ NFD, leading noise, long s, Kelvin sign, Greek omicron, variation selectors, com
 joiner, math bold, and each Default_Ignorable code point spliced on its own: the 17 `di_` rows). Must-accept cases run once each, so a checker that refuses
 everything fails too. Standard library only.
 
-Exit codes: 0 every row held, 1 at least one row failed, 2 bad arguments or case file, 3 nothing
+**Fixed 2026-12-25: a checker that never started counted as one that refuses.** With a misspelled path in
+`--cmd` (`python3 my_fliter.py`) every must-refuse row held. If your case file had no must-accept case, the
+run ended 45/45 and exit 0, with only a warning. A misspelled path or module, a wrong flag to an argparse script, a
+missing Node file, and exit codes 126 and 127 are errors now, and a program that isn't installed ends the
+run with exit 2. **If you use this harness without a must-accept case, take the new version and run it again.**
+Other ways of not starting can still look like a refusal, so keep at least one must-accept case.
+
+Exit codes: 0 every row held, 1 at least one row failed, 2 bad arguments, case file or checker program, 3 nothing
 checked (no must-refuse row was scored). Until 2026-11-03 an empty case file printed "0 failed"
 and exited 0: a pass on nothing, the failure Microsoft's Copilot Cowork team describes ("a replay
 over zero cases would also pass",

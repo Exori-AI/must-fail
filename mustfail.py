@@ -25,7 +25,7 @@ accept cases once, so a single total rewards a checker that refuses everything.
 Exit: 0 every case held, 1 at least one leak or false refusal, 2 usage error.
 No dependencies beyond the standard library.
 """
-import argparse, json, shlex, subprocess, sys, unicodedata
+import argparse, json, re, shlex, shutil, subprocess, sys, unicodedata
 
 # Each mutation: name -> function(str) -> str. All are meant to be invisible or
 # trivial to a human reader. Add your own; the point is the list grows with every miss.
@@ -126,6 +126,9 @@ def run(cmd, text, timeout):
 # ("except Exception: sys.exit(1)", or any non-Python filter with its own error text) leaves no traceback
 # and uses the refuse code, so it still read as a held refusal. Exit codes alone can't tell the two apart.
 # --refuse-marker asks for a positive signal: a non-zero exit is a refusal only if the last non-empty stderr line is the marker.
+NOT_STARTED = re.compile(rb"^\S*python\S*: (can't open file |No module named |can't find '__main__' module)"
+                         rb"|^Error: Cannot find module "
+                         rb"|^\S+: error: (unrecognized arguments|the following arguments are required|argument )", re.M)
 def crashed(rc, err, refuse_codes, marker=None):
     if rc is None:
         return "timeout"
@@ -133,6 +136,12 @@ def crashed(rc, err, refuse_codes, marker=None):
         return f"error (killed by signal {-rc})"
     if b"Traceback (most recent call last):" in err:
         return f"error (traceback, rc {rc})"
+    # exori, 2026-12-25: a misspelled checker path held every must-refuse row. Python can't open the file,
+    # exits 2 and writes no traceback; argparse does the same for a wrong flag; a shell says 126 or 127. None of these is a checker saying no.
+    if rc in (126, 127) and rc not in refuse_codes:
+        return f"error (rc {rc}: the shell could not run the command)"
+    if rc != 0 and NOT_STARTED.search(err):
+        return f"error (the checker never started, rc {rc})"
     if rc != 0 and refuse_codes and rc not in refuse_codes:
         return f"error (rc {rc} is not a refuse code)"
     if rc != 0 and marker:
@@ -181,6 +190,8 @@ def main():
     unknown = [n for n in names if n not in MUTATIONS]
     if unknown:
         print(f"unknown mutation(s): {unknown}", file=sys.stderr); return 2
+    if not cmd or not shutil.which(cmd[0]):
+        print(f"cannot run the checker: {cmd[0] if cmd else '(empty --cmd)'} not found or not executable", file=sys.stderr); return 2
     rows, bad, skipped, errors = [], 0, 0, 0
     for c in cases:
         if c["expect"] == "refuse":
