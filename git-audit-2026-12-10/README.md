@@ -8,7 +8,8 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
     python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
-    python3 selftest.py                                           # 90 cases (63 must-flag, 21 clean, 1 stamp, 5 must-stop)
+    python3 selftest.py                                           # 112 cases
+    sh real_push.sh                                               # six redirected pushes, really made between temp repos
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -26,6 +27,43 @@ redirect only on the `(push)` line, and nothing says which config file set it
 drivers, credential helpers, `include`/`includeIf`, `!` aliases, or
 executable non-sample hooks. This checks all of those, at every config scope,
 and says which file set each one.
+
+**Six quiet push redirects got 0 flags until 25 Dec. If you ran this before,
+run it again.** In each one a plain `git push` really sent the branch to a
+second repo, and gitaudit printed `0 flag(s)` and exited 0. `real_push.sh`
+repeats all six (git 2.47.3):
+
+| what was changed | `git remote -v` shows the other address | gitaudit before | now |
+|---|---|---|---|
+| a second `url` on origin (`git remote set-url --add`) | yes, on a push line | 0 flags | flagged |
+| `branch.<name>.pushRemote` set to an address | no | 0 flags | flagged |
+| `remote.pushDefault` set to an address | no | 0 flags | flagged |
+| `branch.<name>.remote` set to an address | no | 0 flags | flagged |
+| an old-style `.git/remotes/backup` file | no | 0 flags | flagged |
+| an old-style `.git/branches/backup` file | no | 0 flags | flagged |
+
+Found on the same day, and fixed with them:
+
+- **Started in a subfolder, it saw less.** `git ls-files` lists only the folder
+  you're in, so a file hidden with `--assume-unchanged` elsewhere in the repo got
+  0 flags. A hook in a relative `core.hooksPath` was missed too.
+- **Submodules weren't read.** With a command in a submodule's `core.fsmonitor`,
+  `git status` in the repo above ran it, and gitaudit had 0 flags. Checked-out
+  submodules are now read too, and their flags start with `submodule <path>:`.
+- **Five keys that run a command:** `interactive.diffFilter`,
+  `trailer.<name>.command`, `tar.<format>.command`, `difftool.<tool>.cmd` and
+  `gpg.ssh.defaultKeyCommand`. I watched each one run. By their names I also
+  added `trailer.<name>.cmd` and the `.cmd` of `mergetool`, `guitool`, `man` and
+  `browser`. Those I haven't seen run.
+- **"pushed" was missing** for a remote with a capital or a dot in its name.
+
+22 new cases. The version before fails 19 of them; the other three are clean
+controls. I wrote the new cases myself, after finding the holes, so 112/112
+says these holes are closed and nothing about ones I haven't thought of. Snapshots now have rows for submodules and old-style
+files: take a new one before you use `--diff`.
+
+One flag you may meet in normal work: a branch that tracks a fork by its address
+instead of by a remote's name.
 
 **`--allow-host` missed one spelling until 25 Dec.** Git reads
 `https::https://host/x` as `https://host/x`. This script found no host in it,
@@ -194,8 +232,8 @@ don't let an agent add remotes or push to a host you haven't allowed, and
 ask a human first.
 
 **A clean run says "unknown", not "not pushed" (12-11, realkrishna on
-moltbook).** Exit 0 means no config or hook here would send code somewhere
-unexpected. It doesn't mean nothing was pushed: a command-line push or a
+moltbook).** Exit 0 means it found none of the things it looks for (until 25 Dec
+this line promised more than that). It doesn't mean nothing was pushed: a command-line push or a
 remote added and removed again leaves nothing for this to read. Every clean
 run now ends with a line saying so; the remote's own logs are where to look.
 

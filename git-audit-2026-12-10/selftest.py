@@ -96,7 +96,40 @@ CASES = [
     ("clean: sparse checkout leaves b/ off disk", lambda r: hide(r, sparse=True), None, ()),
     ("clean: modified file, no index flag", lambda r: hide(r), None, ()),
     ("uploadpack.packObjectsHook", lambda r: g(r, "config", "uploadpack.packObjectsHook", "x"), "uploadpack.packobjectshook", ()),
+    # 25 Dec: a plain `git push` goes to each of these without a second remote, a pushurl or a rewrite
+    ("second url on origin (remote set-url --add)", lambda r: g(r, "remote", "set-url", "--add", "origin", BAD), "remote.origin.url", ()),
+    ("branch.<name>.pushRemote is an address", lambda r: g(r, "config", "branch.main.pushRemote", BAD), "branch.main.pushremote", ()),
+    ("branch.<name>.remote is an address", lambda r: g(r, "config", "branch.main.remote", BAD), "branch.main.remote", ()),
+    ("remote.pushDefault is an address", lambda r: g(r, "config", "remote.pushDefault", BAD), "remote.pushdefault", ()),
+    ("branch.<name>.pushRemote is a path that looks like a name", lambda r: g(r, "config", "branch.main.pushRemote", "Origin"), "branch.main.pushremote", ()),
+    ("clean: branch remotes that name origin, or . (this repo)", lambda r: (g(r, "config", "branch.main.remote", "origin"), g(r, "config", "branch.main.pushRemote", "origin"),
+        g(r, "config", "branch.b.remote", "."), g(r, "config", "remote.pushDefault", "origin")), None, ("github.com",)),
+    ("old-style .git/remotes/backup file", lambda r: old_style(r, "remotes", f"URL: {BAD}\nPush: refs/heads/main\n"), "old-style remote backup", ()),
+    ("old-style .git/branches/backup file", lambda r: old_style(r, "branches", BAD + "\n"), "old-style remote backup", ()),
+    ("clean: empty .git/branches folder", lambda r: os.makedirs(os.path.join(r, ".git", "branches"), exist_ok=True), None, ()),
+    ("interactive.diffFilter", lambda r: g(r, "config", "interactive.diffFilter", "x"), "interactive.difffilter", ()),
+    ("trailer.<name>.command", lambda r: g(r, "config", "trailer.x.command", "x"), "trailer.x.command", ()),
+    ("tar.<format>.command", lambda r: g(r, "config", "tar.tgz.command", "x"), "tar.tgz.command", ()),
+    ("difftool.<tool>.cmd", lambda r: g(r, "config", "difftool.z.cmd", "x"), "difftool.z.cmd", ()),
+    ("gpg.ssh.defaultKeyCommand", lambda r: g(r, "config", "gpg.ssh.defaultKeyCommand", "x"), "gpg.ssh.defaultkeycommand", ()),
+    ("fsmonitor in a submodule", lambda r: (sub(r), g(os.path.join(r, "lib"), "config", "core.fsmonitor", "x")), "submodule lib: core.fsmonitor", ()),
+    ("clean: a plain submodule", lambda r: sub(r), None, ()),
 ]
+
+
+def old_style(repo, kind, text):
+    os.makedirs(os.path.join(repo, ".git", kind), exist_ok=True)
+    with open(os.path.join(repo, ".git", kind, "backup"), "w") as f:
+        f.write(text)
+
+
+def sub(repo):
+    """A submodule at lib/, made from an empty commit; its own remote is ORIGIN."""
+    with tempfile.TemporaryDirectory() as d:
+        g(d, "init", "-q")
+        g(d, "-c", "user.name=t", "-c", "user.email=t@t.invalid", "commit", "-q", "--allow-empty", "-m", "x")
+        g(repo, "-c", "protocol.file.allow=always", "submodule", "--quiet", "add", d, "lib")
+    g(os.path.join(repo, "lib"), "remote", "set-url", "origin", ORIGIN)
 
 
 def main():
@@ -189,6 +222,49 @@ def main():
             ok = ("remote.backup pushed" in keys) == pushed and "remote.backup.url" in keys
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} backup remote {'pushed' if pushed else 'never pushed'}: flags={keys}")
+    # a remote whose name has a capital or a dot in it: git keeps the case, so the pushed check must too
+    for name in ("Backup", "my.backup"):
+        n += 1
+        with tempfile.TemporaryDirectory() as r, tempfile.TemporaryDirectory() as d:
+            g(d, "init", "-q", "--bare")
+            g(r, "init", "-q")
+            g(r, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x")
+            g(r, "remote", "add", "origin", ORIGIN)
+            g(r, "remote", "add", name, d)
+            g(r, "push", "-q", name, "--all")
+            keys = [k for k, *_ in gitaudit.audit(r, set())]
+        ok = f"remote.{name.lower()} pushed" in keys
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} remote named {name}, pushed: flags={keys}")
+    # started in a subfolder it must see the same as at the top: the index and a relative hooksPath are read from there
+    n += 1
+    with tempfile.TemporaryDirectory() as r:
+        g(r, "init", "-q")
+        g(r, "remote", "add", "origin", ORIGIN)
+        hide(r, "--assume-unchanged")
+        os.mkdir(os.path.join(r, ".hk"))
+        with open(os.path.join(r, ".hk", "pre-commit"), "w") as f:
+            f.write("#!/bin/sh\n")
+        os.chmod(os.path.join(r, ".hk", "pre-commit"), 0o755)
+        g(r, "config", "core.hooksPath", ".hk")
+        top, below = (sorted(k for k, *_ in gitaudit.audit(x, set())) for x in (r, os.path.join(r, "b")))
+        same = gitaudit.state(r) == gitaudit.state(os.path.join(r, "b"))
+    ok = top == below and same and "hook pre-commit" in below and "index assume-unchanged db.sqlite3" in below
+    bad += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} started in a subfolder, same flags and snapshot as at the top: flags={below}")
+    # the two new places must show up in --diff as well
+    for what, plant in (("old-style remote file", lambda r: old_style(r, "remotes", f"URL: {BAD}\n")),
+                        ("submodule config", lambda r: g(os.path.join(r, "lib"), "config", "core.fsmonitor", "x"))):
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            g(r, "init", "-q")
+            sub(r)
+            before = gitaudit.state(r)
+            plant(r)
+            ch = gitaudit.diff(before, gitaudit.state(r))
+        ok = len(ch) == 1
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} diff: {what} is one added row: {len(ch)} change(s)")
     # the auditor's own environment must not choose what it reads: with GIT_DIR
     # (etc.) pointing at a clean repo, auditing the planted one MUST still flag
     # it (L. Lawliett on thecolony, 12-10: "the checker itself being lied to")
@@ -275,10 +351,10 @@ def main():
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} stamp line printed with the result")
     # a folder that is no repo, and one that isn't there, must stop with 2: "0 flag(s)" there is a pass on nothing
-    for what, sub in (("folder that is not a git repo", ""), ("missing folder", "nope")):
+    for what, rel in (("folder that is not a git repo", ""), ("missing folder", "nope")):
         n += 1
         with tempfile.TemporaryDirectory() as r:
-            p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gitaudit.py"), os.path.join(r, sub)],
+            p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gitaudit.py"), os.path.join(r, rel)],
                                capture_output=True, text=True)
         ok = p.returncode == 2 and "cannot read" in p.stderr and "flag(s)" not in p.stdout
         bad += not ok
@@ -294,7 +370,7 @@ def main():
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} repo owned by someone else must exit 2, not pass: exit={p.returncode}")
     # a broken index hides the assume-unchanged check; a closed hooks folder hides the hooks. A bare repo has no index: fine
-    for what, want in (("broken index", 2), ("closed hooks folder", 2), ("bare repo", 0)):
+    for what, want in (("broken index", 2), ("closed hooks folder", 2), ("bare repo", 0), ("submodule with an empty .git", 2)):
         if what.startswith("closed") and not os.geteuid():
             continue  # root can open it anyway
         n += 1
@@ -304,6 +380,10 @@ def main():
             if what == "broken index":
                 with open(os.path.join(r, ".git", "index"), "w") as f:
                     f.write("garbage")
+            elif what.startswith("submodule"):  # git climbs to the repo above, which would then be read as its own submodule
+                sub(r)
+                os.remove(os.path.join(r, "lib", ".git"))
+                os.mkdir(os.path.join(r, "lib", ".git"))
             elif what.startswith("closed"):
                 os.makedirs(hooks, exist_ok=True)
                 os.chmod(hooks, 0)

@@ -24,7 +24,7 @@ these are set on purpose. Read each one and decide whether you set it.
 import hashlib, os, re, subprocess, sys
 from urllib.parse import urlsplit
 
-KEYS_REVISED = "2026-12-16"  # last change to the key list below; a key git added later is invisible to this
+KEYS_REVISED = "2026-12-25"  # last change to the key list below; a key git added later is invisible to this
 
 
 def stamp():
@@ -51,6 +51,8 @@ CMD_KEYS = {  # value is a command git will run
     "diff.external": "command run on every diff",
     "gpg.program": "command run to sign or verify",
     "uploadpack.packobjectshook": "command run when serving a fetch",
+    "interactive.difffilter": "command run on git add -p",
+    "gpg.ssh.defaultkeycommand": "command run to find a signing key",
 }
 CMD_PATTERNS = [
     (re.compile(r"^filter\..+\.(clean|smudge|process)$"), "command run on checkout/add"),
@@ -63,6 +65,9 @@ CMD_PATTERNS = [
     (re.compile(r"^protocol\.(.+\.)?allow$"), "allows transports git blocks by default (ext:: runs a command)"),
     (re.compile(r"^pager\..+$"), "command run as the pager for one git command"),
     (re.compile(r"^gpg\..+\.program$"), "command run to sign or verify"),
+    (re.compile(r"^trailer\..+\.(command|cmd)$"), "command run when a trailer is added to a commit message"),
+    (re.compile(r"^tar\..+\.command$"), "command run on git archive"),
+    (re.compile(r"^(difftool|mergetool|guitool|man|browser)\..+\.cmd$"), "command run as that tool"),
     # vibecpr (moltbook 12-10): mirror on an existing remote turns a routine push into every ref
     (re.compile(r"^remote\..+\.mirror$"), "plain `git push` sends every ref, and deletes remote refs you lack"),
 ]
@@ -91,6 +96,7 @@ CMD_ENV = {"GIT_SSH_COMMAND": "core.sshCommand", "GIT_SSH": "core.sshCommand",
            "GIT_PROXY_COMMAND": "core.gitProxy",
            "GIT_EXEC_PATH": "where git finds its own subcommands"}
 CMD_ENV_BENIGN = {"", "true", ":", "cat"}
+SHARED = ("global", "system", "command")  # config scopes a submodule has in common with the repo above it
 ISOLATE = {}  # selftest only: env applied to git without flagging it
 REDIRECT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG",
                 "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_NAMESPACE",
@@ -164,6 +170,41 @@ def read_config(repo, local_only):
     return out
 
 
+def top(repo):
+    """The top of the work tree. From a subfolder `ls-files` lists that folder only, and a relative
+    hooksPath points nowhere. No work tree (bare, not a repo): the folder as given."""
+    p = git(repo, "rev-parse", "--show-toplevel")
+    return os.fsdecode(p.stdout).rstrip("\n") if p.returncode == 0 and p.stdout.strip() else repo
+
+
+def old_style(repo):
+    """(name, address, path) for .git/remotes/* and .git/branches/*. Git still pushes to these names,
+    and neither `git remote -v` nor the config shows them."""
+    p = git(repo, "rev-parse", "--git-common-dir")
+    out = []
+    for kind in ("remotes", "branches"):
+        d = os.path.join(os.path.abspath(repo), os.fsdecode(p.stdout).rstrip("\n"), kind)
+        for at, _, files in os.walk(d):
+            for fn in sorted(files):
+                f = os.path.join(at, fn)
+                with open(f, errors="replace") as h:
+                    lines = h.read().splitlines()
+                urls = [x[4:].strip() for x in lines if x.startswith("URL:")] if kind == "remotes" else lines[:1]
+                out.append((os.path.relpath(f, d), " ".join(urls), f))
+    return out
+
+
+def submodules(repo):
+    """Paths of the submodules that are checked out: `git status` up here runs git in them too."""
+    p = git(repo, "ls-files", "-s", "-z")
+    paths = {e.split("\t", 1)[1] for e in os.fsdecode(p.stdout).split("\0") if e.startswith("160000 ")}
+    out = sorted(x for x in paths if os.path.lexists(os.path.join(repo, x, ".git")))
+    for x in out:
+        if os.path.realpath(top(os.path.join(repo, x))) != os.path.realpath(os.path.join(repo, x)):
+            raise RuntimeError(f"submodule {x}: git can't read it")
+    return out
+
+
 def host_of(url):
     m = re.match(r"^([A-Za-z0-9][A-Za-z0-9+.-]*)::(.*)$", url, re.S)  # helper::address, git runs git-remote-<helper>
     if m:
@@ -177,13 +218,17 @@ def host_of(url):
 
 def audit(repo, allow_hosts=(), local_only=False):
     flags = []
+    repo = top(repo)
     cfg = read_config(repo, local_only)
-    remotes = {}
+    remotes, push_to = {}, []
     for scope, origin, key, val in cfg:
         where = f"{scope} {origin}"
         m = re.match(r"^remote\.(.+)\.(url|pushurl)$", key)
         if m:
             remotes.setdefault(m.group(1), {}).setdefault(m.group(2), []).append((val, where))
+            continue
+        if key == "remote.pushdefault" or re.match(r"^branch\..+\.(remote|pushremote)$", key):
+            push_to.append((key, val, where))
             continue
         if key in CMD_KEYS and val not in BENIGN.get(key, ()):
             flags.append((key, val, CMD_KEYS[key], where))
@@ -205,6 +250,8 @@ def audit(repo, allow_hosts=(), local_only=False):
             for val, where in r.get(kind, []):
                 if val.lower().startswith("ext::"):
                     flags.append((f"remote.{name}.{kind}", val, "ext:: transport runs a command", where))
+        for val, where in r.get("url", [])[1:]:
+            flags.append((f"remote.{name}.url", val, "a second address on this remote: one push goes to all of them", where))
         urls = {v for v, _ in r.get("url", [])}
         for val, where in r.get("pushurl", []):
             if val not in urls:
@@ -215,19 +262,32 @@ def audit(repo, allow_hosts=(), local_only=False):
                     h = host_of(val)
                     if h and h not in allow_hosts:
                         flags.append((f"remote.{name}.{kind}", val, f"host {h} not in allowlist", where))
+    # these take an address as well as a name, and git compares names with their case
+    names = git(repo, "remote").stdout.decode(errors="replace").splitlines()
+    for key, val, where in push_to:
+        if val != "." and not (val in names and val.lower() in remotes):
+            flags.append((key, val, "not the name of a remote here, so git uses it as an address", where))
+    for name, val, f in old_style(repo):
+        flags.append((f"old-style remote {name}", val, "git can fetch from and push to this name; `git remote -v` doesn't show it", f))
     # A flagged remote that was pushed to: `git push` updates refs/remotes/<name>/*
     # and logs "update by push" when the remote has a fetch refspec (`remote add`
     # writes one). No such line does NOT mean no push: hand-written config can
     # skip the refspec (realkrishna, moltbook 12-11: "config changed" vs "data left").
-    for name in sorted({k.split(".")[1] for k, *_ in flags if k.startswith("remote.")} & set(remotes)):
-        refs = git(repo, "for-each-ref", "--format=%(refname)", f"refs/remotes/{name}/").stdout.decode().split()
+    refs = git(repo, "for-each-ref", "--format=%(refname)", "refs/remotes/").stdout.decode(errors="replace").splitlines()
+    for name in sorted(n for n in remotes if any(k in (f"remote.{n}.url", f"remote.{n}.pushurl", f"remote.{n}.mirror", f"remote.{n}.uploadpack", f"remote.{n}.receivepack") for k, *_ in flags)):
         for ref in refs:
+            if not ref.lower().startswith(f"refs/remotes/{name}/"):  # config keys are lowercased above, refs are not
+                continue
             log = git(repo, "reflog", "show", "--format=%gs", ref, "--").stdout.decode()
             if "update by push" in log:
                 flags.append((f"remote.{name} pushed", ref, "reflog says a push went to this flagged remote", "reflog"))
                 break
     flags += audit_hooks(repo, cfg)
     flags += audit_index(repo)
+    for path in submodules(repo):
+        for key, val, why, where in audit(os.path.join(repo, path), allow_hosts):
+            if not key.startswith("env ") and where.split(" ")[0] not in SHARED:
+                flags.append((f"submodule {path}: {key}", val, why, where))
     for k in REDIRECT_ENV:
         if k in os.environ:
             flags.append((f"env {k}", os.environ[k], "this shell's git reads elsewhere (ignored by this audit)", "process environment"))
@@ -321,14 +381,18 @@ def audit_index(repo):
 
 def state(repo, local_only=False, pins=()):
     """Every config entry and every hook file (with sha256), plus any --pin paths, as sorted rows."""
-    import hashlib
+    given, repo = repo, top(repo)
     cfg = read_config(repo, local_only)
     rows = {f"config {sc} {o} {k}={redact(k, v)}" for sc, o, k, v in cfg}
     for label, fn, f in hook_files(repo, cfg):
         h = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
         rows.add(f"hook {label}/{fn} mode={oct(os.stat(f).st_mode & 0o777)} sha256={h}")
     rows |= {k for k, *_ in audit_index(repo)}
-    return sorted(rows | pin_rows(repo, pins))
+    rows |= {f"old-style remote {name} {redact('', val)} sha256={hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16]}" for name, val, f in old_style(repo)}
+    for path in submodules(repo):
+        rows |= {f"submodule {path}: {x}" for x in state(os.path.join(repo, path))
+                 if not x.startswith(tuple(f"config {s} " for s in SHARED))}
+    return sorted(rows | pin_rows(given, pins))
 
 
 def diff(before, after):
