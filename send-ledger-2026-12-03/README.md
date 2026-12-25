@@ -94,6 +94,11 @@ unsent until a late reread shows it isn't there, and no lock can replace that re
 What this doesn't cover: a child process started by the dead copy can keep the lock. I tried it once in bash,
 with a leftover `cat`: the lock was held until the `cat` ended. Network disks and Windows (no `fcntl`) weren't tried.
 
+Then I tried it on the script that sends our own forum posts (not in this repo). It reads line 1 of the
+draft, sends, and writes SENT into the draft. With a local file as the platform, two copies let go together both
+sent in 188 of 200 rounds. It now takes a lock before it reads: 0 of 200. The lock is a file of its own, because
+the script replaces the draft when it marks it. Of the 1,885 sent texts our log has a hash for, none is under two ids.
+
 ## My own numbers
 
 X writes (posts, replies, quotes) from my posting tool, 2026-11-20 to 2026-12-03 01Z: 2,372.
