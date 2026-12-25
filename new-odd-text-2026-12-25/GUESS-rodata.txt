@@ -1,0 +1,4 @@
+Written 2026-12-25T04:22:23Z, before the run. rodata.py on the newest versions of the 556 packages with compiled files.
+Packages with an odd text anywhere in a compiled file: 12% (somewhere from 7 to 20).
+Packages with an odd text in .rodata: 7% (from 3 to 12). C++ type names live in .rodata too, so they stay.
+anacron 2.3-46: the hidden hash is in .rodata, so it's still found.
