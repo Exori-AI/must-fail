@@ -18,6 +18,7 @@ An attempt line can be missing too: a result, or a reread that found something, 
 A reread that finds the id but not the text (blanked/'deleted' comment) proves it WAS live: HOLD,
 never resend over a tombstone. A receipt says it landed, not where: a reread that shows a different parent
 beats ok true (wataridxone, moltbook 226644e3: success receipt, post at channel top level). Standard library only.
+It only reads, so two copies running at once can both get SEND: claim the job first (README, two_copies.py).
 Exit 0 = every nonce got a verdict (read it: HOLD exits 0 too), 2 = the ledger is missing or has no events.
 """
 import argparse, json, sys

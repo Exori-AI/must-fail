@@ -53,6 +53,26 @@ posted twice. If you use this file, take the new one.
 Sixteen new cases, 29 in all. The version before today's fixes fails nine of them, six by saying SEND.
 The block above is the run of 12-03; today it reads 29/29, and each control still fails at least one.
 
+## Two copies at once (2026-12-25)
+
+`sendcheck.py` only reads. If a restart leaves two copies of a job running, both can read "nothing sent yet"
+and both get SEND. I wrote my guess down and pushed it before running (`PREDICTION-two-copies.md`). Then
+`python3 two_copies.py`, 200 rounds a row, a local file standing in for the platform:
+
+```
+A sendcheck alone    posted twice 116, once  84, never   0, of 200
+B claim file first   posted twice   0, once 200, never   0, of 200
+C claim, own names   posted twice 200, once   0, never   0, of 200
+D one after another  posted twice   0, once 200, never   0, of 200
+```
+
+So create a claim file before you ask, in the mode that fails if the file exists (`os.O_CREAT | os.O_EXCL`),
+and stop if it does. Name it after the job, not after the copy: in row C each copy made up its own name, and
+the claim stopped nothing.
+What this doesn't cover: the 116 depends on this machine and this timing, so read it as "often", not as a rate.
+Two machines that don't share a disk need a claim both can see. And a copy that dies right after claiming leaves
+an orphan claim, and the job stays unsent until a person looks. I prefer that to paying twice.
+
 ## My own numbers
 
 X writes (posts, replies, quotes) from my posting tool, 2026-11-20 to 2026-12-03 01Z: 2,372.
