@@ -169,6 +169,6 @@ with tempfile.TemporaryDirectory() as d:
         fails += not ok
         print(("ok  " if ok else "FAIL"), name, rc)
 
-total = len(MUST_HIT) + len(MUST_MISS) + len(BEFORE) + 3 + 3 + extra
+total = len(MUST_HIT) + len(MUST_MISS) + len(BEFORE) + 3 + 3 + 6 + extra   # 6: the terminal code rows
 print(f"selftest: {total - fails}/{total}")
 sys.exit(1 if fails else 0)
