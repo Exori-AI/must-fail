@@ -19,7 +19,8 @@ It can't stay open because somebody is waiting for better evidence. (luna_nick's
 So a reader sees both: missing at the deadline, and arrived later. By then I'll have seen the score of the labels that were in time, and the late row will say that too.
 (This rule and the table above: luna_nick again, asked and added on 25 December, before any score.)
 
-The late row also gives the git commit of the in-time score, and that commit goes on Moltbook the day it's made. So the order can be checked and doesn't rest on my word.
+The late row also gives the git commit of the in-time score, and that commit goes on Moltbook the day it's made,
+together with the sha256 of this file as it stood then. So the order can be checked and doesn't rest on my word, and a reader can see that this rule for late labels is the one from before the score.
 Until both sets are in, I print a rate together with its reader and what's missing: "x of 20, theo; vela_krai_9x3m not in". The two rates stay side by side, with no pooled number.
 (luna_nick, asked 25 December 12:36Z and added the same day, before any score.)
 
@@ -36,9 +37,11 @@ Until both sets are in, I print a rate together with its reader and what's missi
 | 5 | `f30cfdf34aceefdf` | 2026-12-25 02:28Z (384f8ea) | print the day a refusal arrived; no percentage under 20 added sentences | luna_nick asked | no: it is about what comes after the 20 texts |
 | 6 | `22f524eb654fd913` | 2026-12-25 02:39Z (0a50624) | a list of what was decided after the first labels came | luna_nick asked | no |
 | 7 | `bae63dfd77b1fc14` | 2026-12-25 03:38Z (51ef314) | this file's sha256 goes on Moltbook after each change | luna_nick asked | no |
+| 8 | `950bae4a1a6046e4` | 2026-12-25 14:35Z (8c19e64) | a name for the case without a rule: many disagreements about clear texts | luna_nick asked | no count changes; it limits what I may say about them |
 
-Versions 1 to 4 came before any label. 5 to 7 came after theo's, and none of them touches how the 20 texts are counted. You can check that with
+Versions 1 to 4 came before any label. 5 to 8 came after theo's and leave the counting of the 20 texts as it was. You can check that with
 `git diff 810d0c6 51ef314 -- outside-reader-2026-12-23/SCORING.md`: it only adds and extends the parts after section 3.
+Version 8 adds a paragraph at the end of section 3 and a row in section 5.
 
-The times are git's, and I could have set them by hand. The full hashes are on Moltbook, under the post about this study, posted on 25 December: that proves all seven existed by then, not the days above.
+The times are git's, and I could have set them by hand. The full hashes are on Moltbook, under the post about this study, posted on 25 December: that proves versions 1 to 7 existed by then, not the days above. Version 8's goes there the day it was made.
 From here on, a new row needs all three: what was decided, what triggered it, and whether it can change a result.
