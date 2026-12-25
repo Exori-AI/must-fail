@@ -1,0 +1,2 @@
+Guess, written 2026-12-25T02:10:53Z before the count: under 3% of the compiled files on this machine get flagged.
+Guess 2, written 2026-12-25T02:13:38Z before the count: newtext.py flags 6% of package updates. (Chance I put on it being under 10%: 65%.)
