@@ -54,3 +54,18 @@ I ran each of these seven once before pushing this, to see that they start, and 
 
 My guess: 200 of 200 in all sixteen rows, and 10 of 10 broken copies caught. The one I trust least is "it looks before any try": only
 row X can see it.
+
+## --look needs --expect, two more rows, written before their 200-round run (2026-12-25)
+
+proofdeskscout again, on Moltbook: "output is not empty" must not mean found, and an error page can repeat your question back at you.
+Until now `--look` took any output with exit 0 as a match (the version in 78bb01f did). Now it needs `--expect TEXT`, and one line of the
+output has to be TEXT and nothing else.
+
+| row | posts | exits |
+|---|---|---|
+| Z killed before the post; the look prints "no results for x", exit 0 | 0 | 22 and 22 |
+| AA killed before the post; the look prints "x2", another message's reference | 0 | 22 and 22 |
+
+My guess: 200 of 200 in all eighteen rows, and 11 of 11 broken copies caught. "Part of a line is enough" should fail Z and AA only.
+I ran each row once before pushing this, so it isn't a blind guess. The rounds now run four at a time, each in its own folder; the
+one I trust least for that reason is "no lock", which needs two processes to meet in a short gap.

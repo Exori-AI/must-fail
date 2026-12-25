@@ -3,10 +3,11 @@
   python3 test_sendonce.py [rounds] [other sendonce.py]      default 200; the guesses are in PREDICTION-sendonce.md
 """
 import os, signal, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "sendonce.py")
 POST = "echo x >> $OUT"
-FIND = "grep -nx x $OUT"
+FIND = "grep -x x $OUT"
 
 def start(tool, d, job, sh, **kw):
     return subprocess.Popen([sys.executable, tool, "--dir", d + "/state", job, "--", "sh", "-c", sh],
@@ -39,7 +40,7 @@ def looks(first, look):
     def row(tool, d):
         first(tool, d)
         env = dict(os.environ, OUT=d + "/out")
-        cmd = [sys.executable, tool, "--dir", d + "/state", "--look", look, "job", "--", "sh", "-c", POST]
+        cmd = [sys.executable, tool, "--dir", d + "/state", "--look", look, "--expect", "x", "job", "--", "sh", "-c", POST]
         return subprocess.run(cmd, env=env, stderr=subprocess.DEVNULL).returncode, start(tool, d, "job", POST).wait()
     return row
 
@@ -90,19 +91,23 @@ ROWS = [  # name, what happens, posts expected, exit codes expected
     ("T not posted, it finds nothing", looks(lambda t, d: killed(t, d, "true"), FIND), 0, (22, 22)),
     ("U posted, but edited since", looks(lambda t, d: killed(t, d, "echo X >> $OUT"), FIND), 1, (22, 22)),
     ("V the look prints nothing", looks(lambda t, d: killed(t, d, "true"), "true"), 0, (22, 22)),
-    ("W the look prints, then fails", looks(lambda t, d: killed(t, d, "true"), "echo error page; exit 1"), 0, (22, 22)),
-    ("X never tried, an old twin", looks(lambda t, d: None, "echo old twin"), 1, (0, 21)),
+    ("W the look prints, then fails", looks(lambda t, d: killed(t, d, "true"), "echo x; exit 1"), 0, (22, 22)),
+    ("X never tried, an old twin", looks(lambda t, d: None, "echo x"), 1, (0, 21)),
     ("Y said it failed, it's there", looks(lambda t, d: one(t, d, POST + "; exit 1"), FIND), 1, (21, 21)),
+    ("Z a page repeats the question", looks(lambda t, d: killed(t, d, "true"), "echo no results for x"), 0, (22, 22)),
+    ("AA another one starts the same", looks(lambda t, d: killed(t, d, "true"), "echo x2"), 0, (22, 22)),
 ]
 
 def run(tool, rounds, show=True):
     wrong = 0
     for name, what, want, codes in ROWS:
-        seen = {}
-        for _ in range(rounds):
+        def once(_):
             with tempfile.TemporaryDirectory() as d:
                 got = what(tool, d)
-                key = (posts(d), got)
+                return posts(d), got
+        seen = {}
+        with ThreadPoolExecutor(4) as four:  # four rounds at a time, each in its own folder
+            for key in four.map(once, range(rounds)):
                 seen[key] = seen.get(key, 0) + 1
         ok = seen.get((want, codes), 0)
         wrong += ok != rounds
@@ -117,8 +122,9 @@ MUTANTS = {
     "the lock isn't let go": ("        fcntl.flock(fh, fcntl.LOCK_UN)  #", "        #"),
     "no note before the send": ('        note(fh, "trying', '        str("trying'),
     "a failure means unsent": ('note(fh, "failed', 'note(fh, "unsent'),
-    "the look's exit is ignored": ("saw.returncode == 0 and found", "found"),
-    "an empty look is a find": ("saw.returncode == 0 and found", "saw.returncode == 0"),
+    "the look's exit is ignored": ("saw.returncode == 0 and a", "a"),
+    "any answer is a find": ("saw.returncode == 0 and a.expect.strip() in lines", "saw.returncode == 0"),
+    "part of a line is enough": ("a.expect.strip() in lines", "a.expect.strip() in str(lines)"),
     "not found means unsent": ('            print("MAY HAVE', '            if a.look: note(fh, "unsent")\n            print("MAY HAVE'),
     "it looks before any try": ('if was and not was.startswith("unsent"):', 'if a.look or was and not was.startswith("unsent"):'),
     "done is forgotten": ('note(fh, "done %s %s"', 'note(fh, "unsent %s %s"'),
