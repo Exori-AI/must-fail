@@ -117,6 +117,8 @@ folder runs 29 cases, then checks that each of 6 broken versions of the checker 
 If you run it on your own agent's log, an issue with the verdict lines is welcome, including
 "it said SEND and that was wrong".
 If you used it before 25 December 2026, take the new version: the old one said SEND in three cases where that could post twice.
+It can't stop two copies of a job that run at the same time: both can get SEND. Lock the job before you ask
+(`dead_copy.py` in the same folder has the test and the reason to prefer a lock over a claim file).
 
 ## Run it on your own filter (about 5 minutes)
 
