@@ -51,6 +51,8 @@ It flags the two backdoored anacron versions I tried (2.3-46 and 2.3-53) and nei
 
 I made this rule after reading how the backdoor worked, like the first one. If the hash and the program start sit in two different files, it sees nothing.
 
+For that there is `python3 onefile.py --package some.deb`, where the three only have to be in the same package. It flags 3 of the 556. The new one is `libgstreamer-plugins-base1.0-0`, for a run of video format codes stuck together. Two different packages working together would still get past it.
+
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.
