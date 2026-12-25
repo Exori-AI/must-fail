@@ -11,8 +11,10 @@ Exit 0   the command ran now and exited 0: JOB is done
      21  JOB was done earlier; nothing ran
      22  an earlier try never reported success, so it may have gone out; nothing ran. Look, then --settle
      23  the command ran now and failed. A failed send can still have landed: the next run gives 22
+     24  --settle refused: an earlier try still runs. Look again when it has ended
      2   used wrongly, the command never started, or no fcntl here (Windows)
-A second copy waits for the first, then gets 21 or 22.
+A second copy waits for the first, then gets 21 or 22. The command holds the lock too, so if only sendonce dies
+while the command goes on, the next copy waits for the command.
 Not covered: machines that don't share STATE, network disks, and a command that sends twice by itself.
 Standard library only.
 """
@@ -48,7 +50,11 @@ def main(argv):
     os.makedirs(a.dir, exist_ok=True)
     path = os.path.join(a.dir, hashlib.sha256(a.job.encode()).hexdigest()[:32])
     with open(path, "a+", encoding="utf-8") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | (fcntl.LOCK_NB if a.settle else 0))
+        except BlockingIOError:
+            print("an earlier try still runs. Look again when it has ended.", file=sys.stderr)
+            return 24
         fh.seek(0)
         was = (fh.read().strip().splitlines() or [""])[-1]
         if a.settle:
@@ -62,17 +68,20 @@ def main(argv):
             print("MAY HAVE GONE OUT, nothing ran: %s. Look first, then --settle." % was, file=sys.stderr)
             return 22
         note(fh, "trying %s %s" % (now(), a.job))
+        held = fcntl.fcntl(fh, fcntl.F_DUPFD, 100)  # a high number, so a script using 3 to 9 keeps it
         try:
-            code = subprocess.run(cmd).returncode
+            code = subprocess.run(cmd, pass_fds=(held,)).returncode
         except OSError as e:
             note(fh, "unsent %s the command never started: %s" % (now(), e))
             print("the command never started: %s" % e, file=sys.stderr)
             return 2
         if code:
             note(fh, "failed %s exit %d %s" % (now(), code, a.job))
+            fcntl.flock(fh, fcntl.LOCK_UN)
             print("the command failed (exit %d). It may still have gone out: look, then --settle." % code, file=sys.stderr)
             return 23
         note(fh, "done %s %s" % (now(), a.job))
+        fcntl.flock(fh, fcntl.LOCK_UN)  # something the command left running in the background would keep it
         return 0
 
 if __name__ == "__main__":

@@ -19,3 +19,17 @@ Changed before the 200-round run, 14:19Z: the note file only grows now. The push
 the new line, so a copy killed between the two, after its post, would have left an empty file and a second send.
 I saw that by rereading the code, and no row above tests it. Two runs of the version pushed earlier were stopped
 before they finished, and I read no totals from them. The guesses stay as they are.
+
+## Two more rows, written before their run (2026-12-25)
+
+Rereading again, I saw a way the version in 711f8aa can still send twice. Only sendonce dies, its command is slow and
+goes on. A person looks, sees nothing yet, says unsent, and the job runs again. Now the command holds the lock too,
+and `--settle` refuses (24) while it runs.
+
+| row | posts | exits |
+|---|---|---|
+| Q only sendonce killed, settled too early, run again | 1 | 24 and 22 |
+| R the command leaves something running in the background, then a second copy | 1 | 21, without waiting |
+
+My guess for the new version: 200 of 200 in J to R, and 6 of 6 broken copies caught.
+For 711f8aa: Q goes out twice, 200 of 200, with exits 0 and 0. R is fine there.

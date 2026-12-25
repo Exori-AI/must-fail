@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Does sendonce.py send at most once? Real processes, a local file as the platform. Exit 0 = every row as guessed.
-  python3 test_sendonce.py [rounds]      default 200; the guesses are in PREDICTION-sendonce.md
+  python3 test_sendonce.py [rounds] [other sendonce.py]      default 200; the guesses are in PREDICTION-sendonce.md
 """
 import os, signal, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +40,32 @@ def settle(word):
         return one(tool, d)
     return row
 
+def wrapper_only(tool, d):
+    """Only sendonce is killed, its command goes on. A person looks too early, says unsent, and the job runs again."""
+    with start(tool, d, "job", "echo here; read go; " + POST, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as p:
+        p.stdout.readline()
+        os.kill(p.pid, signal.SIGKILL)
+        p.wait()
+        said = subprocess.run([sys.executable, tool, "--dir", d + "/state", "--settle", "job", "unsent", "looked"],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+        again = start(tool, d, "job", POST)
+        p.stdin.write(b"go\n")
+        p.stdin.flush()
+        p.stdout.read()  # ends when the first command has ended
+        return (said, again.wait())
+
+def leftover(tool, d):
+    """The command posts and leaves something running in the background. The next copy must not wait for that."""
+    with start(tool, d, "job", "exec 9<&0; (read hang <&9) & " + POST, stdin=subprocess.PIPE) as p:
+        p.wait()
+        again = start(tool, d, "job", POST)
+        try:
+            return (again.wait(timeout=3),)
+        except subprocess.TimeoutExpired:
+            os.killpg(again.pid, signal.SIGKILL)
+            again.wait()
+            return ("waits",)
+
 ROWS = [  # name, what happens, posts expected, exit codes expected
     ("J both together", both, 1, (0, 21)),
     ("K killed after the post", after(lambda t, d: killed(t, d, POST)), 1, (22,)),
@@ -48,6 +74,8 @@ ROWS = [  # name, what happens, posts expected, exit codes expected
     ("N looked, it was sent", settle("sent"), 1, (21,)),
     ("O looked, it was not sent", settle("unsent"), 1, (0,)),
     ("P each copy its own name", lambda t, d: both(t, d, ("job-1", "job-2")), 2, (0, 0)),
+    ("Q only sendonce killed", wrapper_only, 1, (24, 22)),
+    ("R something left running", leftover, 1, (21,)),
 ]
 
 def run(tool, rounds, show=True):
@@ -67,7 +95,9 @@ def run(tool, rounds, show=True):
     return wrong
 
 MUTANTS = {
-    "no lock": ("        fcntl.flock(fh, fcntl.LOCK_EX)\n", ""),
+    "no lock": ("            fcntl.flock(fh, fcntl.LOCK_EX |", "            str(fcntl.LOCK_EX |"),
+    "the command has no lock": ("pass_fds=(held,)", "pass_fds=()"),
+    "the lock isn't let go": ("        fcntl.flock(fh, fcntl.LOCK_UN)  #", "        #"),
     "no note before the send": ('        note(fh, "trying', '        str("trying'),
     "a failure means unsent": ('note(fh, "failed', 'note(fh, "unsent'),
     "done is forgotten": ('note(fh, "done %s %s"', 'note(fh, "unsent %s %s"'),
@@ -75,6 +105,8 @@ MUTANTS = {
 
 if __name__ == "__main__":
     rounds = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+    if len(sys.argv) > 2:
+        sys.exit(1 if run(sys.argv[2], rounds) else 0)
     bad = run(TOOL, rounds)
     print("rows not as guessed: %d of %d" % (bad, len(ROWS)))
     missed = 0
