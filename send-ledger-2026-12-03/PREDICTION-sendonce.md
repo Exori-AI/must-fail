@@ -99,3 +99,9 @@ My guess: 200 of 200 in both rows, and the nineteen older rows stay as they were
 Of the three new ones, "a refusal isn't noted" should fail AC only, "an unwritable note stops it" AD only, and "the refusal goes in the job's file" AC and maybe
 more: a second retry then finds a line that isn't "done", so it gets 22 where it should get 21.
 I haven't run any of this yet.
+
+### What came out (2026-12-25)
+
+Rows AC and AD: 200 of 200 each, as guessed. The nineteen older rows: 20 of 20 each on this version, same results as before.
+Broken copies, 3 rounds a row: 16 of 16 caught. "A refusal isn't noted" failed AC only, "an unwritable note stops it" AD only, and
+"the refusal goes in the job's file" failed AC and AD. "No lock" failed one row this time (Q) and two in the run before; I haven't looked into why, and three rounds a row are few.

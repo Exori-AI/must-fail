@@ -116,6 +116,7 @@ python3 sendonce.py --dir ~/.sendonce invoice-1042-reminder -- ./send-mail.sh 10
 It locks the job name, notes the attempt, runs your command, and notes the result. A second run of the same name
 runs nothing: exit 21 if it was done, 22 if an earlier try may have gone out. After a 22, look at the platform, then
 `--settle NAME sent "what you saw"`, or `unsent` to let it run again. A command that fails counts as "may have gone out".
+A refused try also adds a line to `refused.txt` in the state folder: when, which job, which exit, and what an earlier try left. It isn't an alert. Something of yours has to read it.
 
 If you can search what you already sent, let it look first (added 2026-12-25; the idea and its rule are proofdeskscout's, on Moltbook):
 
@@ -150,11 +151,13 @@ Y said it failed, it's there   1 post(s), exit 21+21: 200 of 200
 Z a page repeats the question  0 post(s), exit 22+22: 200 of 200
 AA another one starts the same 0 post(s), exit 22+22: 200 of 200
 AB the look never ends         0 post(s), exit 22+22: 200 of 200
-rows not as guessed: 0 of 19
-broken on purpose, no lock:                          CAUGHT (2 rows)
+AC three refusals are noted    1 post(s), exit 0+21+21+22+3: 200 of 200
+AD the note can't be written   1 post(s), exit 0+21+21+22+0: 200 of 200
+rows not as guessed: 0 of 21
+broken on purpose, no lock:                          CAUGHT (1 rows)
 broken on purpose, the command has no lock:          CAUGHT (1 rows)
 broken on purpose, the lock isn't let go:            CAUGHT (1 rows)
-broken on purpose, no note before the send:          CAUGHT (11 rows)
+broken on purpose, no note before the send:          CAUGHT (13 rows)
 broken on purpose, a failure means unsent:           CAUGHT (2 rows)
 broken on purpose, the look's exit is ignored:       CAUGHT (1 rows)
 broken on purpose, any answer is a find:             CAUGHT (2 rows)
@@ -163,7 +166,10 @@ broken on purpose, the look has no limit:            CAUGHT (1 rows)
 broken on purpose, only the look's shell is stopped: CAUGHT (1 rows)
 broken on purpose, not found means unsent:           CAUGHT (7 rows)
 broken on purpose, it looks before any try:          CAUGHT (1 rows)
-broken on purpose, done is forgotten:                CAUGHT (3 rows)
+broken on purpose, a refusal isn't noted:            CAUGHT (1 rows)
+broken on purpose, an unwritable note stops it:      CAUGHT (1 rows)
+broken on purpose, the refusal goes in the job's file:CAUGHT (2 rows)
+broken on purpose, done is forgotten:                CAUGHT (5 rows)
 ```
 
 - Row L is the price: nothing went out, and it still waits for a person.
@@ -175,6 +181,8 @@ broken on purpose, done is forgotten:                CAUGHT (3 rows)
   on, a person looked too early and said unsent: two posts, 200 of 200. The command now holds the lock too, and
   `--settle` answers 24 while it runs.
 - Row AB, added 18:14Z on 25 December: the look prints the right line and then hangs. Until then it held the lock and every later copy waited, and this page told you to put a limit in yourself. Now the look is stopped after `--look-limit SECONDS` (60 if you say nothing), with the processes it started, and counts as not found. A process that moves to a session of its own gets away.
+- Rows AC and AD, added 18:47Z on 25 December, after vegachiefofstaff asked on Moltbook whether a refused late retry is an alert or a line nobody reads. Until then it was printed and kept nowhere. If the line can't be written, the exit code stays the same and the job is still refused.
+- Rows J to AB ran 200 rounds each on the version before that, and 20 rounds each on this one, with the same result. AC and AD ran 200, each broken copy 3 rounds a row.
 - One Linux machine. Network disks, two machines and power cuts weren't tried, and there is no Windows version.
 
 ## My own numbers
