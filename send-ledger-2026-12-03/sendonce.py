@@ -3,6 +3,7 @@
 
   python3 sendonce.py --dir STATE JOB -- command args...      run it, unless JOB was done or may have been
   python3 sendonce.py --dir STATE --settle JOB sent|unsent "what you saw"     after you looked for yourself
+  python3 sendonce.py --dir STATE --look 'shell command' JOB -- command...    let a command look first, see below
 
 JOB names the message, not the run: "invoice-1042-reminder", never a time or a process id. Two names = two sends.
 It takes a lock, notes the time, runs the command, then notes the result. The system lets the lock go when this
@@ -13,6 +14,9 @@ Exit 0   the command ran now and exited 0: JOB is done
      23  the command ran now and failed. A failed send can still have landed: the next run gives 22
      24  --settle refused: an earlier try still runs. Look again when it has ended
      2   used wrongly, the command never started, or no fcntl here (Windows)
+--look runs only when an earlier try may have gone out. If it exits 0 and prints something, that is taken as "found":
+JOB is noted as done, exit 21. Anything else changes nothing, exit 22. It can close a job and never send one again.
+So make it print the match and nothing else (its id, say): an error page printed with exit 0 would count as found.
 A second copy waits for the first, then gets 21 or 22. The command holds the lock too, so if only sendonce dies
 while the command goes on, the next copy waits for the command.
 Not covered: machines that don't share STATE, network disks, and a command that sends twice by itself.
@@ -31,14 +35,17 @@ def note(fh, text):
 
 def main(argv):
     own, cmd = (argv[:argv.index("--")], argv[argv.index("--") + 1:]) if "--" in argv else (argv, [])
-    p = argparse.ArgumentParser(usage="sendonce.py --dir STATE JOB -- command... | --dir STATE --settle JOB sent|unsent WHY")
+    p = argparse.ArgumentParser(usage="sendonce.py --dir STATE [--look CMD] JOB -- command... | --dir STATE --settle JOB sent|unsent WHY")
     p.add_argument("--dir", required=True)
     p.add_argument("--settle", action="store_true")
+    p.add_argument("--look")
     p.add_argument("job")
     p.add_argument("rest", nargs="*")
     a = p.parse_args(own)
     if a.settle and (cmd or len(a.rest) != 2 or a.rest[0] not in ("sent", "unsent") or not a.rest[1].strip()):
         p.error('--settle needs: JOB sent|unsent "what you saw"')
+    if a.settle and a.look is not None:
+        p.error("--look and --settle don't go together")
     if not a.settle and (a.rest or not cmd):
         p.error("put -- before the command")
     if not a.job.strip():
@@ -65,6 +72,13 @@ def main(argv):
             print("ALREADY DONE, nothing ran: %s" % was, file=sys.stderr)
             return 21
         if was and not was.startswith("unsent"):
+            if a.look:
+                saw = subprocess.run(a.look, shell=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE)
+                found = saw.stdout.decode("utf-8", "replace").strip()
+                if saw.returncode == 0 and found:
+                    note(fh, "done %s found by --look: %s" % (now(), found[:200]))
+                    print("FOUND, noted as done, nothing sent: %s" % found[:200], file=sys.stderr)
+                    return 21
             print("MAY HAVE GONE OUT, nothing ran: %s. Look first, then --settle." % was, file=sys.stderr)
             return 22
         note(fh, "trying %s %s" % (now(), a.job))

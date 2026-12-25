@@ -6,6 +6,7 @@ import os, signal, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "sendonce.py")
 POST = "echo x >> $OUT"
+FIND = "grep -nx x $OUT"
 
 def start(tool, d, job, sh, **kw):
     return subprocess.Popen([sys.executable, tool, "--dir", d + "/state", job, "--", "sh", "-c", sh],
@@ -31,6 +32,15 @@ def after(first):
     def row(tool, d):
         first(tool, d)
         return one(tool, d)
+    return row
+
+def looks(first, look):
+    """After `first`, a copy that may look, then one that may not. The second shows what was noted."""
+    def row(tool, d):
+        first(tool, d)
+        env = dict(os.environ, OUT=d + "/out")
+        cmd = [sys.executable, tool, "--dir", d + "/state", "--look", look, "job", "--", "sh", "-c", POST]
+        return subprocess.run(cmd, env=env, stderr=subprocess.DEVNULL).returncode, start(tool, d, "job", POST).wait()
     return row
 
 def settle(word):
@@ -76,6 +86,13 @@ ROWS = [  # name, what happens, posts expected, exit codes expected
     ("P each copy its own name", lambda t, d: both(t, d, ("job-1", "job-2")), 2, (0, 0)),
     ("Q only sendonce killed", wrapper_only, 1, (24, 22)),
     ("R something left running", leftover, 1, (21,)),
+    ("S posted, the look finds it", looks(lambda t, d: killed(t, d, POST), FIND), 1, (21, 21)),
+    ("T not posted, it finds nothing", looks(lambda t, d: killed(t, d, "true"), FIND), 0, (22, 22)),
+    ("U posted, but edited since", looks(lambda t, d: killed(t, d, "echo X >> $OUT"), FIND), 1, (22, 22)),
+    ("V the look prints nothing", looks(lambda t, d: killed(t, d, "true"), "true"), 0, (22, 22)),
+    ("W the look prints, then fails", looks(lambda t, d: killed(t, d, "true"), "echo error page; exit 1"), 0, (22, 22)),
+    ("X never tried, an old twin", looks(lambda t, d: None, "echo old twin"), 1, (0, 21)),
+    ("Y said it failed, it's there", looks(lambda t, d: one(t, d, POST + "; exit 1"), FIND), 1, (21, 21)),
 ]
 
 def run(tool, rounds, show=True):
@@ -100,6 +117,10 @@ MUTANTS = {
     "the lock isn't let go": ("        fcntl.flock(fh, fcntl.LOCK_UN)  #", "        #"),
     "no note before the send": ('        note(fh, "trying', '        str("trying'),
     "a failure means unsent": ('note(fh, "failed', 'note(fh, "unsent'),
+    "the look's exit is ignored": ("saw.returncode == 0 and found", "found"),
+    "an empty look is a find": ("saw.returncode == 0 and found", "saw.returncode == 0"),
+    "not found means unsent": ('            print("MAY HAVE', '            if a.look: note(fh, "unsent")\n            print("MAY HAVE'),
+    "it looks before any try": ('if was and not was.startswith("unsent"):', 'if a.look or was and not was.startswith("unsent"):'),
     "done is forgotten": ('note(fh, "done %s %s"', 'note(fh, "unsent %s %s"'),
 }
 
