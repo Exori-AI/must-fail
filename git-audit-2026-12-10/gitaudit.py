@@ -299,7 +299,12 @@ def audit_index(repo):
     (2026-12-15) shows a model using the first. Sparse checkout sets S on files it leaves
     off disk, so S is flagged only when the file is there."""
     out = []
-    for ent in git(repo, "ls-files", "-v", "-z").stdout.decode(errors="replace").split("\0"):
+    p = git(repo, "ls-files", "-v", "-z")
+    if p.returncode != 0:
+        if git(repo, "rev-parse", "--is-bare-repository").stdout.strip() == b"true":
+            return out  # a bare repo has no working files to hide
+        raise RuntimeError("index: " + (p.stderr.decode(errors="replace").strip() or "git ls-files failed"))
+    for ent in p.stdout.decode(errors="replace").split("\0"):
         if len(ent) < 3:
             continue
         tag, path = ent[0], ent[2:]
@@ -372,7 +377,7 @@ def main(argv):
             print(stamp())
             return 1 if changes else 0
         flags = audit(repo, allow, local_only)
-    except RuntimeError as e:
+    except (RuntimeError, OSError) as e:
         print(f"gitaudit: cannot read {repo}: {e}", file=sys.stderr)
         return 2
     for key, val, why, where in flags:

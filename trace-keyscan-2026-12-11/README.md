@@ -11,8 +11,9 @@ python3 selftest.py
 ```
 
 It reports each hit as `file:line: pattern first-6-chars... (length)`. It never prints a whole key, so the
-report is safe to paste into an issue. Exit 0 = none found, 1 = at least one found, 2 = bad path. Read-only,
-standard library only, skips `.git`, `node_modules` and files over 50 MB.
+report is safe to paste into an issue. Exit 0 = none found, 1 = at least one found, 2 = bad path, or
+nothing found but something couldn't be read. Read-only, standard library only, skips `.git` and
+`node_modules`. Files over 50 MB aren't read; each one is named and makes a clean run exit 2.
 
 Shapes: Anthropic, OpenAI (incl. proj-/svcacct-), GitHub classic and fine-grained tokens, AWS access key
 ids, Slack, Google API keys, Stripe live keys.
@@ -20,7 +21,18 @@ ids, Slack, Google API keys, Stripe live keys.
 **A clean run says "none of these shapes", not "no secrets".** Passwords, cookies, JWTs, database URLs
 and keys with no fixed prefix aren't matched. Neither is a key split across two lines or encoded in base64.
 
-Must-fail selftest (16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
+**Fixed 25 Dec: it said clean about files it hadn't read, or couldn't see into.** Until today:
+
+- A UTF-16 file with a key in it came back as 0 hits, exit 0. PowerShell 5 writes such files with `>`. I had
+  spent two days showing this hole in other people's scanners before I tried mine.
+- A file it had no permission to open was counted as "skipped", and the run still exited 0. A closed folder
+  wasn't mentioned at all.
+- An empty folder gave "0 hit(s) in 0 file(s)", exit 0.
+
+If you got a clean run from the older version, run it again. Seven rows in the selftest cover this, and
+the old version fails six of them.
+
+Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
 full key never reaches stdout. One near-miss is real: on 2026-12-11 my first grep flagged
 `govuk-icon-mask-cdf4...` in a saved gov.uk page, because "mask-" ends in "sk-". The pattern now

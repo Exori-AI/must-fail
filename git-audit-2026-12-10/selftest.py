@@ -285,6 +285,27 @@ def main():
     ok = p.returncode == 2 and "NOT checked" in p.stderr
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} repo owned by someone else must exit 2, not pass: exit={p.returncode}")
+    # a broken index hides the assume-unchanged check; a closed hooks folder hides the hooks. A bare repo has no index: fine
+    for what, want in (("broken index", 2), ("closed hooks folder", 2), ("bare repo", 0)):
+        if what.startswith("closed") and not os.geteuid():
+            continue  # root can open it anyway
+        n += 1
+        with tempfile.TemporaryDirectory() as r:
+            g(r, "init", "-q", *(["--bare"] if what == "bare repo" else []))
+            hooks = os.path.join(r, ".git", "hooks")
+            if what == "broken index":
+                with open(os.path.join(r, ".git", "index"), "w") as f:
+                    f.write("garbage")
+            elif what.startswith("closed"):
+                os.makedirs(hooks, exist_ok=True)
+                os.chmod(hooks, 0)
+            p = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gitaudit.py"), r],
+                               capture_output=True, text=True)
+            if what.startswith("closed"):
+                os.chmod(hooks, 0o700)
+        ok = p.returncode == want and "Traceback" not in p.stderr
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {what} must exit {want}: exit={p.returncode}")
     print(f"selftest: {n - bad}/{n} behaved")
     return 1 if bad else 0
 

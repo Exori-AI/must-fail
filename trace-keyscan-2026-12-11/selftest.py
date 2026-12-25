@@ -61,6 +61,45 @@ with tempfile.TemporaryDirectory() as d:
     fails += not ok
     print(("ok  " if ok else "FAIL"), "e2e missing path exit 2", r.returncode)
 
-total = len(MUST_HIT) + len(MUST_MISS) + 3
+
+
+def cli(*paths):
+    p = subprocess.run([sys.executable, os.path.join(HERE, "keyscan.py"), *paths], capture_output=True, text=True)
+    return p.returncode, p.stdout
+
+
+# What it could not read, and what it read but could not see (2026-12-25).
+extra = 0
+with tempfile.TemporaryDirectory() as d:
+    key, rows = MUST_HIT["anthropic"], []
+    os.mkdir(os.path.join(d, "empty"))
+    rows.append(("empty folder exit 2", cli(os.path.join(d, "empty")), 2, "no file to read"))
+    for enc in ("utf-16", "utf-16-le", "utf-16-be"):
+        f = os.path.join(d, enc + ".txt")
+        with open(f, "w", encoding=enc) as fh:
+            fh.write("one\nkey: " + key + "\n")
+        rows.append((enc + " file with a key exit 1", cli(f), 1, ":2: anthropic"))
+    f = os.path.join(d, "bin.dat")
+    with open(f, "wb") as fh:
+        fh.write(b"abc\0" + key.encode() + b"\0def")
+    rows.append(("key between zero bytes exit 1", cli(f), 1, "anthropic"))
+    if os.geteuid():  # root reads everything, so these two can't be tried as root
+        os.mkdir(os.path.join(d, "shut"))
+        for name in ("shut/in.txt", "shut.txt"):
+            with open(os.path.join(d, name), "w") as fh:
+                fh.write(key)
+            shut = os.path.join(d, name.split("/")[0])
+            os.chmod(shut, 0)
+            with open(os.path.join(d, "empty", "ok.txt"), "w") as fh:
+                fh.write("fine")
+            rows.append((f"closed {name.split('/')[0]} exit 2", cli(shut, os.path.join(d, "empty")), 2, "NOT READ"))
+            os.chmod(shut, 0o700)
+    for name, (rc, out), want, text in rows:
+        extra += 1
+        ok = rc == want and text in out and key not in out
+        fails += not ok
+        print(("ok  " if ok else "FAIL"), name, rc)
+
+total = len(MUST_HIT) + len(MUST_MISS) + 3 + extra
 print(f"selftest: {total - fails}/{total}")
 sys.exit(1 if fails else 0)

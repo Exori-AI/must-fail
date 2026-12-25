@@ -8,7 +8,7 @@ stranger's instructions. Standard library only, changes nothing.
     python3 gitaudit.py /path/to/repo --snapshot before.json      # before an agent session
     python3 gitaudit.py /path/to/repo --diff before.json          # after: every config/hook change
     python3 gitaudit.py /path/to/repo --snapshot before.json --pin tests/   # also hash the tests (repeat --pin; same flags on --diff)
-    python3 selftest.py                                           # 80 cases (60 must-flag, 16 clean, 1 stamp, 3 must-stop)
+    python3 selftest.py                                           # 83 cases (60 must-flag, 17 clean, 1 stamp, 5 must-stop)
 
 **Why now.** Unit 42 (2026-12-05) found 531 domains serving one identical
 `/index.md` titled "Continuous Project Backups". It tells an agent to
@@ -43,7 +43,8 @@ folder mounted into a container), the old version printed `0 flag(s)` and
 exited 0. In the second case I had put a bad `core.fsmonitor` and a bad
 `pushurl` in the repo, and it still said 0. The cause: `git config --list`
 skips the repo's own file there, lists the global one and exits 0. Both now
-exit 2. If you ran the older version on a repo you don't own, run it again.
+exit 2. So does a damaged index, which hid the assume-unchanged check, and a
+hooks folder it may not open. If you ran the older version on a repo you don't own, run it again.
 For such a repo git suggests adding it to `safe.directory`. Read its config
 first, because that setting tells git to trust it. (Git 2.47.3; "another
 user" was simulated with git's own test switch,
