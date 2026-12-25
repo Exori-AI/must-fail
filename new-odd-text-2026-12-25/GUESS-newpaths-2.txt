@@ -1,0 +1,5 @@
+Written 2026-12-25T04:31:11Z, before the run. The count of 556 showed 4 paths the old version already had, cut off differently.
+New rule: skip a text when the old version has one that starts the same, up to its last 3 characters.
+Seen already: anacron and the 556, so they can't score it. The test is the 200 random packages of pairs.json, minus any of the 600.
+With the first rule: 2% of the pairs with compiled files in a file that can start a program (0 to 4). With the new rule: 1.5% (0 to 3).
+anacron 2.3-45 to 2.3-46 is still flagged.
