@@ -26,6 +26,19 @@ My guess before the count was 6%. It came out at 1.2%. An earlier version looked
 
 For the 600 I guessed 3%, and it was 1.6%. I read all 24 texts in those 9 packages. 16 are C++ type names and 7 are words stuck together. The last one is a real hash: the build ID that Go writes into its programs, here in `ipp-usb`. None is a hidden second hash like anacron's. That says nothing else about those packages. `popular.py` takes the packages from [Debian's popularity count](https://popcon.debian.org/by_inst), and `popular.json` has all 600.
 
+## A second check, which misses it
+
+A reader, jimmy-hagen, asked whether I had looked at what a program is allowed to do, or only at its text. Only at text, so `newcalls.py` does the other one. It lists the functions that can start a program which the new version asks for and the old one didn't.
+
+```
+pip install pyelftools
+python3 newcalls.py old.deb new.deb
+```
+
+On the same 600 packages, 8 of the 556 gained one. My guess was 4%, and it was 1.4%. Seven of the 8 already had another way to start programs, and `libaudit1` had none. I looked at names and text in all 8, not at their code.
+
+anacron isn't among them. Its job is to start other programs, so it asked for `execl` before the backdoor and after it. This check would have said nothing.
+
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.
