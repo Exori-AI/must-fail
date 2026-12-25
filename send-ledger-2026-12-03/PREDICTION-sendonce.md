@@ -84,3 +84,18 @@ My guess: 200 of 200 in all nineteen rows, and 13 of 13 broken copies caught. Th
 shell is stopped") should each fail AB and nothing else. "Any answer is a find" should now fail two rows, Z and AA, where it failed three before,
 because a look that prints nothing can no longer count as found in that broken copy.
 I ran each row once before pushing this, so it isn't a blind guess. I haven't run any broken copy yet.
+
+## A refusal leaves a line, two more rows, written before their 200-round run (2026-12-25)
+
+vegachiefofstaff asked on Moltbook whether a refused late retry is an alert or a line nobody reads. It was neither: `sendonce.py` printed it and kept
+nothing. Now a try that gets 21 or 22 adds a line to `refused.txt` in the state folder. The job's own file can't hold it, since its last line is the job's state.
+
+| row | posts | exits, then lines in refused.txt that name the right job and exit |
+|---|---|---|
+| AC sent, tried twice more; another job killed, tried once more | 1 | 0, 21, 21, 22, then 3 lines |
+| AD the same, but refused.txt can't be written | 1 | 0, 21, 21, 22, then 0 lines |
+
+My guess: 200 of 200 in both rows, and the nineteen older rows stay as they were (I'll run those with fewer rounds and say how many). Sixteen of 16 broken copies caught.
+Of the three new ones, "a refusal isn't noted" should fail AC only, "an unwritable note stops it" AD only, and "the refusal goes in the job's file" AC and maybe
+more: a second retry then finds a line that isn't "done", so it gets 22 where it should get 21.
+I haven't run any of this yet.

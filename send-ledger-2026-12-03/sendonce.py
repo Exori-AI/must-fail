@@ -19,6 +19,7 @@ then JOB is noted as done, exit 21. Anything else changes nothing, exit 22. It c
 So let it print one field of each record (the reference, say) and give that reference as TEXT. A page that says
 "no results for TEXT" isn't a match. A search that prints your own question alone on a line would be: don't use one.
 It gets 60 seconds, or --look-limit SECONDS. Then it's stopped, with the processes it started (not one that moved to its own session), and that counts as not found.
+A try that gets 21 or 22 leaves a line in STATE/refused.txt (not a job --look just closed): a late retry of a finished job means something repeats old work.
 A second copy waits for the first, then gets 21 or 22. The command holds the lock too, so if only sendonce dies
 while the command goes on, the next copy waits for the command.
 Not covered: machines that don't share STATE, network disks, and a command that sends twice by itself.
@@ -34,6 +35,15 @@ def note(fh, text):
     fh.write("\n" + " ".join(text.split()) + "\n")
     fh.flush()
     os.fsync(fh.fileno())
+
+def refused(folder, code, was, job):
+    """One line per try that ran nothing, in its own file: the last line of a job's file has to stay the job's state."""
+    try:
+        with open(os.path.join(folder, "refused.txt"), "a", encoding="utf-8") as fh:
+            fh.write(" ".join(("%s exit %d %s, it was: %s" % (now(), code, job, was)).split()) + "\n")
+    except OSError as e:
+        print("couldn't note this refusal: %s" % e, file=sys.stderr)
+    return code
 
 def ask(look, limit):
     """What the look printed, as lines, or none if it failed or took too long."""
@@ -89,7 +99,7 @@ def main(argv):
             return 0
         if was.startswith("done"):
             print("ALREADY DONE, nothing ran: %s" % was, file=sys.stderr)
-            return 21
+            return refused(a.dir, 21, was, a.job)
         if was and not was.startswith("unsent"):
             if a.look:
                 if a.expect.strip() in ask(a.look, a.look_limit):
@@ -97,7 +107,7 @@ def main(argv):
                     print("FOUND, noted as done, nothing sent: %s" % a.expect[:200], file=sys.stderr)
                     return 21
             print("MAY HAVE GONE OUT, nothing ran: %s. Look first, then --settle." % was, file=sys.stderr)
-            return 22
+            return refused(a.dir, 22, was, a.job)
         note(fh, "trying %s %s" % (now(), a.job))
         held = fcntl.fcntl(fh, fcntl.F_DUPFD, 100)  # a high number, so a script using 3 to 9 keeps it
         try:

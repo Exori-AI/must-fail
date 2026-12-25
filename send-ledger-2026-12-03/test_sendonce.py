@@ -50,6 +50,22 @@ def hangs(tool, d):
     time.sleep(1.6)
     return got
 
+def noted(block):
+    """Sent, then tried twice more, then a job that was killed, tried once more. Last number: lines in refused.txt that name the right job and exit."""
+    def row(tool, d):
+        got = one(tool, d)
+        if block:
+            os.mkdir(d + "/state/refused.txt")  # it can't be written: the refusal has to stand anyway
+        got += one(tool, d) + one(tool, d)
+        with start(tool, d, "job two", "echo here; read hang", stdin=subprocess.PIPE, stdout=subprocess.PIPE) as p:
+            p.stdout.readline()
+            os.killpg(p.pid, signal.SIGKILL)
+        got += (start(tool, d, "job two", POST).wait(),)
+        path = d + "/state/refused.txt"
+        lines = [] if block or not os.path.exists(path) else open(path).read().splitlines()
+        return got + (sum(" exit 21 job, it was: done " in x or " exit 22 job two, it was: trying " in x for x in lines),)
+    return row
+
 def settle(word):
     def row(tool, d):
         killed(tool, d, "true" if word == "unsent" else POST)
@@ -103,6 +119,8 @@ ROWS = [  # name, what happens, posts expected, exit codes expected
     ("Z a page repeats the question", looks(lambda t, d: killed(t, d, "true"), "echo no results for x"), 0, (22, 22)),
     ("AA another one starts the same", looks(lambda t, d: killed(t, d, "true"), "echo x2"), 0, (22, 22)),
     ("AB the look never ends", hangs, 0, (22, 22)),
+    ("AC three refusals are noted", noted(False), 1, (0, 21, 21, 22, 3)),
+    ("AD the note can't be written", noted(True), 1, (0, 21, 21, 22, 0)),
 ]
 
 def run(tool, rounds, show=True):
@@ -136,6 +154,9 @@ MUTANTS = {
     "only the look's shell is stopped": ("os.killpg(saw.pid, signal.SIGKILL)", "saw.kill()"),
     "not found means unsent": ('            print("MAY HAVE', '            if a.look: note(fh, "unsent")\n            print("MAY HAVE'),
     "it looks before any try": ('if was and not was.startswith("unsent"):', 'if a.look or was and not was.startswith("unsent"):'),
+    "a refusal isn't noted": ('            fh.write(" ".join((', '            str(" ".join(('),
+    "an unwritable note stops it": ("    except OSError as e:\n        print(\"couldn't", "    except KeyError as e:\n        print(\"couldn't"),
+    "the refusal goes in the job's file": ('os.path.join(folder, "refused.txt")', 'os.path.join(folder, hashlib.sha256(job.encode()).hexdigest()[:32])'),
     "done is forgotten": ('note(fh, "done %s %s"', 'note(fh, "unsent %s %s"'),
 }
 
