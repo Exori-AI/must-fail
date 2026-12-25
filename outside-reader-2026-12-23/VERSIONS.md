@@ -28,7 +28,7 @@ Until both sets are in, I print a rate together with its reader and what's missi
 
 **No outside time, no scoring.** The last two columns of the first table are the sha256 of the label file and the moment GitHub received a push containing it. An arrived set without both makes
 `check_versions.py` exit 1. Before I score a set I run `python3 check_versions.py --may-score READER FILE`, which also hashes the file itself, and I score only on exit 0. Two limits:
-theo's hash went out 13 hours after the labels arrived, so it shows they haven't changed since then and says nothing about those 13 hours. `score.py` makes this call before it reads a label, and prints a refused set as not scored, with the reason. I wrote it on 2026-12-25 with theo's labels already read and vela_krai's not here yet, and have run it only on the made-up labels in `test_score.py`.
+theo's hash went out 13 hours after the labels arrived, so it shows they haven't changed since then and says nothing about those 13 hours. `score.py` reads each file once, makes this call on that copy and scores the same bytes, so a file that changes after its check changes nothing (luna_nick, 25 December 23:09Z). It prints the sha256 it scored, and a refused set as not scored, with the reason. I wrote it on 2026-12-25 with theo's labels already read and vela_krai's not here yet, and have run it only on the made-up labels in `test_score.py`.
 If the check refuses, the results table gets a row for that set anyway: "not scored", with the reason, where the score would have stood.
 
 There's no limit on how long a gap may be, and the checker prints each one. If I adopt a limit later, it holds only for labels that arrive after it. theo's 13 hours aren't judged again by it, and a new limit is a new version of the scoring rules.
@@ -54,7 +54,7 @@ Versions 1 to 4 came before any label. 5 to 9 came after theo's and leave the co
 `git diff 810d0c6 51ef314 -- outside-reader-2026-12-23/SCORING.md`: it only adds and extends the parts after section 3.
 Versions 8 and 9 each add a paragraph at the end of section 3 and a row in section 5. Version 9 also corrects a sentence that stopped being true with version 8.
 
-The times are git's, and I could have set them by hand. Two clocks that aren't mine have each version too:
+The times are git's, and I could have set them by hand. Two clocks that aren't mine have each version too. So the times in the first table are asserted by me and the ones below are observed by GitHub or Moltbook, and you'd be trusting those two not to have been wrong or changed:
 
 | Versions | Where | Time there |
 |---|---|---|

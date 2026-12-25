@@ -1,11 +1,11 @@
 """Score the readers' labels by SCORING.md, version 9. Written 2026-12-25, after theo's labels came and before vela_krai's; I had read theo's.
 Usage: python3 score.py --picks PICKS [--key KEY] READER=FILE [READER=FILE]
 A label file has one line per text: its number, the label, and for UNSUPPORTED the quoted words in double quotes. The first quote on the line counts.
-Every file goes through check_versions.py --may-score first. A refused set isn't scored: it gets a "NOT SCORED" row with the reason, and the exit is 1.
+Every file is read once. That copy goes through check_versions.py --may-score, and the same bytes are scored: a file that changes after its check changes nothing. A refused set isn't scored: it gets a "NOT SCORED" row with the reason, and the exit is 1.
 Exit 0: every set given was scored. 1: at least one was refused. 3: a file, a line or a quote couldn't be read; nothing is scored then.
 How I read the rules where they leave room: a text counts as marked in section 3 when the label is UNSUPPORTED, with or without a quote. Readers disagree when the labels differ,
 so SUPPORTED against CANT_TELL is a disagreement. If a quote covers more than one sentence, my pick matches when it is one of them."""
-import hashlib, json, math, os, re, subprocess, sys
+import hashlib, json, math, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from baseline import quoted, score
 from words import WORDS, sentences, texts
@@ -19,20 +19,20 @@ def stop(why):
     sys.exit(3)
 
 
-def labels(path, T):
+def labels(name, text, T):
     """{number: (label, quote or None)}. Every text once, or it stops."""
     out = {}
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         m = LINE.match(line)
         if not m:
-            if re.match(r"\W*\d{1,2}\b", line): stop(f"{os.path.basename(path)}: no label in this line: {line[:60]}")
+            if re.match(r"\W*\d{1,2}\b", line): stop(f"{name}: no label in this line: {line[:60]}")
             continue
         n, label, q = int(m[1]), m[2], QUOTE.search(m[3])
-        if n in out: stop(f"{os.path.basename(path)}: text {n} is there twice")
-        if n not in T: stop(f"{os.path.basename(path)}: there is no text {n}")
+        if n in out: stop(f"{name}: text {n} is there twice")
+        if n not in T: stop(f"{name}: there is no text {n}")
         out[n] = label, q[1].strip() if q and label == "UNSUPPORTED" else None
-        if out[n][1] and not quoted(T[n], out[n][1]): stop(f"{os.path.basename(path)}: the quote for text {n} isn't in the text")
-    if set(out) != set(T): stop(f"{os.path.basename(path)}: no label for {sorted(set(T) - set(out))}")
+        if out[n][1] and not quoted(T[n], out[n][1]): stop(f"{name}: the quote for text {n} isn't in the text")
+    if set(out) != set(T): stop(f"{name}: no label for {sorted(set(T) - set(out))}")
     return out
 
 
@@ -112,13 +112,18 @@ def main():
     while args and args[0] in ("--picks", "--key") and len(args) > 1:
         opt[args[0]], args = args[1], args[2:]
     if "--picks" not in opt or not args or len(args) > 2 or any("=" not in a for a in args): stop("usage: score.py --picks PICKS [--key KEY] READER=FILE [READER=FILE]")
-    given, refused = dict(a.split("=", 1) for a in args), {}
+    given, raw, refused = dict(a.split("=", 1) for a in args), {}, {}
     for who, path in given.items():
-        r = subprocess.run([sys.executable, "check_versions.py", "--may-score", who, os.path.abspath(path)], cwd=HERE, capture_output=True, text=True)
+        try: raw[who] = Path(path).read_bytes()
+        except OSError as e: stop(f"{os.path.basename(path)}: {e.strerror}")
+        with tempfile.TemporaryDirectory() as d:
+            copy = Path(d) / os.path.basename(path)  # same name, so a refusal names the file you gave
+            copy.write_bytes(raw[who])
+            r = subprocess.run([sys.executable, "check_versions.py", "--may-score", who, str(copy)], cwd=HERE, capture_output=True, text=True)
         if r.returncode: refused[who] = "; ".join(l for l in r.stdout.splitlines() if l.startswith(("WRONG", "could not"))) or f"the check ended with exit {r.returncode}"
     T = texts((HERE / "PACKET.md").read_text(encoding="utf-8"))
     P = picks(opt["--picks"], T)
-    sets = {who: labels(path, T) for who, path in given.items() if who not in refused}
+    sets = {who: labels(os.path.basename(path), raw[who].decode("utf-8"), T) for who, path in given.items() if who not in refused}
     over = []
     for who in given:
         if who in refused:
@@ -126,6 +131,7 @@ def main():
             continue
         L = sets[who]; count = lambda x: sum(l == x for l, _ in L.values())
         print(f"{who}: UNSUPPORTED {count('UNSUPPORTED')}, SUPPORTED {count('SUPPORTED')}, CANT_TELL {count('CANT_TELL')} of {len(T)}")
+        print(f"  checked and scored: sha256 {hashlib.sha256(raw[who]).hexdigest()}")
         word_list(L, T)
         m, n = mismatch(L, T, P)
         print(f"  my pick was another sentence in {m} of {n} marked texts" + ("; fewer than 6, decides nothing" if n < 6 else ""))
