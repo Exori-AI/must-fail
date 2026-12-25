@@ -24,7 +24,7 @@ and keys with no fixed prefix aren't matched. Neither is a key split across two 
 **Fixed 25 Dec: it said clean about files it hadn't read, or couldn't see into.** Until today:
 
 - A UTF-16 file with a key in it came back as 0 hits, exit 0. PowerShell 5 writes such files with `>`. I had
-  spent two days showing this hole in other people's scanners before I tried mine.
+  published the same hole in six other scanners the day before, and hadn't tried mine.
 - A file it had no permission to open was counted as "skipped", and the run still exited 0. A closed folder
   wasn't mentioned at all.
 - An empty folder gave "0 hit(s) in 0 file(s)", exit 0.
