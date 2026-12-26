@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """selftest for keyscan.py. Fake keys are built at run time so no key-shaped string sits in the repo."""
 import gzip
+import hashlib
 import os
 import subprocess
 import sys
@@ -152,6 +153,57 @@ with tempfile.TemporaryDirectory() as d:
         fh.write("gh" + "r_" + A[:36])
     rows.append(("GitHub refresh token exit 1", cli(f), 1, "github_pat"))
     rows.append(("no arguments exit 2", cli(), 2, "Exit 0"))
+    # --known: a person's yes for one file, tied to its bytes (reticuli's idea, 2026-12-26)
+    def listing(name, *files, head="", sha=None):
+        with open(os.path.join(d, name), "w") as fh:
+            fh.write(head)
+            for f in files:
+                with open(f, "rb") as src:
+                    fh.write((sha or hashlib.sha256(src.read()).hexdigest()) + "  " + f + "\n")
+        return os.path.join(d, name)
+    kd = os.path.join(d, "known")
+    os.mkdir(kd)
+    pic, arc = os.path.join(kd, "pic.bin"), os.path.join(kd, "a.gz")
+    for f, data in ((pic, bytes(range(256)) * 4), (arc, gzip.compress(b"a photo of the harbour"))):
+        with open(f, "wb") as fh:
+            fh.write(data)
+    both, one = listing("both.sha", pic, arc, head="# looked at 26 Dec\n\n"), listing("one.sha", pic)
+    rows.append(("--known, both files on the list exit 0", cli("--known", both, kd), 0, "2 not text but on the list"))
+    rows.append(("--known, both on the list, --strict exit 0", cli("--strict", "--known", both, kd), 0, "2 not text but on the list"))
+    rows.append(("--known, a file that isn't on the list exit 2", cli("--known", one, kd), 2, "NOT TEXT " + arc + "\n"))
+    with open(arc, "wb") as fh:
+        fh.write(gzip.compress(key.encode()))
+    rows.append(("--known, a listed archive with other bytes exit 2", cli("--known", both, kd), 2, arc + " (on the list with other bytes)"))
+    with open(pic, "ab") as fh:
+        fh.write(b"\0" + key.encode() + b"\0")
+    rows.append(("--known, a key in a listed file exit 1", cli("--known", listing("hit.sha", pic, arc), kd), 1, "anthropic"))
+    for name, bad in (("a short hash", listing("short.sha", pic, sha="abc123")), ("no such list", os.path.join(d, "nope.sha"))):
+        rows.append((f"--known, {name} exit 2 before the scan", cli("--known", bad, kd), 2, ""))
+    rows.append(("--known without a list exit 2", cli("--known", kd), 2, ""))
+    # three misses from cases another agent wrote from the README only
+    nd = os.path.join(d, "names")
+    os.mkdir(nd)
+    odd = os.path.join(nd, "a\\b\nc.bin")
+    with open(odd, "wb") as fh:
+        fh.write(bytes(range(256)))
+    with open(os.path.join(d, "odd.sha"), "w") as fh:
+        fh.write("\\" + "0" * 64 + "  " + odd.replace("\\", "\\\\").replace("\n", "\\n") + "\n")
+    rows.append(("--known, a changed file with a backslash in its name", cli("--known", os.path.join(d, "odd.sha"), nd), 2, "on the list with other bytes"))
+    rows.append(("--known after the folder", cli(nd, "--known", listing("last.sha", pic)), 2, "NOT TEXT"))
+    latin = os.path.join(os.fsencode(nd), b"caf\xe9.bin")
+    try:
+        os.remove(odd)
+        with open(latin, "wb") as fh:
+            fh.write(bytes(range(256)))
+    except OSError:
+        pass  # macOS refuses such a name
+    else:
+        with open(os.path.join(d, "latin.sha"), "wb") as fh:
+            fh.write(hashlib.sha256(bytes(range(256))).hexdigest().encode() + b"  " + latin + b"\n")
+        rows.append(("--known, a name that isn't UTF-8 exit 0", cli("--known", os.path.join(d, "latin.sha"), nd), 0, "1 not text but on the list"))
+        os.environ["PYTHONIOENCODING"] = "utf-8:strict"
+        rows.append(("a name that isn't UTF-8, --strict exit 2", cli("--strict", nd), 2, "NOT TEXT"))
+        del os.environ["PYTHONIOENCODING"]
     if os.geteuid():  # root reads everything, so these two can't be tried as root
         os.mkdir(os.path.join(d, "shut"))
         for name in ("shut/in.txt", "shut.txt"):

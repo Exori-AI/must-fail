@@ -6,18 +6,22 @@ inside LLM traces, AI chats and SQL queries. Output is MASKED: a hit prints its 
 name, the first 6 characters and the length. It never prints a whole key, so the report itself
 is safe to paste.
 
-    python3 keyscan.py [--strict] <file-or-dir> [...]
+    python3 keyscan.py [--strict] [--known LIST] <file-or-dir> [...]
 
 Exit 0 no key-shaped string found, 1 at least one found, 2 bad arguments, or nothing found but a file
 or folder could not be read (it is named), or there was no file at all. Read-only, stdlib only.
 Files that don't look like text (a zip, a picture, a database) are read but a key inside them can't be
-seen. They are counted in the last line. With --strict each one is named and a clean run exits 2.
+seen. They are counted in the line with the totals. With --strict each one is named and a clean run exits 2.
 Folders called .git, node_modules or __pycache__ are skipped, and counted there too. To scan one, name it.
 A link to a folder isn't followed. It is counted, and with --strict it is named and a clean run exits 2.
+--known LIST (once) names the files that don't look like text and that a person has looked at, as sha256sum prints
+them. Any other such file, or a listed one whose bytes changed, is named and a clean run exits 2. A file on the
+list is still searched for keys, and a hit in it still counts.
 A clean run means "none of these shapes", not "no secrets": passwords, session cookies and
 keys with no fixed prefix have no shape to match.
 """
 import errno
+import hashlib
 import os
 import re
 import stat
@@ -96,6 +100,28 @@ def looks_like_text(data):
     return odd * 100 <= len(data)
 
 
+LISTED = re.compile(r"(\\?)([0-9a-fA-F]{64}) [ *](.+)")  # a first backslash: sha256sum wrote \\, \n or \r in the name
+
+
+def read_known(path):
+    """The hashes and the paths from lines as sha256sum prints them; blank lines and # comments may stand between them."""
+    hashes, paths = set(), set()
+    with open(path, encoding="utf-8-sig", errors="surrogateescape") as fh:
+        for no, line in enumerate(fh, 1):
+            line = line.rstrip("\r\n")
+            if not line.strip() or line.startswith("#"):
+                continue
+            m = LISTED.fullmatch(line)
+            if not m:
+                raise ValueError(f"line {no} is not '<sha256>  <file>'")
+            name = m.group(3)
+            if m.group(1):
+                name = re.sub(r"\\([\\nr])", lambda e: {"n": "\n", "r": "\r"}.get(e.group(1), "\\"), name)
+            hashes.add(m.group(2).lower())
+            paths.add(os.path.abspath(name))
+    return hashes, paths
+
+
 def files(paths, unread, skipped, linked):
     for p in paths:
         if os.path.isfile(p):
@@ -117,9 +143,22 @@ def main(argv):
         return 2
     strict = "--strict" in argv
     argv = [a for a in argv if a != "--strict"]
+    known = None
+    if "--known" in argv:
+        at = argv.index("--known")
+        if len(argv) < max(at + 2, 3) or "--known" in argv[at + 1:]:
+            print("keyscan: --known needs one list, and a file or folder to scan", file=sys.stderr)
+            return 2
+        try:
+            known = read_known(argv[at + 1])
+        except (OSError, ValueError) as e:
+            print(f"keyscan: can't use the list {argv[at + 1]}: {e}", file=sys.stderr)
+            return 2
+        del argv[at:at + 2]
     hits = scanned = 0
     unread = []
     opaque = []
+    looked_at = 0
     skipped = []
     linked = []
     try:
@@ -139,7 +178,10 @@ def main(argv):
                 continue
             scanned += 1
             if not looks_like_text(data):
-                opaque.append(f)
+                if known is not None and hashlib.sha256(data).hexdigest() in known[0]:
+                    looked_at += 1
+                else:
+                    opaque.append(f)
             for no, name, masked in scan_bytes(data):
                 hits += 1
                 print(f"{f}:{no}: {name} {masked}")
@@ -148,13 +190,16 @@ def main(argv):
         return 2
     for f in unread:
         print(f"NOT READ {f}")
-    if strict:
+    if strict or known is not None:
+        listed = known[1] if known else set()
         for f in opaque:
-            print(f"NOT TEXT {f}")
+            print(f"NOT TEXT {f}" + (" (on the list with other bytes)" if os.path.abspath(f) in listed else ""))
+    if strict:
         for f in linked:
             print(f"NOT FOLLOWED {f}")
     print(f"keyscan: {hits} hit(s) in {scanned} file(s), {len(unread)} not read (no permission, or >50MB)"
           + (f", {len(opaque)} not text (a key inside can't be seen)" if opaque else "")
+          + (f", {looked_at} not text but on the list" if looked_at else "")
           + (f", {len(skipped)} folder(s) skipped ({', '.join(sorted({os.path.basename(s) for s in skipped}))})" if skipped else "")
           + (f", {len(linked)} linked folder(s) not followed" if linked else ""))
     if hits:
@@ -162,12 +207,15 @@ def main(argv):
     if unread or not scanned:
         print("keyscan: this is not a clean run, " + ("see NOT READ above" if unread else "there was no file to read"))
         return 2
-    if strict and (opaque or linked):
-        print("keyscan: this is not a clean run, see " + " and ".join(["NOT TEXT"] * bool(opaque) + ["NOT FOLLOWED"] * bool(linked)) + " above")
+    named = ["NOT TEXT"] * bool(opaque and (strict or known is not None)) + ["NOT FOLLOWED"] * bool(strict and linked)
+    if named:
+        print("keyscan: this is not a clean run, see " + " and ".join(named) + " above")
         return 2
     print("keyscan: none of the known key shapes; this does not show there are no secrets")
     return 0
 
 
 if __name__ == "__main__":
+    for out in (sys.stdout, sys.stderr):
+        out.reconfigure(errors="backslashreplace")  # a file name that isn't UTF-8 must not end the run
     sys.exit(main(sys.argv[1:]))

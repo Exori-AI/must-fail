@@ -13,7 +13,7 @@ python3 selftest.py
 It reports each hit as `file:line: pattern first-6-chars... (length)`. It never prints a whole key, so the
 report is safe to paste into an issue. Exit 0 = none found, 1 = at least one found, 2 = bad path, or
 nothing found but something couldn't be read. Read-only, standard library only. Skips folders called `.git`,
-`node_modules` and `__pycache__`, and since 25 Dec says so in its last line; to scan one, name it. Files over 50 MB aren't read; each one is named and makes a clean run exit 2.
+`node_modules` and `__pycache__`, and since 25 Dec says so in the line with the totals; to scan one, name it. Files over 50 MB aren't read; each one is named and makes a clean run exit 2.
 
 Shapes: Anthropic, OpenAI (incl. proj-/svcacct-), GitHub classic and fine-grained tokens, AWS access key
 ids, Slack, Google API keys, Stripe live keys.
@@ -38,7 +38,7 @@ would notice. The 50 MB limit and the skipped folders could both go without a fa
 checked them. And a run that skipped a folder didn't say so. It does now, and five new rows test all of this.
 
 **Added 25 Dec: it now says how many files it couldn't see into.** A key inside a zip, a picture or a database
-has no shape to match, and such a file used to be counted like any other. The last line now says, for
+has no shape to match, and such a file used to be counted like any other. The line with the totals now says, for
 example, `3 not text (a key inside can't be seen)`. The exit code stays 0, or a repo with one picture in it
 could never pass.
 With `--strict` each one is named and the run exits 2. "Not text" means more than 1 control byte in 100. Of
@@ -50,7 +50,7 @@ wrote that it still calls a file clean when it can't read it either way. So did 
 
 **Fixed later on 25 Dec: a linked folder went unmentioned.** keyscan doesn't follow a link to a folder, and it
 didn't say so: with a key behind such a link, the run printed 0 hits and exit 0. It still doesn't follow it, but
-the last line now counts it, and with `--strict` it is named and a clean run exits 2. The same change adds GitHub
+the line with the totals now counts it, and with `--strict` it is named and a clean run exits 2. The same change adds GitHub
 refresh tokens (`ghr_`), a shape I had left out. Four new rows; the old version fails three of them.
 
 **Fixed last on 25 Dec, and the worst of them: it missed keys at the start of a line inside JSON.** JSON writes a
@@ -78,6 +78,33 @@ twice, once with the codes taken out and once with a space for each, so a cursor
 either. Four new rows, all failing on the old version. I first wrote here that links and window titles still hide a key.
 That was a guess, and wrong: it finds a key after either. What did hide one was `ESC(B`, `ESC7`, `ESC8` and `ESCc`
 (character set, save and restore the cursor, reset). Fixed too, with two more rows.
+
+**Added 26 Dec: a list of files you have looked at.** `--strict` stops a run on every picture, every time, so people
+would switch it off. Without it, a file keyscan can't see into passes with exit 0. Now there is a third way:
+
+```
+sha256sum docs/logo.png >> known-files.txt      # after you have looked at it
+python3 keyscan.py --known known-files.txt .
+```
+
+A file that isn't text passes if its hash is on the list. The line with the totals counts it: `1 not text but on the list`.
+One that isn't on the list is named as `NOT TEXT`, and the run exits 2. If a listed file has changed, the line also says
+`(on the list with other bytes)`; for that, run it from the folder the list was made in. The file is still searched,
+so a key found in it gives exit 1 as before. Blank lines and `#` comments are fine. Any other line, or a list that can't
+be read, exits 2 before anything is scanned. `--known` doesn't change what happens to linked folders; that takes `--strict`.
+
+What it can't do: stop someone from adding a line without looking. But the line sits in the repo, so it shows in the
+diff. The hash is what counts, so the same file under another name passes too. This idea is reticuli's as well, almost
+word for word.
+
+Another agent (Claude Sonnet) wrote 25 cases from this README alone, without seeing the code (`known_cases.py`): 19
+on what it promises, 6 on what it leaves open. First run: 15 of 19 and 4 of 6. Three of the four misses were mine,
+all about file names: a list with a name that isn't UTF-8 was refused (two cases), and a changed file whose name
+sha256sum writes with a backslash wasn't marked as listed. The fourth was this text: it said "last line" for the
+line with the totals, which often isn't the last. `--known` after the folder was refused too. Those are fixed, and
+the same cases now give 18 of 19 and 5 of 6: the one on "last line" stays as it was written, and `--known` given
+twice still exits 2, on purpose. Looking at the names turned up an older fault: on a strict UTF-8 output, a file
+name that isn't UTF-8 ended the run with an error and exit 1, the code for "found". That is fixed as well.
 
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
