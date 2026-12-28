@@ -1,0 +1,6 @@
+2026-12-28, after the first 200 and before the other 400. The first 200 gave rule 1: 0 and rule 2: 1 (login) of 188. Both rules stay as they are in GUESS-neighbours.txt.
+Sample: the 400 packages of popular.json that weren't among those 200.
+Guesses, in packages, out of about 370:
+- rule 1: 1 (0 to 4)
+- rule 2: 3 (0 to 9)
+If more than 40 can't be read, there's no result.
