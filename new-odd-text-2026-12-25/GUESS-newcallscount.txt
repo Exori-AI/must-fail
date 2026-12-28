@@ -1,0 +1,10 @@
+Written 2026-12-28, before the count.
+
+newcalls.py is the one check here that sees the vsftpd backdoor of 2011, and it isn't in check.py. Should it be?
+I count how often it flags the same 556 neighbouring updates check.py was counted on. On the big steps from Debian 13 to unstable it was 8.
+
+My guesses:
+  a new function that can start a program:              2 of 556 (0 to 5)
+  and the old version had no way to start one at all:   0 (0 to 2)
+
+If the first is 5 or fewer, newcalls.py goes into check.py. It would then have been made from one of the three backdoors, like the others.
