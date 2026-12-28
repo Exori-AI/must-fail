@@ -111,11 +111,27 @@ Both halves keep the backdoor and drop most of the rest. For A I had guessed the
 
 A flags `openssh-client`, `libpam-systemd` and `xdg-desktop-portal`, each for a plain `/tmp` or `/var/tmp`. B flags `libgprofng0`, `liblsan0` and `libubsan1`, each for a file name with a number in it.
 
-No package is on both lists, and anacron is. That makes "A and B" look perfect: 1 of 1 and 0 of 556. I saw it after the count, so it isn't a result yet. It's a rule fitted to one backdoor by people who know how that one works, and it needs a second one that nobody here has read.
+No package is on both lists, and anacron is. That makes "A and B" look perfect: 1 of 1 and 0 of 556. I saw it after the count, so it isn't a result yet. It's a rule fitted to one backdoor by people who know how that one works, and it needs a second one that nobody here has read. (On xz it finds nothing, see below.)
+
+## The other well-known backdoor: none of them sees it
+
+Every check here was made after reading about anacron. So on 28 December I tried them on the xz backdoor of 2024 (CVE-2024-3094), which Debian unstable carried in `liblzma5` for about a month. Guesses first (`GUESS-xz.txt`). `secondcase.py` downloads the packages, three of them with the backdoor inside, and only reads them.
+
+| Compared | odd text | new way to start a program | new open folder | A and B |
+|---|---|---|---|---|
+| 5.4.5-0.3 to 5.6.0-0.1 (the backdoor goes in) | none | none | none | nothing |
+| 5.4.5-0.3 to 5.6.0-0.2 | none | none | none | nothing |
+| 5.4.5-0.3 to 5.6.1-1 | none | none | none | nothing |
+
+`onefile.py`, which looks at one version alone, says nothing about any of them either. That is 0 of 5, as I guessed. The files are the right ones: the byte pattern from the public detection script is in all three, and not in 5.4.5-0.3 or in 5.6.2-1, where the backdoor was taken out.
+
+xz kept its texts scrambled, so there was nothing for a text search to read. So the count for these checks is one backdoor in two, and the one they catch is the one they were made from.
+
+One thing did show. The code in the library grew from 119,478 to 164,504 bytes, 38%, and the version without the backdoor has 120,150. I noticed that afterwards, and I haven't counted how many honest updates grow that much.
 
 ## What it can't do
 
-- I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.
+- I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from. It missed the only other one I tried, xz.
 - It misses about 1 in 10 random hashes, mostly ones with few digits. `--selftest` shows the share.
 - It's easy to dodge: split the text in two, or store it as plain bytes or as hex.
 - A flag means "someone should read this". Many honest programs hold keys and hashes.
