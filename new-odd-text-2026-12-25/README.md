@@ -211,6 +211,14 @@ The whole backdoor is 304 bytes of code here. A size limit low enough to see tha
 
 It only helps for a program that didn't already ask for that function, and it sees nothing in programs that ask for no outside function at all, like most written in Go.
 
+## A fourth backdoor: no result
+
+UnrealIRCd 3.2.8.1, a chat server, was the first test for `check.py` with a backdoor none of its checks was made or picked from. Somebody swapped the source archive on the download mirrors in November 2009. I pushed my guesses first (`GUESS-unreal.txt`): flagged, 3 in 4 sure, and only for a new `system`.
+
+I had also written that both archives must match the checksums in [the 2010 advisory](https://seclists.org/fulldisclosure/2010/Jun/277), or there's no result. The original matches (`7b741e94…`, from FreeBSD's archive). The only copy of the changed one I found was packed again in 2021 and doesn't match, so I stopped there and compiled nothing.
+
+I did read the sources. Leaving out its Windows folder, the original starts a program in one place, with `execv`. The copy adds a call to `system`, next to two small edits that look like somebody making it compile. So I'd expect a flag, but that's a second guess and not a test. How `check.py` does on a backdoor it wasn't built around is still open.
+
 ## What it can't do
 
 - I wrote each rule after reading how a backdoor worked. The first three checks caught the two they were made from and missed the one they weren't. Three cases is very few.
