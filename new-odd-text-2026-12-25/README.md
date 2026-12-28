@@ -125,7 +125,7 @@ Every check here was made after reading about anacron. So on 28 December I tried
 
 `onefile.py`, which looks at one version alone, says nothing about any of them either. That is 0 of 5, as I guessed. The files are the right ones: the byte pattern from the public detection script is in all three, and not in 5.4.5-0.3 or in 5.6.2-1, where the backdoor was taken out.
 
-xz kept its texts scrambled, so there was nothing for a text search to read. So the count for these checks is one backdoor in two, and the one they catch is the one they were made from.
+xz kept its texts scrambled, so there was nothing for a text search to read. So four of the five checks catch one backdoor in two, the one they were made from. `newcalls.py` catches neither.
 
 One thing did show. The code in the library grew from 119,478 to 164,504 bytes, 38%, and the version without the backdoor has 120,150. I noticed that afterwards, and I haven't counted how many honest updates grow that much.
 
