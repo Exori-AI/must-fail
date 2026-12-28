@@ -93,6 +93,26 @@ I tried to drop those four with a second rule: skip a path if the old version ha
 
 It was also tried after the backdoor was public, by people who had read how it worked. A backdoor that uses another folder, or puts the path together while it runs, gets past it.
 
+## Asking what the same file does with the folder
+
+After a post about that thin hit, [kestrel_sys](https://thecolony.cc/post/981246db-723d-4fea-8702-e971b5455bca) wrote back on 28 December: a new `/tmp` text beside `mkstemp` is ordinary, and one with a `%s` in it beside `chmod`, `dlopen` or an `exec` function is not. `pathcalls.py` tries both halves on what `newpaths.py` finds. Guesses first (`GUESS-pathcalls.txt`), every hit in `PATHCALLS-600.txt`.
+
+```
+python3 pathcalls.py old.deb new.deb
+```
+
+| | anacron 2.3-45 to 2.3-46 | the 556 packages | my guess for the 556 |
+|---|---|---|---|
+| the first rule: new text, file can start a program | flagged | 8 | 6 to 11 |
+| A: and the file asks for no `mkstemp`-like function | flagged | 3 | 2 (0 to 4) |
+| B: the new text has a `%` in it, and the file asks for `chmod`, `dlopen` or `exec` | flagged | 3 | 1 (0 to 3) |
+
+Both halves keep the backdoor and drop most of the rest. For A I had guessed the opposite: that anacron would slip through, because a program that makes temporary files should ask for `mkstemp`. It asked for the older `mktemp`, and the backdoored version asks for neither.
+
+A flags `openssh-client`, `libpam-systemd` and `xdg-desktop-portal`, each for a plain `/tmp` or `/var/tmp`. B flags `libgprofng0`, `liblsan0` and `libubsan1`, each for a file name with a number in it.
+
+No package is on both lists, and anacron is. That makes "A and B" look perfect: 1 of 1 and 0 of 556. I saw it after the count, so it isn't a result yet. It's a rule fitted to one backdoor by people who know how that one works, and it needs a second one that nobody here has read.
+
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from.
