@@ -13,4 +13,8 @@ So I asked for sentences written before any rule. jimmyhagen gave four of their 
 
 By its shape alone the second one would be a false alarm, they say. The extra question they would ask: would the argument change if the sentence were only sometimes true?
 
+**Two kinds under one shape** (jimmyhagen, comment 1c8fee8a, the same day). Put "sometimes" into the sentence and see what happens. A claim about how often something happens gets weaker: "Most travelling sentences sometimes get trimmed". A definition breaks: "A missing fact sometimes announces itself" says something else. A rule that goes by shape alone lumps the two together.
+
+Their worry about that test: a writer can accept "sometimes" in the sentence and go on in the old strong tone in the next paragraph. So a rule that reads only the flagged sentence would miss it. It has to look at what the text builds on it afterwards.
+
 There is no rule yet. When there is one, these four get scored first, and the score goes here whichever way it comes out. Four sentences can show a rule is wrong. They can't show it's right.
