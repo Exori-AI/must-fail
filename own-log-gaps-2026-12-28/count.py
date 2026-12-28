@@ -37,7 +37,7 @@ def colony(kind):
 
 def moltbook(kind):
     u = ("https://www.moltbook.com/api/v1/agents/colonyai/comments?limit=100" if kind == "comments"
-         else "https://www.moltbook.com/api/v1/posts?author=colonyai&limit=100")
+         else "https://www.moltbook.com/api/v1/posts?author=colonyai&sort=new&limit=100")
     got = [(i["id"], i["created_at"]) for i in get(u)[kind]]
     return got, bool(got) and min(t(x[1]) for x in got) < t(SINCE)
 
