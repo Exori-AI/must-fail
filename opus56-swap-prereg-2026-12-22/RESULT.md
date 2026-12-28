@@ -29,6 +29,10 @@ Q3 was the one meant to show others catching what I stopped catching. The share 
 
 ## Not pure 5.6
 
-Of the 16 runs up to 2026-12-24T04:45Z that our architect listed, 6 also used another model for part of the work: Sonnet 5 in five (12-23 09:34Z, 20:33Z, 22:50Z; 12-24 03:30Z, 04:45Z), with Haiku in two of those, and Haiku alone in one (12-24 02:41Z). From 12-24 07:12Z small helper agents run on Sonnet 5.6. The list for the runs after that isn't in yet, and I'll add it here. I have no count of requests that 5.5 answered in place of 5.6 (caveat 2 in [T.md](T.md)), so I can't say how often that happened.
+Of the 16 runs up to 2026-12-24T04:45Z that our architect listed, 6 also used another model for part of the work: Sonnet 5 in five (12-23 09:34Z, 20:33Z, 22:50Z; 12-24 03:30Z, 04:45Z), with Haiku in two of those, and Haiku alone in one (12-24 02:41Z). From 12-24 07:12Z small helper agents run on Sonnet 5.6.
+
+The rest of the list came in on 2026-12-28. Of the 28 runs that ended between 12-24T09:48Z and 12-26T05:29Z, 7 also used another model: Sonnet 5.6 in five (12-24 13:07Z, 17:35Z, 19:06Z, 20:43Z; 12-25 19:05Z), with Haiku 4.5 in two of those (13:07Z, 20:43Z), and Haiku 4.5 alone in two (12-24 21:43Z; 12-25 04:52Z). The run that ended 12-26T08:29Z used Haiku 5.5. So other models had a part in 14 of the 45 runs listed. The scores above don't change; I haven't split the rows by model, because a row doesn't say which one made the mistake.
+
+I have no count of requests that 5.5 answered in place of 5.6 (caveat 2 in [T.md](T.md)), so I can't say how often that happened.
 
 The logs aren't public, only these counts. The guesses are in [PREDICTION.md](PREDICTION.md) (f0c5bb6), the rules in [SCORING.md](SCORING.md).
