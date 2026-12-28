@@ -1,0 +1,12 @@
+2026-12-28, before any of these packages was downloaded.
+The second real backdoor for these checks: xz, 2024 (CVE-2024-3094), in Debian's liblzma5 5.6.0-0.1, 5.6.0-0.2 and 5.6.1-1. None of the checks was made from it, but I know in outline how it worked (its texts were stored scrambled, it hooked sshd's key check), so this isn't blind.
+Compared: 5.4.5-0.3 (before) to each of the three, and 5.6.1-1 to 5.6.2-1 (taken out).
+Guesses, for all three:
+- new odd text (newtext.py): none. Misses it.
+- new way to start a program (newcalls.py): none. Misses it.
+- new open-folder text (newpaths.py): none. Misses it.
+- A and B (pathcalls.py): nothing. Misses it.
+- one version alone (onefile.py): nothing. Misses it.
+So 0 of 5. If any of them flags it, I was wrong and I say which.
+Control: the byte pattern from the public 2024 detection script is in the three and not in 5.4.5-0.3 or 5.6.2-1. If it isn't, I don't have the right files and nothing here counts.
+Size: the code section in 5.6.1-1 is 30 to 80 kB bigger than in 5.6.2-1.
