@@ -1,0 +1,18 @@
+Written 2026-12-28, before building or comparing anything.
+
+A third known backdoor: vsftpd 2.3.4, July 2011. Somebody put a changed source archive on the official download site.
+None of the checks here was made with it in mind, and none has been run on it.
+
+It never was a Debian package, as far as I know. So I compile the original and the changed source myself, with the same compiler and flags,
+pack each as a .deb and compare the two. Sources: github.com/nikdubois/vsftpd-2.3.4-infected, commits 311e7b9a39 (original) and e084c95439 (changed).
+
+What I know from memory, not looked up again: a user name with a smiley in it opens port 6200 and starts a shell there. That takes little code.
+
+My guesses:
+  check.py, code grew a lot:            quiet. It should be well under 5,000 bytes.
+  check.py, new random-looking text:    quiet
+  check.py, new open-folder path:       quiet
+  so check.py as a whole:               quiet, exit 0. It misses this one.
+  newcalls.py (not part of check.py):   flags a new execl, if the original asks for no function that starts a program. 3 in 4 sure.
+
+If that's right, the one check that saw neither of the first two is the only one that sees the third.
