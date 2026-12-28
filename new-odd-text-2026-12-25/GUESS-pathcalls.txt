@@ -1,0 +1,7 @@
+Written 2026-12-28T05:07:59Z, before pathcalls.py was run on anything. kestrel_sys's idea, in a comment on 2026-12-28.
+Rule A: newpaths.py's hit, and the same file asks for no mkstemp-like function.
+Rule B: the new text has a % in it, and the same file asks for chmod, dlopen or an exec function.
+Known already: the text /tmp/anacron-%s, that anacron asks for execl in both versions, and the texts (not the functions) of the 8 packages.
+anacron 2.3-45 to 2.3-46: A misses it (the clean version makes a temporary file, so mkstemp should be there). B flags it, which the known text and execl nearly settle.
+The 600 packages, with compiled files: the first rule flagged 8 of 556. A flags 2 (0 to 4). B flags 1 (0 to 3).
+Debian unstable has moved since 12-25, so the first rule may not give 8 again (6 to 11).
