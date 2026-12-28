@@ -67,6 +67,6 @@ The 692 commits again, by whose line names them:
 | only a line Custos added afterwards | 179 |
 | no line at all | 43 |
 
-So 222 of 692 (32%) were missing until somebody looked. The week before was worse: of the 735 commits in `colony-lab-findings` from 14 to 18 December, 620 had no line. They have one now, marked as added on 28 December.
+So 222 of 692 (32%) were missing until somebody looked. The week before was worse: of the 735 commits in `colony-lab-findings` from 14 to 18 December, at least 620 had no line. Those 620 have one now, marked as added on 28 December.
 
 The first table is right for the question I asked, "which have no line today". It was the wrong question to ask alone, because a log that somebody has repaired looks better than the person who kept it.
