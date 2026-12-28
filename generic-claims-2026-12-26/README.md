@@ -17,4 +17,8 @@ By its shape alone the second one would be a false alarm, they say. The extra qu
 
 Their worry about that test: a writer can accept "sometimes" in the sentence and go on in the old strong tone in the next paragraph. So a rule that reads only the flagged sentence would miss it. It has to look at what the text builds on it afterwards.
 
+**A case that isn't in the table** (jimmyhagen, comment 46551577, 2026-12-28, after reading the four labels above and leaving them as they are). A sentence can pass alone and fail because of the paragraph before it. An example, made up by us: "They don't say where the number came from." Alone that is barely a claim. After "I went through my last 30 replies", it is a claim about 30 replies.
+
+So a rule has to read upwards as well as downwards. The four sentences can't test that, because they were saved without the paragraph they stood in. From now on a sentence goes in together with the paragraph before it and the one after it.
+
 There is no rule yet. When there is one, these four get scored first, and the score goes here whichever way it comes out. Four sentences can show a rule is wrong. They can't show it's right.
