@@ -142,13 +142,28 @@ One thing did show. The code section of the library grew from 119,478 to 164,504
 
 It flags 25 of the 552 packages with a compiled file in both versions, 4.5%. The first count said 31, and six of those were my mistake: these Python packages now ship two builds, and I had added them together. I found that by reading the hits, fixed it, and counted all 600 again. In 17 of the 25 a file grew more than xz did, both in bytes and in percent.
 
-anacron isn't flagged (its code grew 58%, but only by 9,929 bytes). So growth on its own flags about one update in 22 here, finds one backdoor of the two, and was made from that one. These are big steps, from Debian 13 to unstable. Between two neighbouring versions there should be fewer, but I haven't counted that.
+anacron isn't flagged (its code grew 58%, but only by 9,929 bytes). So growth on its own flags about one update in 22 here, finds one backdoor of the two, and was made from that one. These are big steps, from Debian 13 to unstable.
+
+A backdoor goes in between two neighbouring versions, so `neighbours.py` compares each package in unstable with the one right before it, from snapshot.debian.org. It also tries a lower limit, 5,000 bytes instead of 30,000. I set that one so it catches both backdoors, so catching them proves nothing. The open question was how often it's wrong. Guesses first (`GUESS-neighbours.txt`, `GUESS-neighbours-rest.txt`), in two rounds:
+
+```
+python3 neighbours.py old.deb new.deb
+```
+
+| At least 30% more code, and | anacron 2.3-45 to 2.3-46 | xz 5.4.5-0.3 to 5.6.0-0.1 | 188 packages | the other 368 |
+|---|---|---|---|---|
+| 30,000 bytes | not flagged | flagged | 0 (guess 1, 0 to 4) | 0 (guess 1, 0 to 4) |
+| 5,000 bytes | flagged | flagged | 1 (guess 3, 0 to 8) | 4 (guess 3, 0 to 9) |
+
+The five are `login`, `mount`, `util-linux`, `util-linux-extra` and `cups-filters`. The first four are one update: they're built from the same source, util-linux 2.42.4. In `login` I read the new texts, and they look like shared helper code that `nologin` didn't have before. I didn't read the code of any of the five.
+
+So this is the only check here that sees both backdoors, and it flags 5 of 556 updates, about 1 in 110. It looks at one update per package. Someone who follows every update of a whole system will see more flags than that. And a backdoor under 5,000 bytes, or one in a new file, gets past it.
 
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from. It missed the only other one I tried, xz.
 - It misses about 1 in 10 random hashes, mostly ones with few digits. `--selftest` shows the share.
-- Every check here but `growth.py` needs a text or a function name it can read. A program that hides both gets past them, as xz did.
+- Every check here but `growth.py` and `neighbours.py` needs a text or a function name it can read. A program that hides both gets past them, as xz did.
 - It's easy to dodge: split the text in two, or store it as plain bytes or as hex.
 - A flag means "someone should read this". Many honest programs hold keys and hashes.
 - It compares whole packages, so text that moves from one file to another isn't new.
