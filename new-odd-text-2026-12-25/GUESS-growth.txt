@@ -1,0 +1,7 @@
+2026-12-28, before counting. The code in xz's library grew 38% (45,026 bytes) when the backdoor went in. I saw that after the fact, so the limits below are drawn around it.
+Rule: a compiled file whose code grew by at least 30% and at least 30,000 bytes since the older version. Same folder, same name apart from the version number.
+Sample: the 600 packages in popular.json, Debian 13 to unstable as they are today. All are taken as clean; I can't check that.
+Guesses, in packages, out of about 556:
+- flagged: 25 (10 to 60)
+- anacron 2.3-45 to 2.3-46: not flagged
+If it flags more than 60, growth says too little on its own, and I say so.
