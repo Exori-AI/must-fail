@@ -18,7 +18,7 @@ def code(deb):
                 b = open(p, 'rb').read()
                 if b[:4] != b'\x7fELF': continue
                 k = re.sub(r'[-.]?\d[\d.]*', '', os.path.relpath(p, d))
-                out[k] = out.get(k, 0) + sum(s['sh_size'] for s in ELFFile(io.BytesIO(b)).iter_sections() if s['sh_flags'] & 4)
+                out[k] = max(out.get(k, 0), sum(s['sh_size'] for s in ELFFile(io.BytesIO(b)).iter_sections() if s['sh_flags'] & 4))  # the largest: the first count added up two Python builds
     return out
 
 

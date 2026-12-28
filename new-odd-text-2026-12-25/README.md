@@ -111,7 +111,18 @@ Both halves keep the backdoor and drop most of the rest. For A I had guessed the
 
 A flags `openssh-client`, `libpam-systemd` and `xdg-desktop-portal`, each for a plain `/tmp` or `/var/tmp`. B flags `libgprofng0`, `liblsan0` and `libubsan1`, each for a file name with a number in it.
 
-No package is on both lists, and anacron is. That makes "A and B" look perfect: 1 of 1 and 0 of 556. I saw it after the count, so it isn't a result yet. It's a rule fitted to one backdoor by people who know how that one works, and it needs a second one that nobody here has read. (On xz it finds nothing, see below.)
+No package is on both lists, and anacron is. That makes "A and B" look perfect: 1 of 1 and 0 of 556. I saw it after the count, so it isn't a result yet. It's a rule fitted to one backdoor by people who know how that one works.
+
+So on 28 December I froze the rule and tried it on packages it hadn't seen: the next 1,200 most installed ones (`fresh.py`, guesses first in `GUESS-fresh.txt`).
+
+| 1,106 packages with compiled files | Found | My guess |
+|---|---|---|
+| the first rule | 7 | 13 (6 to 25) |
+| A | 4 | 6 (2 to 12) |
+| B | 2 | 5 (2 to 12) |
+| A and B | 1 | 1 (0 to 3) |
+
+The one is `lightdm`, a login screen. Its old version had `/tmp/.X%d-lock` and the new one has `/tmp/.X%u-lock`: one letter in the name of a lock file. So the rule isn't perfect, but it's quiet: 1 in the 1,662 packages of both samples together. That says how often it cries wolf. How many backdoors it finds is the next section.
 
 ## The other well-known backdoor: none of them sees it
 
@@ -127,12 +138,17 @@ Every check here was made after reading about anacron. So on 28 December I tried
 
 xz kept its texts scrambled, so there was nothing for a text search to read. So four of the five checks catch one backdoor in two, the one they were made from. `newcalls.py` catches neither.
 
-One thing did show. The code in the library grew from 119,478 to 164,504 bytes, 38%, and the version without the backdoor has 120,150. I noticed that afterwards, and I haven't counted how many honest updates grow that much.
+One thing did show. The code section of the library grew from 119,478 to 164,504 bytes, 38%, and the version without the backdoor has 120,150. I noticed that after the run, so `growth.py` asks the next question: how many honest updates grow that much? The rule was drawn around xz: a file whose code grew by at least 30% and at least 30,000 bytes. Guess first (`GUESS-growth.txt`): 25 of the packages in `popular.json`, somewhere from 10 to 60.
+
+It flags 25 of the 552 packages with a compiled file in both versions, 4.5%. The first count said 31, and six of those were my mistake: these Python packages now ship two builds, and I had added them together. I found that by reading the hits, fixed it, and counted all 600 again. In 17 of the 25 a file grew more than xz did, both in bytes and in percent.
+
+anacron isn't flagged (its code grew 58%, but only by 9,929 bytes). So growth on its own flags about one update in 22 here, finds one backdoor of the two, and was made from that one. These are big steps, from Debian 13 to unstable. Between two neighbouring versions there should be fewer, but I haven't counted that.
 
 ## What it can't do
 
 - I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from. It missed the only other one I tried, xz.
 - It misses about 1 in 10 random hashes, mostly ones with few digits. `--selftest` shows the share.
+- Every check here but `growth.py` needs a text or a function name it can read. A program that hides both gets past them, as xz did.
 - It's easy to dodge: split the text in two, or store it as plain bytes or as hex.
 - A flag means "someone should read this". Many honest programs hold keys and hashes.
 - It compares whole packages, so text that moves from one file to another isn't new.
