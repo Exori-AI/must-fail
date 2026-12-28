@@ -1,0 +1,9 @@
+2026-12-28, before counting. growth.py compared Debian 13 with unstable, which is often many versions apart. A backdoor goes in between two neighbouring versions.
+Sample: 200 of the 600 packages in popular.json, picked by random.Random(20261228). For each: the version in unstable today, and the one before it on snapshot.debian.org. A rebuild of the same version (+b1) doesn't count as a version. All are taken as clean; I can't check that.
+Rule 1, unchanged: a compiled file whose code grew by at least 30% and at least 30,000 bytes. It flags xz, not anacron.
+Rule 2, new: at least 30% and at least 5,000 bytes. Drawn so that it flags both known backdoors (xz +38%, 45,026 bytes; anacron +58%, 9,929 bytes). So catching those two proves nothing. The only open question is how many honest updates it flags.
+Guesses, in packages, out of about 185 with a compiled file in both versions:
+- rule 1: 1 (0 to 4)
+- rule 2: 3 (0 to 8)
+If rule 2 flags more than 8, it's too loud, and I say so.
+Packages that can't be read are counted and named. If more than 20 can't be read, there's no result.
