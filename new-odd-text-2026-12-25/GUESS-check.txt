@@ -1,0 +1,12 @@
+Written 2026-12-28 before any count of check.py. The updates are the 556 of neighbours.json and neighbours-rest.json.
+
+Already known: the size check flags 5 of these 556 (README). So that part is no guess.
+Not known: what the other two checks do on these small steps. On the big step, Debian 13 to unstable, the text check flagged 9 of 556
+and the open-folder rule ("A and B") 0 of 556.
+
+My guesses:
+  new random-looking text: 3 updates (0 to 8)
+  new open-folder path:    0 updates (0 to 1)
+  flagged by at least one: 8 updates (5 to 13)
+
+Known before this count: check.py flags anacron 2.3-45 to 2.3-46 with all three checks, and liblzma5 5.4.5-0.3 to 5.6.0-0.1 with the size check only.

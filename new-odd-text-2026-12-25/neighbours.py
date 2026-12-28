@@ -50,7 +50,9 @@ def one(j):
 
 if __name__ == '__main__':
     if len(sys.argv) == 3:
-        k, hit = grew(growth.code(sys.argv[1]), growth.code(sys.argv[2])); print(k, 'files compared;', hit or 'none grew enough'); sys.exit(2 if not k else 1 if hit else 0)
+        try: k, hit = grew(growth.code(sys.argv[1]), growth.code(sys.argv[2]))
+        except Exception as e: print('no answer:', type(e).__name__, e); sys.exit(2)  # a crash would exit 1, which reads as flagged
+        print(k, 'files compared;', hit or 'none grew enough'); sys.exit(2 if not k else 1 if hit else 0)
     from fresh import idx
     s = idx('sid'); rest = '--rest' in sys.argv; A = [x[0] for x in json.load(open('popular.json'))]
     P = random.Random(20261228).sample(A, 200); P = [n for n in A if n not in P] if rest else P; gone = [n for n in P if n not in s]
