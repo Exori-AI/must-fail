@@ -1,0 +1,20 @@
+Written 2026-12-28, before downloading, building or comparing anything.
+
+A fourth known backdoor: UnrealIRCd 3.2.8.1, a chat server. Somebody swapped the source archive on its download mirrors in November 2009, and it was found in June 2010.
+check.py is frozen for this: the four checks and limits of commit 10d178c. It's the first backdoor it meets that no check in it was made or picked from.
+
+What I know from memory, not looked up again: a line sent to the server that starts with AB is handed to system(). The change was dressed up as debug code,
+a few lines in two files. I know that, so this is a guess by somebody who knows how the backdoor works. I don't know whether the original already asks for system().
+
+The two archives, seen by file name only: Unreal3.2.8.1.tar.gz on unrealircd.org and Unreal3.2.8.1_backdoor.tar.gz in github.com/Ranger11Danger/Unreal3.2.8.1_docker.
+I check both against the checksums in the 2010 advisory. If they don't match, there's no result.
+I compile the server's own source files the same way twice, and don't run either program.
+
+My guesses:
+  code grew a lot:                       quiet, under 300 bytes more
+  new random-looking text:               quiet
+  new open-folder path:                  quiet
+  new function that can start a program: flags system. 3 in 4 sure. If the original already asks for system(), it's quiet.
+  so check.py as a whole:                flagged, 3 in 4 sure, on that one check alone.
+
+Whatever comes out, check.py stays as it is, and the result goes in the README either way.
