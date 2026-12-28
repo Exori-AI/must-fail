@@ -1,4 +1,5 @@
 """How often does check.py flag an ordinary update? The same 556 updates as neighbours.py, same versions. Guess first: GUESS-check.txt.
+The saved count is from when check.py had three checks; newcallscount.py has the fourth.
 python3 checkcount.py   writes checkcount.json. Downloads both versions from snapshot.debian.org, unpacks, deletes, never runs them.
 Exit 2 when more than one in ten can't be read: then there's no result."""
 import hashlib, json, sys, tempfile, urllib.parse as q
@@ -27,7 +28,7 @@ if __name__ == '__main__':
     json.dump(r, open('checkcount.json', 'w'), indent=0); bad = [x for x in r if x[3] is None]; ok = [x for x in r if x[3]]
     hit = [x for x in ok if any(h for _, h in x[4])]
     print(len(S), 'updates;', len(bad), 'could not be read;', len(ok), 'compared;', len(hit), 'flagged by at least one check')
-    for i in range(3): print('  ', ok[0][4][i][0] + ':', sum(bool(x[4][i][1]) for x in ok))
+    for i in range(len(ok[0][4])): print('  ', ok[0][4][i][0] + ':', sum(bool(x[4][i][1]) for x in ok))
     for x in hit: print(*x[:3], [(c, h[:4]) for c, h in x[4] if h], sep=' | ')
     for x in bad: print('NOT READ', x[0], x[4])
     if len(bad) > len(S) / 10: print('NO RESULT: too many missing'); sys.exit(2)

@@ -9,16 +9,19 @@ pip install pyelftools
 python3 check.py old.deb new.deb
 ```
 
-Old versions are at [snapshot.debian.org](https://snapshot.debian.org/package/anacron/). It runs three checks, and any one of them is enough for a flag:
+Old versions are at [snapshot.debian.org](https://snapshot.debian.org/package/anacron/). It runs four checks, and any one of them is enough for a flag:
 
 | | anacron, 2026 | xz, 2024 | vsftpd, 2011 | 556 ordinary updates |
 |---|---|---|---|---|
 | a compiled file has at least 30% and 5,000 bytes more code | flagged | flagged | quiet | 5 |
 | new long random-looking text | flagged | quiet | quiet | 4 |
 | new text with an open folder like `/tmp` in it, in a file that can start a program ([the exact rule](#asking-what-the-same-file-does-with-the-folder)) | flagged | quiet | quiet | 0 |
-| `check.py`, all three | flagged | flagged | **quiet** | 9 |
+| new function that can start a program | quiet | quiet | flagged | 1 |
+| `check.py`, all four | flagged | flagged | flagged | 10 |
 
-So it misses one known backdoor of the three, and that's [the only one it wasn't made from](#a-third-backdoor-which-checkpy-misses). The ordinary updates are 556 packages in Debian unstable, each compared with the version right before it (`checkcount.py`, every hit in `checkcount.json`). My guess was 8, somewhere from 5 to 13 (`GUESS-check.txt`). I read all seven flagged texts: names, words stuck together, and one that looks like the build ID Go writes into its programs. I didn't read the code of any of the 9.
+All three backdoors flagged sounds better than it is. The first three checks were made from anacron and xz, and they [missed vsftpd](#a-third-backdoor-which-the-first-three-checks-miss). I added the fourth because it saw that one. So nothing here shows how `check.py` does on a backdoor it wasn't built around.
+
+The ordinary updates are 556 packages in Debian unstable, each compared with the version right before it (`checkcount.py` and `newcallscount.py`, every hit in the `.json` files next to them). For the first three checks together I found 9 and had guessed 8 (`GUESS-check.txt`). For the fourth I found 1 and had guessed 2 (`GUESS-newcallscount.txt`). I read all seven flagged texts: names, words stuck together, and one that looks like the build ID Go writes into its programs. I didn't read the code of any of the 10.
 
 To see it flag something, try the anacron update. **The second file holds the backdoor. Don't install it.**
 
@@ -28,7 +31,7 @@ curl -fo new.deb https://snapshot.debian.org/file/a2cd24854e4e1865e78cc20f9d88f9
 python3 check.py old.deb new.deb
 ```
 
-It exits with 0 when it's quiet, 1 when it flags something and 2 when it couldn't compare. A flag means "someone should read this". Quiet doesn't mean safe: all three rules were made after reading how a known backdoor worked, and [what gets past them](#what-it-cant-do) is a long list.
+It exits with 0 when it's quiet, 1 when it flags something and 2 when it couldn't compare. A flag means "someone should read this". Quiet doesn't mean safe: every rule was made or picked after reading how a known backdoor worked, and [what gets past them](#what-it-cant-do) is a long list.
 
 The rest of this page is how each check was made, what it missed, and the ones that didn't work out.
 
@@ -189,9 +192,9 @@ The five are `login`, `mount`, `util-linux`, `util-linux-extra` and `cups-filter
 
 So this is the only check here that sees both of these backdoors, and it flags 5 of 556 updates, about 1 in 110. It looks at one update per package. Someone who follows every update of a whole system will see more flags than that. And a backdoor under 5,000 bytes, or one in a new file, gets past it.
 
-## A third backdoor, which `check.py` misses
+## A third backdoor, which the first three checks miss
 
-By now two of the three checks in `check.py` had been made from anacron and the size limit from anacron and xz. So I took a backdoor none of them was made from: vsftpd 2.3.4, where somebody put a changed source archive on the official download site in July 2011. Guesses first (`GUESS-vsftpd.txt`).
+`check.py` first had three checks: two made from anacron, and the size limit from anacron and xz. So I took a backdoor none of them was made from: vsftpd 2.3.4, where somebody put a changed source archive on the official download site in July 2011. Guesses first (`GUESS-vsftpd.txt`).
 
 It was never a Debian package as far as I know, so `thirdcase.py` downloads the original source and the changed one, compiles both the same way, and compares them. It runs neither.
 
@@ -204,11 +207,13 @@ It was never a Debian package as far as I know, so `thirdcase.py` downloads the 
 
 The whole backdoor is 304 bytes of code here. A size limit low enough to see that would flag a lot of ordinary updates.
 
-`newcalls.py` is the check that missed both others. It isn't in `check.py` yet: its 8 of 556 comes from the big steps between Debian 13 and unstable, and I haven't counted it on neighbouring versions. Run it as well until then. It only helps for a program that couldn't start others before.
+`newcalls.py` missed both others. I had written it after jimmy-hagen's question, before I looked at vsftpd. So I counted it on the same 556 neighbouring updates, guess first: one, `libuv1t64`, gained a function that can start a program, and it had another one already. I had said it goes into `check.py` at 5 or fewer, and now it's in.
+
+It only helps for a program that didn't already ask for that function, and it sees nothing in programs that ask for no outside function at all, like most written in Go.
 
 ## What it can't do
 
-- I wrote each rule after reading how a backdoor worked. `check.py` has caught the two it was made from and missed the one it wasn't. Three cases is very few.
+- I wrote each rule after reading how a backdoor worked. The first three checks caught the two they were made from and missed the one they weren't. Three cases is very few.
 - It misses about 1 in 10 random hashes, mostly ones with few digits. `--selftest` shows the share.
 - Every check here but `growth.py` and `neighbours.py` needs a text or a function name it can read. A program that hides both gets past them, as xz did.
 - It's easy to dodge: split the text in two, or store it as plain bytes or as hex.

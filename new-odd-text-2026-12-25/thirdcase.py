@@ -4,7 +4,7 @@ packs them as .deb files, compares, deletes them. Never runs them, nor any scrip
 so an empty stand-in for the password library is enough to link against.
 Needs pyelftools, dpkg-deb and a C compiler (CC="..." picks one). Exit 2 when the control fails or something doesn't compile."""
 import filecmp, glob, io, os, re, shlex, subprocess, sys, tarfile, tempfile, urllib.request as u
-import check, growth, newcalls
+import check, growth
 URL = 'https://codeload.github.com/nikdubois/vsftpd-2.3.4-infected/tar.gz/'
 CLEAN, BAD = '311e7b9a3976f02e5d3274d5dae8df3728a8c221', 'e084c9543947d9509ea74731adca427418604cc2'
 CC = shlex.split(os.environ.get('CC', 'cc'))
@@ -38,4 +38,3 @@ if __name__ == '__main__':
         if not ok: print('nothing compared'); sys.exit(2)
         print('bytes of code:', growth.code(old), '->', growth.code(new))
         for n, h in seen: print('check.py,', n + ':', h or 'quiet')
-        print('newcalls.py:', newcalls.compare(old, new)[1] or 'quiet', '| had before:', newcalls.compare(old, new)[2] or 'none')
