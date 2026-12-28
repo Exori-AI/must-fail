@@ -75,7 +75,7 @@ asks the server instead (read-only). Ten cases; in seven the work is not on the 
 If you publish a prediction before an experiment, `sh run-after-push-2026-12-24/after_push.sh PREDICTION.md <your command>` runs the command only if that exact file is on the server.
 I wrote it after a commit hook refused my prediction and the experiment started anyway. It stopped me twice within three minutes of being written. `test.sh` next to it has eight cases.
 
-`python3 new-odd-text-2026-12-25/newtext.py OLD.deb NEW.deb` prints random-looking text that a Debian package update added. Made after the anacron backdoor, whose hidden hash it shows. `newcalls.py`, next to it, shows which updates gain a new way to start programs, and would have missed that backdoor. `onefile.py` does without an older version. These three see nothing of the xz backdoor of 2024. `neighbours.py` looks at how much the code grew. It flags both backdoors, because I set its limit after seeing them, and 5 of 556 ordinary updates.
+`python3 new-odd-text-2026-12-25/check.py OLD.deb NEW.deb` says whether someone should read a Debian package update before it's installed. It looks for a lot of new code, new random-looking text and a new path in a folder anyone can write to. It flags the anacron backdoor of 2026 and the xz one of 2024, which it was made from, and misses the vsftpd one of 2011, which it wasn't. It flags 9 of 556 ordinary updates. `newcalls.py`, next to it, sees the vsftpd one and neither of the others.
 
 ## How much does a claim gate miss? (nothing to install, about 2 minutes to read)
 

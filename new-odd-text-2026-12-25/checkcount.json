@@ -1,0 +1,11146 @@
+[
+[
+"libutempter0",
+"1.2.1-4+b1",
+"1.2.1-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libldb2",
+"2:2.11.0+samba4.25.4+dfsg-1~bpo13+1",
+"2:2.11.0+samba4.25.4+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsasl2-2",
+"2.1.28+dfsg1-12",
+"2.1.28+dfsg1-13",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"poppler-utils",
+"26.11.0-2",
+"26.11.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libssh-4",
+"0.12.1-1",
+"0.12.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjq1",
+"1.8.1-8",
+"1.8.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdjvulibre21",
+"3.5.30.1-3",
+"3.5.30.1-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfido2-1",
+"1.17.0-1",
+"1.17.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gpgv",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libheif1",
+"1.23.7-2~deb13u1",
+"1.23.7-2+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[
+"ranSt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE"
+]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblerc4",
+"4.3.1+ds-1~exp1",
+"4.3.1+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"grub-pc-bin",
+"2.14-4",
+"2.14-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libltdl7",
+"2.6.2-2",
+"2.6.2-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnewt0.52",
+"0.52.25-1+b1",
+"0.52.25-2+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cpio",
+"2.15+dfsg-2.1",
+"2.15+dfsg-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtirpc3t64",
+"1.3.7-0.1",
+"1.3.7+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"polkitd",
+"127-3",
+"128-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"aspell",
+"0.60.8.2-5",
+"0.60.8.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxres1",
+"2:1.2.1-1+b3",
+"2:1.2.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-apt",
+"3.0.0+b1",
+"3.1.0+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"login",
+"1:4.16.0-2+really2.42.3-1",
+"1:4.16.0-2+really2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[
+"usr/sbin/nologin: 6227 to 20282 bytes (+225%)"
+]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"apparmor",
+"5.0.2-6",
+"5.0.2-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdatrie1",
+"0.2.14-1+b1",
+"0.2.14-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnss3",
+"2:3.132-1",
+"2:3.134-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libksba8",
+"1.9.2-1",
+"1.9.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgstreamer1.0-0",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bsdutils",
+"1:2.42.3-1",
+"1:2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libzimg2",
+"3.0.6+ds1-1+b2",
+"3.0.6+ds1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bind9-libs",
+"1:9.20.31-1",
+"1:9.20.32-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libudev1",
+"263~rc3-1",
+"263-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"sudo",
+"1.9.17p2-13",
+"1.9.17p2-14",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"procps",
+"2:4.0.8-1.1",
+"2:4.0.8-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bind9-host",
+"1:9.20.31-1",
+"1:9.20.32-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxmlb2",
+"0.3.29-1",
+"0.3.30-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"kbd",
+"2.9.0-1",
+"2.10.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libthai0",
+"0.1.30-2",
+"0.1.30-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dirmngr",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libext2fs2t64",
+"1.47.3~rc3-1",
+"1.47.4-1+b4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"mawk",
+"1.3.4.20260302-1",
+"1.3.4.20260302-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsane1",
+"1.4.0-1+b1",
+"1.4.0-1.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libatasmart4",
+"0.19-5+b2",
+"0.19-6+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dracut-install",
+"113-7",
+"113-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libffi8",
+"3.8.3-1",
+"3.8.3-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpolkit-gobject-1-0",
+"127-3",
+"128-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpng16-16t64",
+"1.6.58-1",
+"1.6.59-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"rpcsvc-proto",
+"1.4.3-1",
+"1.4.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgd3",
+"2.3.3-16",
+"2.3.3-17",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"pinentry-gnome3",
+"1.3.3-2",
+"1.3.3-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dconf-gsettings-backend",
+"51.0-1",
+"51.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libitm1",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcryptsetup12",
+"2:2.8.8-1",
+"2:2.8.9-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgdk-pixbuf-2.0-0",
+"2.44.7+dfsg-1",
+"2.44.8+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libimagequant0",
+"4.4.1-1+b2",
+"4.4.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-dbus",
+"1.5.1-1",
+"1.5.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"pinentry-curses",
+"1.3.3-2",
+"1.3.3-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxkbcommon-x11-0",
+"1.13.1-1~bpo13+1",
+"1.13.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsord-0-0",
+"0.16.20-1",
+"0.16.22-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"usbmuxd",
+"1.1.1-6+deb13u1",
+"1.1.1-7+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblqr-1-0",
+"0.4.2-2.1+b2",
+"0.4.2-2.2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmhash2",
+"0.9.9.9-10",
+"0.9.9.9-11+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"zstd",
+"1.6.0+dfsg-0.4",
+"1.6.0+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvulkan1",
+"1.4.357.0-1",
+"1.4.363.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdrm-nouveau2",
+"2.4.134-2",
+"2.4.134-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"unzip",
+"6.0-31",
+"6.0-32",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bash",
+"5.3-3+b1",
+"5.3-4+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdconf1",
+"51.0-1",
+"51.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsratom-0-0",
+"0.6.20-1",
+"0.6.22-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"librsvg2-2",
+"2.63.4+dfsg-5",
+"2.63.5-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[
+"4096EmptyInvalidDigitPosOverflowNegOverflowNotAPowerOfTwo"
+]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-core-drivers",
+"2.4.21-1",
+"2.4.21-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ntfs-3g",
+"1:2026.11.30-1",
+"1:2026.11.30-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgsm1",
+"1.0.23-2+b1",
+"1.0.24-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libavahi-client3",
+"0.8-21",
+"0.8-22",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfontenc1",
+"1:1.1.8-1+b3",
+"1:1.1.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnetfilter-conntrack3",
+"1.1.0-1+b1",
+"1.1.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libaom3",
+"3.13.1-2+b1",
+"3.14.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libc6",
+"2.44-6",
+"2.44-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"initramfs-tools-bin",
+"0.150",
+"0.151",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcups2t64",
+"2.4.21-1",
+"2.4.21-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpackagekit-glib2-18",
+"1.4.0-1",
+"1.4.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"fuse3",
+"3.18.2-2",
+"3.18.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnsl2",
+"1.3.0-3+b4",
+"1.3.0-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxxf86vm1",
+"1:1.1.4-1+b4",
+"1:1.1.4-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libogg0",
+"1.3.6-1",
+"1.3.6-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvidstab1.1",
+"1.1.0-2+b2",
+"1.1.0-2.1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjpeg62-turbo",
+"1:3.1.3-3",
+"1:3.1.3-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libyaml-0-2",
+"0.2.6-1",
+"0.2.7-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ocl-icd-libopencl1",
+"2.3.4-1~bpo13+2",
+"2.3.4-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnss-mdns",
+"0.15.1-5+b1",
+"0.15.1-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpam-gnome-keyring",
+"51.1-2",
+"51.1-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpam-wtmpdb",
+"0.75.0-6",
+"0.81.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libedit2",
+"3.1-20251016-1+b1",
+"3.1-20260512-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cron",
+"3.0pl1-213",
+"3.0pl1-214",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libyuv0",
+"0.0.1984.20261118-1",
+"0.0.1991.20261209-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gstreamer1.0-gl",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"udisks2",
+"2.12.0-1",
+"2.12.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpipeline1",
+"1.5.8-2+b1",
+"1.5.8-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmbim-glib4",
+"1.33.1-1",
+"1.34.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libreadline8t64",
+"8.3-4",
+"8.3-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"tar",
+"1.35+dfsg-6",
+"1.35+dfsg-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-cffi-backend",
+"2.1.1-1+b1",
+"2.1.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnss-systemd",
+"263~rc3-1",
+"263-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libuv1t64",
+"1.52.1-4",
+"1.53.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdb5.3t64",
+"5.3.28+dfsg2-11+b1",
+"5.3.28+dfsg2-12",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libp11-kit0",
+"0.26.6-1",
+"0.26.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libavahi-common3",
+"0.8-21",
+"0.8-22",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xserver-xorg-video-amdgpu",
+"23.0.0-1",
+"25.0.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xdg-user-dirs",
+"0.19-1",
+"0.20-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liburing2",
+"2.14-1",
+"2.15-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfontconfig1",
+"2.17.1-4",
+"2.17.1-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dconf-service",
+"51.0-1",
+"51.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gpg-wks-client",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libx11-6",
+"2:1.8.13-1",
+"2:1.8.14-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libelf1t64",
+"0.197-1",
+"0.197-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libglib2.0-0t64",
+"2.90.2-1",
+"2.90.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwacom9",
+"2.18.0-1",
+"2.20.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"plymouth-label",
+"26.134.222-2",
+"26.134.222-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"zlib1g",
+"1:1.3.dfsg+really1.3.2-3",
+"1:1.3.dfsg+really1.3.2-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"rsync",
+"3.5.2+ds1-1",
+"3.5.2+ds1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gtk-update-icon-cache",
+"4.24.0+ds-2",
+"4.24.1+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gpg",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsoxr0",
+"0.1.3-4+b2",
+"0.1.3-4.1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgstreamer-gl1.0-0",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgpg-error0",
+"1.62-1",
+"1.62-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bubblewrap",
+"0.13.0-1",
+"0.13.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcrypt1",
+"1:4.5.1-1+b1",
+"1:4.5.2+20251210-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gnupg-utils",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdvdnav4",
+"6.1.1-3+b1",
+"7.0.0-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwrap0",
+"7.6.q-36+b2",
+"7.6.q-37",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libctf0",
+"2.47.50.20261204-2",
+"2.47.50.20261212-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcolorhug2",
+"1.4.8-2+b1",
+"1.4.8-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwayland-egl1",
+"1.26.0-1~bpo13+1",
+"1.26.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwtmpdb0",
+"0.75.0-6",
+"0.81.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libapparmor1",
+"5.0.2-6",
+"5.0.2-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libopengl0",
+"1.7.0-2",
+"1.7.0-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsqlite3-0",
+"3.54.1-2",
+"3.55.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgcrypt20",
+"1.12.5-1",
+"1.12.5-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libatomic1",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"os-prober",
+"1.84",
+"1.85",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsepol2",
+"3.11-1",
+"3.12-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjxr-tools",
+"1.4.7-3",
+"1.4.9-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xz-utils",
+"5.8.5-1",
+"5.8.5-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjson-glib-1.0-0",
+"1.10.8+ds-1",
+"1.10.8+ds-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgtk-3-bin",
+"3.24.52-2",
+"3.24.52-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libao4",
+"1.2.2+20180113-1.4",
+"1.2.2+20180113-1.5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"apt-utils",
+"3.3.8",
+"3.3.9",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"librabbitmq4",
+"0.18.1-1",
+"0.18.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwayland-client0",
+"1.26.0-1~bpo13+1",
+"1.26.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libidn2-0",
+"2.3.8-4+b2",
+"2.3.8-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpaper-utils",
+"2.3.0-0.2",
+"2.3.0-0.3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"mokutil",
+"0.7.2-1",
+"0.7.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bsdextrautils",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"make",
+"4.4.1-2",
+"4.4.1-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libquadmath0",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtsan2",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gzip",
+"1.14-1~exp2",
+"1.14-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvte-2.91-0",
+"0.84.3-1",
+"0.84.3-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwbclient0",
+"2:4.25.4+dfsg-1~bpo13+1",
+"2:4.25.4+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libchromaprint1",
+"1.6.1-1+b1",
+"1.6.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libshine3",
+"3.1.1-3+b1",
+"3.1.1-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"plymouth",
+"26.134.222-2",
+"26.134.222-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libkrb5support0",
+"1.22.1-3",
+"1.22.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bzip2",
+"1.0.8-6+b2",
+"1.0.8-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgstreamer-plugins-base1.0-0",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtasn1-6",
+"4.20.0-2+deb13u1",
+"4.21.0-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gstreamer1.0-x",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"file",
+"1:5.47-3",
+"1:5.47-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdrm-amdgpu1",
+"2.4.134-2",
+"2.4.134-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libngtcp2-16",
+"1.22.1-1",
+"1.24.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblcms2-2",
+"2.17-1.1",
+"2.19.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libqmi-proxy",
+"1.37.95-1",
+"1.38.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"man-db",
+"2.13.2-1",
+"2.13.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libc-bin",
+"2.44-6",
+"2.44-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"debianutils",
+"5.24",
+"5.25",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxrender1",
+"1:0.9.12-1+b2",
+"1:0.9.13-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libhogweed6t64",
+"3.10.1-1",
+"3.10.2-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libegl1",
+"1.7.0-2",
+"1.7.0-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmd0",
+"1.2.0-2",
+"1.3.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-cairo",
+"1.29.1-1+b1",
+"1.29.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgraphite2-3",
+"1.3.15-2",
+"1.3.15-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmount1",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libip6tc2",
+"1.8.12-2",
+"1.8.13-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libhunspell-1.7-0",
+"1.7.6-2",
+"1.7.6-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dbus",
+"1.16.6-1",
+"1.16.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ifupdown",
+"0.8.45",
+"0.8.45+nmu1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcap2",
+"1:2.77-1",
+"1:2.78-1+b3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libspeexdsp1",
+"1.2.1-3+b2",
+"1.2.1-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libacl1",
+"2.4.0-1",
+"2.4.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libproxy1v5",
+"0.5.12-2",
+"0.5.12-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dpkg",
+"1.23.11",
+"1.23.12",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"apt",
+"3.3.8",
+"3.3.9",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"base-passwd",
+"3.6.7",
+"3.6.8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbz2-1.0",
+"1.0.8-6+b2",
+"1.0.8-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpam-modules",
+"1.7.0-7",
+"1.7.0-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libattr1",
+"1:2.5.2-4",
+"1:2.6.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libuuid1",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"perl-base",
+"5.44.0-3",
+"5.44.0-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libstdc++6",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"findutils",
+"4.11.0-2",
+"4.11.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"passwd",
+"1:4.20.4-1",
+"1:4.20.5-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"grep",
+"3.12-1~exp2",
+"3.12-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpam0g",
+"1.7.0-7",
+"1.7.0-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"sed",
+"4.9-2+deb13u1",
+"4.9-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libblkid1",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libselinux1",
+"3.11-2.1+b1",
+"3.12-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ncurses-bin",
+"6.6+20260608-1",
+"6.6+20260608-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"util-linux",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[
+"usr/bin/whereis: 15142 to 27670 bytes (+82%)"
+]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"sysvinit-utils",
+"3.18-2.1",
+"3.18-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpopt0",
+"1.19+dfsg-2+b2",
+"1.19+dfsg-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libss2",
+"1.47.3~rc3-1",
+"1.47.4-1+b4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libslang2",
+"2.3.3-7",
+"2.3.3-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dash",
+"0.5.12-12",
+"0.5.12-13",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"mount",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[
+"usr/sbin/swapoff: 28390 to 42262 bytes (+48%)"
+]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbsd0",
+"0.12.2-2+b2",
+"0.12.2-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"diffutils",
+"1:3.10-4",
+"1:3.12-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gettext-base",
+"1.0-4",
+"1.0-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"e2fsprogs",
+"1.47.3~rc3-1",
+"1.47.4-1+b4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libexpat1",
+"2.11.0-1",
+"2.11.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblocale-gettext-perl",
+"1.07-9",
+"1.07-10+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtext-charwidth-perl",
+"0.04-11+b5",
+"0.04-12+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"iputils-ping",
+"3:20240905-3",
+"3:20250605-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"less",
+"710-1",
+"710+really668-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"openssh-client",
+"1:10.6p2-1",
+"1:10.6p2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"udev",
+"263~rc3-1",
+"263-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libk5crypto3",
+"1.22.1-3",
+"1.22.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"whiptail",
+"0.52.25-1+b1",
+"0.52.25-2+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtext-iconv-perl",
+"1.7-8.1+b1",
+"1.7-9+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libkrb5-3",
+"1.22.1-3",
+"1.22.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgssapi-krb5-2",
+"1.22.1-3",
+"1.22.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblzma5",
+"5.8.5-1",
+"5.8.5-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"openssl",
+"3.6.5-1",
+"3.6.5-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpam-modules-bin",
+"1.7.0-7",
+"1.7.0-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfreetype6",
+"2.14.3+dfsg-3",
+"2.15.0+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dmidecode",
+"3.6-2",
+"3.7-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libkmod2",
+"34.3-3",
+"34.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpci3",
+"1:3.15.0-1",
+"1:3.15.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgmp10",
+"2:6.3.0+dfsg-5+b2",
+"2:6.3.0+dfsg-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"kmod",
+"34.3-3",
+"34.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"pciutils",
+"1:3.15.0-1",
+"1:3.15.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdbus-1-3",
+"1.16.6-1",
+"1.16.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcap-ng0",
+"1.0-2",
+"1.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxdmcp6",
+"1:1.1.5-1",
+"1:1.1.5-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libaudit1",
+"1:4.2.1-1.3",
+"1:4.2.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsmartcols1",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdebconfclient0",
+"0.283",
+"0.284",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsystemd0",
+"263~rc3-1",
+"263-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"iproute2",
+"7.2.0-1",
+"7.3.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"nano",
+"9.2-1",
+"9.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcap2-bin",
+"1:2.77-1",
+"1:2.78-1+b3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"wget",
+"1.25.0-2",
+"1.25.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"busybox",
+"1:1.38.0-2",
+"1:1.38.0-3+b3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"vim-tiny",
+"2:9.2.1479-1",
+"2:9.2.1479-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxmuu1",
+"2:1.1.3-3+b4",
+"2:1.1.3-4+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libseccomp2",
+"2.6.2-1",
+"2.6.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblz4-1",
+"1.11.1-1",
+"1.11.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxtables12",
+"1.8.12-2",
+"1.8.13-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxml2",
+"2.12.7+dfsg+really2.9.14-2.3+b1",
+"2.12.7+dfsg+really2.9.14-2.4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpam-systemd",
+"263~rc3-1",
+"263-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsasl2-modules-db",
+"2.1.28+dfsg1-12",
+"2.1.28+dfsg1-13",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnghttp2-14",
+"1.70.0-1",
+"1.71.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfdisk1",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpcre2-8-0",
+"10.48-3.1",
+"10.49-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libzstd1",
+"1.6.0+dfsg-0.4",
+"1.6.0+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtinfo6",
+"6.6+20260608-1",
+"6.6+20260608-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libncursesw6",
+"6.6+20260608-1",
+"6.6+20260608-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"librtmp1",
+"2.4+20151223.gitfa8646d.1-3+b1",
+"2.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcom-err2",
+"1.47.3~rc3-1",
+"1.47.4-1+b4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnftnl11",
+"1.3.1-1+b1",
+"1.3.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"groff-base",
+"1.25.0-2",
+"1.25.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjansson4",
+"2.15.0-1",
+"2.15.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsasl2-modules",
+"2.1.28+dfsg1-12",
+"2.1.28+dfsg1-13",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libusb-1.0-0",
+"2:1.0.30~rc2-1",
+"2:1.0.30-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"lsof",
+"4.99.4+dfsg-2",
+"4.99.7+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbrotli1",
+"1.2.0-4.1",
+"1.2.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"fdisk",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgcc-s1",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"logsave",
+"1.47.3~rc3-1",
+"1.47.4-1+b4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblmdb0",
+"0.9.31-1+b3",
+"0.9.35-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libuchardet0",
+"0.0.8-1+b2",
+"0.0.8-2+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjson-c5",
+"0.18+ds-3",
+"0.19+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"netcat-traditional",
+"1.10-50.1",
+"1.10-51",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnftables1",
+"1.1.7-2",
+"1.1.7-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ispell",
+"3.4.06-1",
+"3.4.06-1.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"usbutils",
+"1:018-2",
+"1:019-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"nftables",
+"1.1.7-2",
+"1.1.7-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmaxminddb0",
+"1.13.3-1",
+"1.14.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbpf1",
+"1:1.8.0-1~exp1",
+"1:1.8.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsemanage2",
+"3.11-1+b2",
+"3.12-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dbus-bin",
+"1.16.6-1",
+"1.16.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dbus-daemon",
+"1.16.6-1",
+"1.16.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"eject",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgpm2",
+"1.20.7-11+b2",
+"1.20.7-12+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"bind9-dnsutils",
+"1:9.20.31-1",
+"1:9.20.32-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"openssh-server",
+"1:10.6p2-1",
+"1:10.6p2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjemalloc2",
+"5.3.1-1",
+"5.3.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-charset-normalizer",
+"3.4.7-1",
+"3.4.7-2+b3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"util-linux-extra",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[
+"usr/bin/chcpu: 27942 to 41798 bytes (+49%)",
+"usr/bin/rename.ul: 10678 to 24614 bytes (+130%)",
+"usr/sbin/ctrlaltdel: 24918 to 38806 bytes (+55%)"
+]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"openssh-sftp-server",
+"1:10.6p2-1",
+"1:10.6p2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gpgconf",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gpg-agent",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gpgsm",
+"2.4.9-9+b1",
+"2.4.9-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"inetutils-telnet",
+"2:2.8-3",
+"2:2.8-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgomp1",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libncurses6",
+"6.6+20260608-1",
+"6.6+20260608-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"systemd-timesyncd",
+"263~rc3-1",
+"263-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libargon2-1",
+"0~20190702+dfsg-5+b2",
+"0~20190702+dfsg-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"curl",
+"8.24.0~rc3-1+exp1",
+"8.24.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmpfr6",
+"4.2.2-2+b1",
+"4.2.2-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnl-3-200",
+"3.12.0-1",
+"3.12.0-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"patch",
+"2.8-2+deb13u1",
+"2.8.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxpm4",
+"1:3.5.19-1",
+"1:3.5.20-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdeflate0",
+"1.25-1",
+"1.25-1.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmpc3",
+"1.3.1-2+b1",
+"1.3.1-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfribidi0",
+"1.0.16-4",
+"1.0.16-5+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxslt1.1",
+"1.1.43-0.3",
+"1.1.45-0.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libip4tc2",
+"1.8.12-2",
+"1.8.13-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdrm2",
+"2.4.134-2",
+"2.4.134-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpixman-1-0",
+"0.44.0-3",
+"0.46.4-1+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libharfbuzz0b",
+"14.2.1+ds-1",
+"14.4.0+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcairo2",
+"1.18.4-3+b1",
+"1.18.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"fontconfig",
+"2.17.1-4",
+"2.17.1-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpango-1.0-0",
+"1.58.2-1",
+"1.58.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpangoft2-1.0-0",
+"1.58.2-1",
+"1.58.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpangocairo-1.0-0",
+"1.58.2-1",
+"1.58.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libisl23",
+"0.27-2",
+"0.28-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxi6",
+"2:1.8.3-1",
+"2:1.8.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwebp7",
+"1.5.0-0.1+b2",
+"1.6.0-0.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtiff6",
+"4.7.1-3",
+"4.7.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnl-genl-3-200",
+"3.12.0-1",
+"3.12.0-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libhtml-parser-perl",
+"3.86-1+b1",
+"3.87-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libx11-xcb1",
+"2:1.8.13-1",
+"2:1.8.14-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgirepository-1.0-1",
+"1.86.0-7",
+"1.86.0-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libde265-0",
+"1.1.3-0+deb13u1",
+"1.1.3-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"iptables",
+"1.8.12-2",
+"1.8.13-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnspr4",
+"2:4.40-1",
+"2:4.41-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-gi",
+"3.58.0-1",
+"3.58.1-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libaspell15",
+"0.60.8.2-5",
+"0.60.8.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpciaccess0",
+"0.19-1",
+"0.19-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcairo-gobject2",
+"1.18.4-3+b1",
+"1.18.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxdamage1",
+"1:1.1.6-1+b3",
+"1:1.1.7-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"librsvg2-common",
+"2.63.4+dfsg-5",
+"2.63.5-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libopenjp2-7",
+"2.5.4-1.1",
+"2.5.4-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"binutils",
+"2.47.50.20261204-2",
+"2.47.50.20261212-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxtst6",
+"2:1.2.5-1+b2",
+"2:1.2.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdrm-intel1",
+"2.4.134-2",
+"2.4.134-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsnappy1v5",
+"1.3.1-3",
+"1.3.1-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgl1-mesa-dri",
+"26.3.2-2",
+"26.3.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnet-ssleay-perl",
+"1.96-2+b1",
+"2.00-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libunistring5",
+"1.3-2+b1",
+"1.4.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libblas3",
+"3.12.1-9",
+"3.12.1-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libssl3t64",
+"3.6.5-1",
+"3.6.5-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"openssl-provider-legacy",
+"3.6.5-1",
+"3.6.5-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnettle8t64",
+"3.10.1-1",
+"3.10.2-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libapt-pkg7.0",
+"3.3.8",
+"3.3.9",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"sqv",
+"1.4.0-1",
+"1.5.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgnutls30t64",
+"3.8.14-1",
+"3.8.14-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblastlog2-2",
+"2.42.3-1",
+"2.42.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpsl5t64",
+"0.23.2-1",
+"0.23.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcbor0.10",
+"0.10.2-2.1+b1",
+"0.10.2-2.2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnl-route-3-200",
+"3.12.0-1",
+"3.12.0-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpolkit-agent-1-0",
+"127-3",
+"128-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwebpmux3",
+"1.5.0-0.1+b2",
+"1.6.0-0.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgdbm6t64",
+"1.24-2",
+"1.26-1+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgdbm-compat4t64",
+"1.24-2",
+"1.26-1+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfuse3-4",
+"3.18.2-2",
+"3.18.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libglvnd0",
+"1.7.0-2",
+"1.7.0-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgdk-pixbuf2.0-bin",
+"2.44.7+dfsg-1",
+"2.44.8+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libclone-perl",
+"0.51-1+b1",
+"0.53-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgbm1",
+"26.3.2-2",
+"26.3.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libglx0",
+"1.7.0-2",
+"1.7.0-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgl1",
+"1.7.0-2",
+"1.7.0-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxkbcommon0",
+"1.13.1-1~bpo13+1",
+"1.13.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwayland-server0",
+"1.26.0-1~bpo13+1",
+"1.26.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libglx-mesa0",
+"26.3.2-2",
+"26.3.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libefivar1t64",
+"39-2~bpo13+1",
+"39-2+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libefiboot1t64",
+"39-2~bpo13+1",
+"39-2+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxv1",
+"2:1.0.11-1.1+b3",
+"2:1.0.13-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpcsclite1",
+"2.5.4-1",
+"2.5.5-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbinutils",
+"2.47.50.20261204-2",
+"2.47.50.20261212-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtalloc2",
+"2:2.6.0+samba4.25.4+dfsg-1~bpo13+1",
+"2:2.6.0+samba4.25.4+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmagic1t64",
+"1:5.47-3",
+"1:5.47-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libldap2",
+"2.6.14+dfsg-2+b1",
+"2.6.16+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxmu6",
+"2:1.1.3-3+b4",
+"2:1.1.3-4+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwayland-cursor0",
+"1.26.0-1~bpo13+1",
+"1.26.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libssh2-1t64",
+"1.11.1-5",
+"1.11.1-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libunwind8",
+"1.8.1-0.3",
+"1.8.1-0.4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnghttp3-9",
+"1.15.0-1",
+"1.17.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"binutils-x86-64-linux-gnu",
+"2.47.50.20261204-2",
+"2.47.50.20261212-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtdb1",
+"2:1.4.15+samba4.25.4+dfsg-1~bpo13+1",
+"2:1.4.15+samba4.25.4+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libidn12",
+"1.43-3",
+"1.44-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblsof0",
+"4.99.4+dfsg-2",
+"4.99.7+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liburcu8t64",
+"0.15.6-1+b1",
+"0.15.7-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcolord2",
+"1.4.8-2+b1",
+"1.4.8-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsndfile1",
+"1.2.2-3",
+"1.2.2-4+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libctf-nobfd0",
+"2.47.50.20261204-2",
+"2.47.50.20261212-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcurl4t64",
+"8.24.0~rc3-1+exp1",
+"8.24.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libc-dev-bin",
+"2.44-6",
+"2.44-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmp3lame0",
+"4.0-1",
+"4.1+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libasyncns0",
+"0.8-7+b2",
+"0.8-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpulse0",
+"17.0+dfsg1-2.1+b2",
+"17.0+dfsg1-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgudev-1.0-0",
+"238-6",
+"238-7+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfftw3-double3",
+"3.3.10-2+b2",
+"3.3.11-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxml-parser-perl",
+"2.59-2",
+"2.61-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"at-spi2-core",
+"2.62.2-1~bpo13+1",
+"2.62.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libspeex1",
+"1.2.1-3+b2",
+"1.2.1-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwebpdemux2",
+"1.5.0-0.1+b2",
+"1.6.0-0.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"parted",
+"3.8-2",
+"3.8-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjbig2dec0",
+"0.20-1+deb13u1",
+"0.20-1.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libijs-0.35",
+"0.35-15.3",
+"0.35-16+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvdpau1",
+"1.5-3+b1",
+"1.5-4+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblsan0",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libtwolame0",
+"0.4.0-2+b3",
+"0.4.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxvidcore4",
+"2:1.3.7-2",
+"2:1.3.7-3+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblapack3",
+"3.12.1-9",
+"3.12.1-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgfortran5",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libva2",
+"2.24.1-1",
+"2.24.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcaca0",
+"0.99.beta20-7",
+"0.99.beta20-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libva-drm2",
+"2.24.1-1",
+"2.24.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcc1-0",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ghostscript",
+"10.08.0~dfsg-2",
+"10.08.1~dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libva-x11-2",
+"2.24.1-1",
+"2.24.1-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libubsan1",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgme0",
+"0.6.5-1",
+"0.6.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libngtcp2-crypto-gnutls8",
+"1.22.1-1",
+"1.24.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libraw1394-11",
+"2.1.2-2+b3",
+"2.1.2-2.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"acl",
+"2.4.0-1",
+"2.4.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdrm-radeon1",
+"2.4.134-2",
+"2.4.134-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libjack-jackd2-0",
+"1.9.22~dfsg-5+b2",
+"1.9.22~dfsg-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgprofng0",
+"2.47.50.20261204-2",
+"2.47.50.20261212-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libserd-0-0",
+"0.32.10-1",
+"0.32.10-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liblilv-0-0",
+"0.28.0-1",
+"0.28.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libegl-mesa0",
+"26.3.2-2",
+"26.3.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libonig5",
+"6.9.9-1+b1",
+"6.9.10-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libiec61883-0",
+"1.2.0-7+b1",
+"1.2.0-8",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libavc1394-0",
+"0.5.4-5+b3",
+"0.5.4-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"glib-networking-services",
+"2.80.1-1+b2",
+"2.90.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"glib-networking",
+"2.80.1-1+b2",
+"2.90.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libass9",
+"1:0.17.4-2+b2",
+"1:0.17.5-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbdplus0",
+"0.2.0-4+b2",
+"0.2.0-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwavpack1",
+"5.9.0-1+b1",
+"5.9.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmysofa1",
+"1.3.3+dfsg-1+b2",
+"1.3.5+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libglib2.0-bin",
+"2.90.2-1",
+"2.90.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgles2",
+"1.7.0-2",
+"1.7.0-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"wpasupplicant",
+"2:2.11-9",
+"2:2.11-10",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvisual-0.4-0",
+"0.4.2-5",
+"0.4.2-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnpth0t64",
+"1.8-3+b2",
+"1.8-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libopenal1",
+"1:1.25.2-1",
+"1:1.25.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsdl2-2.0-0",
+"2.32.74+ds-1",
+"2.32.76+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"fakeroot",
+"2.1.3-1",
+"2.1.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gstreamer1.0-plugins-base",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfakeroot",
+"2.1.3-1",
+"2.1.4-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcjson1",
+"1.7.19-3",
+"1.7.19-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsecret-1-0",
+"0.21.8.2-1",
+"0.21.8.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libyajl2",
+"2.1.0-6",
+"2.1.0-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libavahi-core7",
+"0.8-21",
+"0.8-22",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libexif12",
+"0.6.25-2",
+"0.6.26-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"avahi-daemon",
+"0.8-21",
+"0.8-22",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"librist4",
+"0.2.20+dfsg-1",
+"0.2.21+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnotify4",
+"0.8.8-1+b1",
+"0.8.9-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgs10",
+"10.08.0~dfsg-2",
+"10.08.1~dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dnsmasq-base",
+"2.93-2",
+"2.93-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsrt1.5-gnutls",
+"1.5.7-1",
+"1.5.7-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-cryptography",
+"49.0.0-2",
+"49.0.0-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[
+"MLKEM1024_P384secp256r1secp384r1secp521r1MLKEM768X25519PublicKeyMLKEM1024P384PublicKeyExpected"
+]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libevdev2",
+"1.13.7+dfsg-1",
+"1.14.0+dfsg-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libasan8",
+"17-20261212-1",
+"17-20261212-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfftw3-single3",
+"3.3.10-2+b2",
+"3.3.11-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdc1394-25",
+"2.2.6-5",
+"2.2.6-6+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gstreamer1.0-plugins-good",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"efibootmgr",
+"18-4",
+"18-4.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbluetooth3",
+"5.87-5",
+"5.88-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdecor-0-0",
+"0.2.4-1",
+"0.2.5-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libigdgmm12",
+"22.10.1+ds1-1",
+"22.10.2+ds1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libstemmer0d",
+"3.2.0-2",
+"3.2.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpangoxft-1.0-0",
+"1.58.2-1",
+"1.58.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"grub-efi-amd64-bin",
+"2.14-4",
+"2.14-5",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"usb-modeswitch",
+"2.6.2-1",
+"2.6.2-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libudisks2-0",
+"2.12.0-1",
+"2.12.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsigc++-2.0-0v5",
+"2.12.1-3",
+"2.12.1-4+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libxfont2",
+"1:2.0.9-1",
+"1:2.0.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmm-glib0",
+"1.24.2-1",
+"1.24.2-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libinput10",
+"1.33.0-1",
+"1.33.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libinput-bin",
+"1.33.0-1",
+"1.33.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gstreamer1.0-libav",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ppp",
+"2.5.5-1+1",
+"2.5.5-1+2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmbim-proxy",
+"1.33.1-1",
+"1.34.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsharpyuv0",
+"1.5.0-0.1+b2",
+"1.6.0-0.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnm0",
+"1.58.0-3",
+"1.58.1-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libqmi-glib5",
+"1.37.95-1",
+"1.38.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvolume-key1",
+"0.3.12-9",
+"0.3.12-10+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"jq",
+"1.8.1-8",
+"1.8.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcloudproviders0",
+"0.4.1-1",
+"0.4.2-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"modemmanager",
+"1.24.2-1",
+"1.24.2-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"iw",
+"6.9-1+b1",
+"6.17-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libavahi-glib1",
+"0.8-21",
+"0.8-22",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"network-manager",
+"1.58.0-3",
+"1.58.1-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libfaad2",
+"2.12.0-1",
+"2.12.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libharfbuzz-icu0",
+"14.2.1+ds-1",
+"14.4.0+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libspectre1",
+"0.2.12-1+b3",
+"0.2.12-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgif7",
+"5.2.2-1+deb13u1",
+"6.1.3-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libdav1d7",
+"1.5.5-1",
+"1.6.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"sane-utils",
+"1.4.0-1+b1",
+"1.4.0-1.1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libcanberra0",
+"0.30-19",
+"0.30-20+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libspa-0.2-modules",
+"1.6.11-2",
+"1.6.12-1+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"exfatprogs",
+"1.4.4-1",
+"1.4.5-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwmflite-0.2-7",
+"0.2.14-1",
+"0.2.17-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libhyphen0",
+"2.8.10-1",
+"2.8.10-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"dhcpcd-base",
+"1:10.5.3-2~bpo13+1",
+"1:10.5.3-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"colord",
+"1.4.8-2+b1",
+"1.4.8-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsoup-3.0-0",
+"3.8.2-1",
+"3.8.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmodplug1",
+"1:0.8.9.2-1",
+"1:0.8.9.2-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libraptor2-0",
+"2.0.16-6+b3",
+"2.0.16-7",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsrtp2-1",
+"2.7.0-3+b2",
+"2.8.0+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpulse-mainloop-glib0",
+"17.0+dfsg1-2.1+b2",
+"17.0+dfsg1-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libupower-glib3",
+"1.91.5-1+b1",
+"1.91.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"upower",
+"1.91.5-1+b1",
+"1.91.6-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgstreamer-plugins-bad1.0-0",
+"1.28.10-2",
+"1.28.10-3+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libnice10",
+"0.1.23-1",
+"0.1.23-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsoundtouch1",
+"2.4.0+ds-1+b2",
+"2.4.1+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"liba52-0.7.4",
+"0.7.4-21",
+"0.7.4-22+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"alsa-utils",
+"1.2.15.2-3",
+"1.2.16-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"rtkit",
+"0.13-5.1",
+"0.14-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwildmidi2",
+"0.4.3-1+b3",
+"0.4.6-1+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmpeg2-4",
+"0.5.1-10+b1",
+"0.5.1-11",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgck-1-0",
+"3.41.2-5",
+"3.41.2-6+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"lynx",
+"2.9.3-1",
+"2.9.3-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgcr-base-3-1",
+"3.41.2-5",
+"3.41.2-6+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-client",
+"2.4.21-1",
+"2.4.21-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xserver-xorg-input-wacom",
+"1.2.4-1",
+"1.2.4-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"p11-kit",
+"0.26.6-1",
+"0.26.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"p11-kit-modules",
+"0.26.6-1",
+"0.26.6-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gcr",
+"3.41.2-5",
+"3.41.2-6+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libgcr-ui-3-1",
+"3.41.2-5",
+"3.41.2-6+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xserver-xorg-legacy",
+"2:21.1.25-2",
+"2:21.1.26-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libqrtr-glib0",
+"1.2.2-2",
+"1.4.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xserver-xorg-video-vmware",
+"1:13.4.0-1",
+"1:13.4.0-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gstreamer1.0-plugins-ugly",
+"1.28.9-1",
+"1.28.10-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libsidplay1v5",
+"1.36.60-2",
+"1.36.60-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libvte-2.91-common",
+"0.84.3-1",
+"0.84.3-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-ppdc",
+"2.4.21-1",
+"2.4.21-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-filters",
+"1.28.17-6+deb13u1",
+"1.28.17-7+b3",
+true,
+[
+[
+"code grew a lot",
+[
+"usr/lib/cups/filter/bannertopdf: 35767 to 49260 bytes (+37%)",
+"usr/lib/cups/filter/gstoraster: 36743 to 50588 bytes (+37%)"
+]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups",
+"2.4.21-1",
+"2.4.21-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libpcap0.8t64",
+"1.11.0-1",
+"1.11.1-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-filters-core-drivers",
+"1.28.17-6+deb13u1",
+"1.28.17-7+b3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"wtmpdb",
+"0.75.0-6",
+"0.81.0-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"gnome-keyring",
+"51.1-2",
+"51.1-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-daemon",
+"2.4.21-1",
+"2.4.21-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libmbim-utils",
+"1.33.1-1",
+"1.34.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libqmi-utils",
+"1.37.95-1",
+"1.38.0-1+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"ipp-usb",
+"0.9.23-2+b8",
+"0.9.31-2+b1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[
+"2JPKcVvqb1-UM87iULfU/ZPST51wgLZuzFAtd6ccR/5PLKyKSNeVxhmzBauj4Z/Dm_29288ZqYSUPL3op85",
+"float64nan1float64nan2float64nan3float32nan2GOTRACEBACK",
+"pathsse41sse42ssse3SHA-1P-224P-256P-384P-521ECDSA",
+"zerosSecP256r1MLKEM768X25519MLKEM768SecP384r1MLKEM1024tls"
+]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libwnck-3-0",
+"43.2-1",
+"43.3-1+b2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libasound2t64",
+"1.2.16.1-2",
+"1.2.16.1-3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xdg-desktop-portal",
+"1.22.0+ds-1",
+"1.22.1+ds-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"cups-pk-helper",
+"0.2.6-2.1",
+"0.2.7-1",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"system-config-printer-udev",
+"1.5.18-5",
+"1.5.18-6",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"libbrlapi0.8",
+"6.9.1+repack-4~bpo13+1",
+"6.9.1+repack-4",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"xdg-desktop-portal-gtk",
+"1.15.3-1",
+"1.15.3-2",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+],
+[
+"python3-cups",
+"2.0.4-2+b2",
+"2.0.4-3+b3",
+true,
+[
+[
+"code grew a lot",
+[]
+],
+[
+"new random-looking text",
+[]
+],
+[
+"new open-folder path in a file that can run it",
+[]
+]
+]
+]
+]

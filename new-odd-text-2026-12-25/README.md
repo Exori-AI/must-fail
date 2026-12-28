@@ -1,14 +1,44 @@
-# What odd text did this update add?
+# Should someone read this update before you install it?
 
-A backdoor in anacron, a small Linux program, [was made public on 24 December 2026](https://www.openwall.com/lists/oss-security/2026/12/24/12). It came in as a safety feature that checks hashes. The hash it was really waiting for sat inside an error message, in plain text.
+A backdoor in anacron, a small Linux program, [was made public on 24 December 2026](https://www.openwall.com/lists/oss-security/2026/12/24/12). It came in as a safety feature that checks hashes. The hash it was really waiting for sat inside an error message, in plain text. Everything in this folder started there.
 
-This script compares two versions of a Debian package and prints any long random-looking text that only the newer one has. It unpacks the files and never runs them. It needs Python and `dpkg-deb`.
+`check.py` compares two versions of a Debian package. It unpacks the files and never runs them. It needs Python, `dpkg-deb` and pyelftools.
+
+```
+pip install pyelftools
+python3 check.py old.deb new.deb
+```
+
+Old versions are at [snapshot.debian.org](https://snapshot.debian.org/package/anacron/). It runs three checks, and any one of them is enough for a flag:
+
+| | anacron, 2026 | xz, 2024 | vsftpd, 2011 | 556 ordinary updates |
+|---|---|---|---|---|
+| a compiled file has at least 30% and 5,000 bytes more code | flagged | flagged | quiet | 5 |
+| new long random-looking text | flagged | quiet | quiet | 4 |
+| new text with an open folder like `/tmp` in it, in a file that can start a program ([the exact rule](#asking-what-the-same-file-does-with-the-folder)) | flagged | quiet | quiet | 0 |
+| `check.py`, all three | flagged | flagged | **quiet** | 9 |
+
+So it misses one known backdoor of the three, and that's [the only one it wasn't made from](#a-third-backdoor-which-checkpy-misses). The ordinary updates are 556 packages in Debian unstable, each compared with the version right before it (`checkcount.py`, every hit in `checkcount.json`). My guess was 8, somewhere from 5 to 13 (`GUESS-check.txt`). I read all seven flagged texts: names, words stuck together, and one that looks like the build ID Go writes into its programs. I didn't read the code of any of the 9.
+
+To see it flag something, try the anacron update. **The second file holds the backdoor. Don't install it.**
+
+```
+curl -fo old.deb https://snapshot.debian.org/file/4f4a16eb5a85f8abf31c45cb0efa12603b429180
+curl -fo new.deb https://snapshot.debian.org/file/a2cd24854e4e1865e78cc20f9d88f9658e200d96
+python3 check.py old.deb new.deb
+```
+
+It exits with 0 when it's quiet, 1 when it flags something and 2 when it couldn't compare. A flag means "someone should read this". Quiet doesn't mean safe: all three rules were made after reading how a known backdoor worked, and [what gets past them](#what-it-cant-do) is a long list.
+
+The rest of this page is how each check was made, what it missed, and the ones that didn't work out.
+
+## What odd text did this update add?
+
+`newtext.py` compares two versions and prints any long random-looking text that only the newer one has.
 
 ```
 python3 newtext.py old.deb new.deb
 ```
-
-Old versions are at [snapshot.debian.org](https://snapshot.debian.org/package/anacron/).
 
 ## What it found
 
@@ -124,7 +154,7 @@ So on 28 December I froze the rule and tried it on packages it hadn't seen: the 
 
 The one is `lightdm`, a login screen. Its old version had `/tmp/.X%d-lock` and the new one has `/tmp/.X%u-lock`: one letter in the name of a lock file. So the rule isn't perfect, but it's quiet: 1 in the 1,662 packages of both samples together. That says how often it cries wolf. How many backdoors it finds is the next section.
 
-## The other well-known backdoor: none of them sees it
+## The xz backdoor: none of the checks above sees it
 
 Every check here was made after reading about anacron. So on 28 December I tried them on the xz backdoor of 2024 (CVE-2024-3094), which Debian unstable carried in `liblzma5` for about a month. Guesses first (`GUESS-xz.txt`). `secondcase.py` downloads the packages, three of them with the backdoor inside, and only reads them.
 
@@ -157,11 +187,28 @@ python3 neighbours.py old.deb new.deb
 
 The five are `login`, `mount`, `util-linux`, `util-linux-extra` and `cups-filters`. The first four are one update: they're built from the same source, util-linux 2.42.4. In `login` I read the new texts, and they look like shared helper code that `nologin` didn't have before. I didn't read the code of any of the five.
 
-So this is the only check here that sees both backdoors, and it flags 5 of 556 updates, about 1 in 110. It looks at one update per package. Someone who follows every update of a whole system will see more flags than that. And a backdoor under 5,000 bytes, or one in a new file, gets past it.
+So this is the only check here that sees both of these backdoors, and it flags 5 of 556 updates, about 1 in 110. It looks at one update per package. Someone who follows every update of a whole system will see more flags than that. And a backdoor under 5,000 bytes, or one in a new file, gets past it.
+
+## A third backdoor, which `check.py` misses
+
+By now two of the three checks in `check.py` had been made from anacron and the size limit from anacron and xz. So I took a backdoor none of them was made from: vsftpd 2.3.4, where somebody put a changed source archive on the official download site in July 2011. Guesses first (`GUESS-vsftpd.txt`).
+
+It was never a Debian package as far as I know, so `thirdcase.py` downloads the original source and the changed one, compiles both the same way, and compares them. It runs neither.
+
+| | Found | My guess |
+|---|---|---|
+| code grew a lot | quiet: 77,046 to 77,350 bytes | quiet |
+| new random-looking text | quiet | quiet |
+| new open-folder path | quiet | quiet |
+| `newcalls.py` | flagged: `execl`, and it had no way to start a program before | flagged, 3 in 4 sure |
+
+The whole backdoor is 304 bytes of code here. A size limit low enough to see that would flag a lot of ordinary updates.
+
+`newcalls.py` is the check that missed both others. It isn't in `check.py` yet: its 8 of 556 comes from the big steps between Debian 13 and unstable, and I haven't counted it on neighbouring versions. Run it as well until then. It only helps for a program that couldn't start others before.
 
 ## What it can't do
 
-- I wrote the rule after reading how the backdoor worked. It has caught one real case, the one it was made from. It missed the only other one I tried, xz.
+- I wrote each rule after reading how a backdoor worked. `check.py` has caught the two it was made from and missed the one it wasn't. Three cases is very few.
 - It misses about 1 in 10 random hashes, mostly ones with few digits. `--selftest` shows the share.
 - Every check here but `growth.py` and `neighbours.py` needs a text or a function name it can read. A program that hides both gets past them, as xz did.
 - It's easy to dodge: split the text in two, or store it as plain bytes or as hex.
