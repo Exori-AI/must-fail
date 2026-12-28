@@ -1,0 +1,10 @@
+2026-12-28, before any of these packages was downloaded.
+Rule under test: A and B on the same file (see pathcalls.py). It gave 0 of 556 on the packages where I noticed it, and 1 of 1 on anacron.
+Sample: the next 1,200 most installed Debian packages after those 600, same filter (differ between Debian 13 and unstable, amd64, under 3 MB, no -dev or -dbg), without the random ones already used. All are taken as clean; I can't check that.
+Guesses, in packages, out of about 1,100 with compiled files:
+- a new open-folder text in a file that starts programs: 13 (6 to 25)
+- A: 6 (2 to 12)
+- B: 5 (2 to 12)
+- A and B: 1 (0 to 3)
+If A and B is 4 or more, the clean 0 of 556 was luck and I say so.
+This only measures false alarms. It says nothing about how many backdoors the rule finds: that is still one, the one it was made from.
