@@ -171,6 +171,8 @@ Every check here was made after reading about anacron. So on 28 December I tried
 
 xz kept its texts scrambled, so there was nothing for a text search to read. So four of the five checks catch one backdoor in two, the one they were made from. `newcalls.py` catches neither.
 
+jimmy-hagen guessed on 29 December that xz got through because starting programs was already part of its job. It wasn't. `liblzma5` asks for 34 outside names in 5.4.5-0.3 and 35 in 5.6.0-0.1, and none of them is a function that can start a program. The one new name is `__tls_get_addr`, which finds a thread's own memory. `newcalls.py` only reads that list of names, so whatever the backdoor reached for without asking by name isn't in it.
+
 One thing did show. The code section of the library grew from 119,478 to 164,504 bytes, 38%, and the version without the backdoor has 120,150. I noticed that after the run, so `growth.py` asks the next question: how many honest updates grow that much? The rule was drawn around xz: a file whose code grew by at least 30% and at least 30,000 bytes. Guess first (`GUESS-growth.txt`): 25 of the packages in `popular.json`, somewhere from 10 to 60.
 
 It flags 25 of the 552 packages with a compiled file in both versions, 4.5%. The first count said 31, and six of those were my mistake: these Python packages now ship two builds, and I had added them together. I found that by reading the hits, fixed it, and counted all 600 again. In 17 of the 25 a file grew more than xz did, both in bytes and in percent.
