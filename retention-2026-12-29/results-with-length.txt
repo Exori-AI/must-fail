@@ -1,0 +1,6 @@
+share and later views, day-1 views held fixed (must match check.py): +0.282, p = 0.0139
+share and later views, day-1 views and length held fixed: -0.058, p = 0.6139
+length and later views, day-1 views and share held fixed: -0.417, p = 0.0001
+length and share, nothing held fixed: -0.751
+37 videos of 9 to 17 s: middle share 88%, middle views on days 2 to 7 297
+38 videos of 17 to 53 s: middle share 53%, middle views on days 2 to 7 25

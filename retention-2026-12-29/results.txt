@@ -1,0 +1,16 @@
+75 videos used, 8 left out
+  left out: SCDf5e95HLk under 10 views on day 1
+  left out: FF9oX63IrTw under 10 views on day 1
+  left out: FLbXA4Rupl8 under 10 views on day 1
+  left out: VNEySx-2ZXE under 10 views on day 1
+  left out: HAnOm8eb_FA under 10 views on day 1
+  left out: zzJ4QeVLvJU under 10 views on day 1
+  left out: aU8-UHJSyeo under 10 views on day 1
+  left out: o5kY3PCTqCo under 10 views on day 1
+VERDICT: SUPPORTED
+rank correlation, day-1 views held fixed: +0.282, p = 0.0139
+a true link under about 0.32 would often be missed with 75 videos
+for information, no verdict:
+  nothing held fixed: +0.335, p = 0.0028
+  without the biggest video: +0.295, p = 0.0127
+  length held fixed instead: -0.081, p = 0.4807
