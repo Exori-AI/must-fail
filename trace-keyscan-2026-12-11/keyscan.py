@@ -9,7 +9,8 @@ is safe to paste.
     python3 keyscan.py [--strict] [--known LIST] <file-or-dir> [...]
 
 Exit 0 no key-shaped string found, 1 at least one found, 2 bad arguments, or nothing found but a file
-or folder could not be read (it is named), or there was no file at all. Read-only, stdlib only.
+or folder could not be read (it is named), or there was no file at all, 3 the run broke off (a full disk, no
+memory, or the program reading the output left), so it says nothing either way. Read-only, stdlib only.
 Files that don't look like text (a zip, a picture, a database) are read but a key inside them can't be
 seen. They are counted in the line with the totals. With --strict each one is named and a clean run exits 2.
 Folders called .git, node_modules or __pycache__ are skipped, and counted there too. To scan one, name it.
@@ -216,6 +217,21 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    for out in (sys.stdout, sys.stderr):
-        out.reconfigure(errors="backslashreplace")  # a file name that isn't UTF-8 must not end the run
-    sys.exit(main(sys.argv[1:]))
+    try:
+        for out in (sys.stdout, sys.stderr):
+            if out:  # None when the caller closed it
+                out.reconfigure(errors="backslashreplace")  # a file name that isn't UTF-8 must not end the run
+        code = main(sys.argv[1:])
+        if sys.stdout:
+            sys.stdout.flush()
+    except Exception as e:  # Python's own exit code for this is 1, and here 1 means a key
+        code = 3
+        try:
+            print(f"keyscan: the run broke off, so this is no result: {type(e).__name__}", file=sys.stderr)  # the message could quote a file
+        except Exception:
+            pass
+        try:
+            os.dup2(os.open(os.devnull, os.O_WRONLY), 1)  # or Python tries the same output again and exits 120
+        except OSError:
+            pass
+    sys.exit(code)

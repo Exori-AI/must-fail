@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -204,6 +205,15 @@ with tempfile.TemporaryDirectory() as d:
         os.environ["PYTHONIOENCODING"] = "utf-8:strict"
         rows.append(("a name that isn't UTF-8, --strict exit 2", cli("--strict", nd), 2, "NOT TEXT"))
         del os.environ["PYTHONIOENCODING"]
+    # a run that breaks off must not look like a found key (Python's own exit code for a crash is 1)
+    me = f"{shlex.quote(sys.executable)} -u {shlex.quote(os.path.join(HERE, 'keyscan.py'))} {shlex.quote(os.path.join(d, 'fine.txt'))}"
+    with open(os.path.join(d, "fine.txt"), "w") as fh:
+        fh.write("fine")
+    breaks = [("output closed exit 0", me + " >&-", 0), ("error output closed exit 0", me + " 2>&-", 0)]
+    if os.path.exists("/dev/full"):  # Linux
+        breaks += [("disk full exit 3", me + " >/dev/full", 3), ("disk full, buffered exit 3", me.replace(" -u ", " ") + " >/dev/full", 3)]
+    for name, line, want in breaks:
+        rows.append((name, (subprocess.run(["sh", "-c", line], capture_output=True).returncode, ""), want, ""))
     if os.geteuid():  # root reads everything, so these two can't be tried as root
         os.mkdir(os.path.join(d, "shut"))
         for name in ("shut/in.txt", "shut.txt"):

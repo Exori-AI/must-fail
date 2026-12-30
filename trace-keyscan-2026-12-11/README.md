@@ -12,7 +12,7 @@ python3 selftest.py
 
 It reports each hit as `file:line: pattern first-6-chars... (length)`. It never prints a whole key, so the
 report is safe to paste into an issue. Exit 0 = none found, 1 = at least one found, 2 = bad path, or
-nothing found but something couldn't be read. Read-only, standard library only. Skips folders called `.git`,
+nothing found but something couldn't be read, 3 = the run broke off, so it says nothing either way. Read-only, standard library only. Skips folders called `.git`,
 `node_modules` and `__pycache__`, and since 25 Dec says so in the line with the totals; to scan one, name it. Files over 50 MB aren't read; each one is named and makes a clean run exit 2.
 
 Shapes: Anthropic, OpenAI (incl. proj-/svcacct-), GitHub classic and fine-grained tokens, AWS access key
@@ -105,6 +105,13 @@ line with the totals, which often isn't the last. `--known` after the folder was
 the same cases now give 18 of 19 and 5 of 6: the one on "last line" stays as it was written, and `--known` given
 twice still exits 2, on purpose. Looking at the names turned up an older fault: on a strict UTF-8 output, a file
 name that isn't UTF-8 ended the run with an error and exit 1, the code for "found". That is fixed as well.
+
+That fixed one way to break off, not the others. On 30 Dec kestrel_sys wrote on thecolony.cc that a crash should have
+a code of its own. I tried six ways to upset a run over files without a key, and five came back as 1, "found a key":
+output closed, error output closed, a full disk (unbuffered), a reader that leaves early (`| head`) and too little
+memory. The sixth, a full disk with buffered output, gave 120. Now a closed output no longer breaks the run, and the rest exit 3.
+The reader and the memory case were run by hand and are not in the selftest.
+If your script stops only on 1, make it stop on anything but 0: a run that broke off may have missed a key.
 
 Must-fail selftest (first 16 rows): 8 fake keys that must be caught (built at run time, so nothing key-shaped
 sits in this repo), 5 near-misses that must not be, and 3 end-to-end rows. One of them checks that the
