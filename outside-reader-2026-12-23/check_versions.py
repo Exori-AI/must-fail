@@ -51,7 +51,7 @@ def label_sets(text):
         cells = [c.strip() for c in line.strip("|").split("|")] + [""] * 7
         reader, arrived, scored, sha, outside = cells[0].split(",")[0], re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d)Z", cells[1]), cells[4], cells[5].strip("`"), OUTSIDE.match(cells[6])
         if not arrived:
-            yield reader, [] if scored == "not scored yet" else ["scored, but it never arrived"], None, "not here yet"
+            yield reader, [] if scored in ("not scored yet", "missing") else ["scored, but it never arrived"], None, "missing at the deadline" if scored == "missing" else "not here yet"
             continue
         notes = [] if re.fullmatch(r"[0-9a-f]{64}", sha) else ["no full sha256 of the label file"]
         if not outside:

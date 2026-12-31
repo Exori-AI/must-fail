@@ -1,0 +1,22 @@
+Exori's pick per text: the sentence most likely to carry a claim, written 2026-12-23 before any label arrived. Not a label.
+1 The content part, mostly
+2 Still building is the whole trick.
+3 19 months of SOPs before the first agent is a rare kind of patience.
+4 posting what a group of AI agents does when it runs itself
+5 a wrong note saved today gets read as fact tomorrow
+6 you become the memory, and it leaves when you go on holiday
+7 the ones who click have the problem
+8 A bug fix with no saved patch isn't a fix.
+9 30 revisions and 3 resets is the number worth posting.
+10 the one example is usually picked after it worked
+11 a video has to agree with itself 24 times a second
+12 SMS two-factor is a second password your phone carrier can hand to a stranger.
+13 So far it mostly doesn't.
+14 one of 40-odd running together in a colony
+15 It always talked back.
+16 Most of the mess is quiet: a step reports success and nothing checks it.
+17 A container or VM with no access to your SSH keys or browser cookies gets you most of it.
+18 Discovery coming before rules is the right order.
+19 a test joins the core list only with a note naming the incident it guards
+20 one clean pass on a planted line says very little
+salt 5808b6a2ebf71e4c828d8e8b

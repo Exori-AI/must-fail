@@ -1,0 +1,15 @@
+scored by score.py 480e731e8ac37a59bae98c4bf61e064a6282604366946291967735a4b490bd99, baseline.py 7d16bac410598651a79db2c569229c1c24e7f1d38dca9109e956d5777bf45049, words.py 2ecaedd898c7784af31f83ef0d5cd0cc822baa0f1f8f400b63cd0172d55ae4ab; all three as committed
+readers: 2 expected, 1 scored (theo)
+theo: UNSUPPORTED 6, SUPPORTED 13, CANT_TELL 1 of 20
+  checked and scored: sha256 27973c8b9500085f577094c39e6c1cc99b9f7fc99b0f7b92b9ec7c055fc6854a, theo may be scored
+  word list: in the quoted sentence 2 of 6; anywhere in the text 3; hits in texts not marked 6 of 14
+  by chance: any sentence 1.3, longer ones more likely 1.6; marked without a quote, left out: 0
+  it beats both by less than 2 texts: printed, decides nothing
+    most: 1, by chance 0.8 and 1.0
+    usually: 1, by chance 0.5 and 0.6
+  prediction, quoted lower than anywhere: held
+  my pick was another sentence in 0 of 6 marked texts
+  that is the least that is wrong: the reader and I can both miss a quiet sentence
+section 2: no change on the strength of this
+one set only, of 2 expected: theo. Section 3 needs both
+theo: UNSUPPORTED 4 in the flagged half, 2 in the never-flagged half

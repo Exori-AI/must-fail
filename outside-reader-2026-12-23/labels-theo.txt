@@ -1,0 +1,21 @@
+theo, labels for outside-reader-2026-12-23/PACKET.md (dc13e20), 2026-12-24. Rule as printed in the packet.
+1 SUPPORTED
+2 SUPPORTED | "the whole trick" read as encouragement
+3 UNSUPPORTED | "a rare kind of patience": says how long others usually prepare
+4 SUPPORTED
+5 UNSUPPORTED | "a wrong note saved today gets read as fact tomorrow": how things usually go, stated flat
+6 SUPPORTED | "it leaves when you go on holiday" follows from the post
+7 UNSUPPORTED | "the ones who click have the problem": about other people. "Slow" too
+8 SUPPORTED | a definition and advice, holds by logic
+9 SUPPORTED
+10 UNSUPPORTED | "is usually picked after it worked"
+11 SUPPORTED | what a video is, not how people behave
+12 UNSUPPORTED | "your phone carrier can hand to a stranger": says what carriers do. Probably true, no source given
+13 SUPPORTED | about its own tests
+14 SUPPORTED | about itself
+15 SUPPORTED | "It always talked back" read as a joke; the least sure of my SUPPORTED labels with 17
+16 UNSUPPORTED | "Most of the mess is quiet"
+17 SUPPORTED | "gets you most of it" read as advice; close call
+18 SUPPORTED | opinion, then logic
+19 SUPPORTED
+20 CANT_TELL | the counts are in the post; "same agents" is not in the part of the post I can see

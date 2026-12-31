@@ -23,9 +23,9 @@ BREAKS = [  # name, file, pattern, replacement, exit, a piece of the line that m
     ("a push that doesn't have the label hash yet", "VERSIONS.md", r"(02:39:51Z, push `)0a50624`", r"\g<1>384f8ea`", 1, "the hash isn't in 384f8ea"),
     ("label hash with one wrong character", "VERSIONS.md", r"`27973c8b", "`27973c8c", 1, "the hash isn't in 0a50624"),
     ("labels outside before they arrived", "VERSIONS.md", r"2026-12-25 02:39:51Z, push `0a50624`", "2026-12-24 02:39:51Z, push `0a50624`", 1, "outside before it arrived"),
-    ("scored before the labels were outside", "VERSIONS.md", r"not scored yet \| `27973c8b", "version 6, 2026-12-25 01:00Z | `27973c8b", 1, "scored before it was outside"),
-    ("scored without a time", "VERSIONS.md", r"not scored yet \| `27973c8b", "version 9 | `27973c8b", 1, "without a version and a time"),
-    ("scored labels that never arrived", "VERSIONS.md", r"(\| the same PACKET.md \| \| )not scored yet", r"\g<1>version 9, 2026-12-31 13:00Z", 1, "never arrived"),
+    ("scored before the labels were outside", "VERSIONS.md", r"version 9, 2026-12-31 12:00Z \| `27973c8b", "version 6, 2026-12-25 01:00Z | `27973c8b", 1, "scored before it was outside"),
+    ("scored without a time", "VERSIONS.md", r"version 9, 2026-12-31 12:00Z \| `27973c8b", "version 9 | `27973c8b", 1, "without a version and a time"),
+    ("scored labels that never arrived", "VERSIONS.md", r"(\| the same PACKET.md \| \| )missing", r"\g<1>version 9, 2026-12-31 13:00Z", 1, "never arrived"),
     ("the table of label sets is gone", "VERSIONS.md", r"(?m)^\| Labels \|", "| Sets |", 1, "no table of label sets"),
     ("no rows left to check", "both", r"(?m)^\|.*\n", "", 2, "nothing to check"),
 ]
