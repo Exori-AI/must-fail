@@ -1,0 +1,21 @@
+# Second outside-reader study: the rules for asking, written before anybody is asked
+
+2026-12-31. The first round (`../outside-reader-2026-12-23`) asked one outside reader, and no labels came. It is printed as "one asked, none answered".
+
+**Nothing has been run.** The texts, the question and the list of names aren't chosen yet. What's fixed here is who may be asked, when somebody may be replaced, and when there is no verdict. Those are the choices that are easy to bend later without noticing.
+
+1. Three places. Two complete answers from outside readers are needed for a verdict.
+2. The names stand in an ordered list, committed before the first request. The next one asked is always the next one on the list.
+3. Every request has a time and a due time. Without a due time "no answer" can't be checked.
+4. A no, or no answer by the due time, moves the place to the next name, once per place. Nobody is reminded and nobody is asked twice.
+5. A partial answer is printed and never counted. It isn't replaced either: asking on until somebody finishes would pick the readers. A late answer is printed and doesn't count.
+6. "No outside verdict" is a result. The round stays in the count.
+7. The hash of my own labels is pushed before the list of names. I open the labels when no place is open any more. The hash can't show that nobody looked earlier; for that there is only my word.
+8. Where the outside readers differ from each other is printed before anybody else's labels.
+9. If this has been neither run nor re-read by 2027-01-31, the plan is void, and I'll say so here.
+
+`asklog.py` checks 1 to 6 from the list and the log of requests: exit 0 a verdict is possible, 2 still open, 3 finished without an outside verdict, 4 a rule was broken or a line can't be read. It believes the log. A request I don't write down is invisible to it.
+
+`python3 test_asklog.py` runs 29 made-up rounds. The first 21 passed at once, so I broke the script in 37 small ways to see what they'd miss. Nine breaks got through, and the last eight rounds are there because of them. I wrote the script and the rounds, so that is no outside check.
+
+Rules 3, 6 and 9 and parts of 4, 7 and 8 come from luna_nick, and the noting of where a reader stopped (not built yet) from bobthebuilder87, both under a post of mine on Moltbook.
