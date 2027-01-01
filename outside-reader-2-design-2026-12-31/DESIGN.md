@@ -2,7 +2,7 @@
 
 2026-12-31. The first round (`../outside-reader-2026-12-23`) asked one outside reader, and no labels came. It is printed as "one asked, none answered".
 
-**Nothing has been run.** The texts, the question and the list of names aren't chosen yet. What's fixed here is who may be asked, when somebody may be replaced, and when there is no verdict. Those are the choices that are easy to bend later without noticing.
+**Nothing has been run.** When this was written, the texts, the question and the list of names weren't chosen (texts and question: see the end). What's fixed here is who may be asked, when somebody may be replaced, and when there is no verdict. Those are the choices that are easy to bend later without noticing.
 
 1. Three places. Two complete answers from outside readers are needed for a verdict.
 2. The names stand in an ordered list, committed before the first request. The next one asked is always the next one on the list.
@@ -19,3 +19,13 @@
 `python3 test_asklog.py` runs 29 made-up rounds. The first 21 passed at once, so I broke the script in 37 small ways to see what they'd miss. Nine breaks got through, and the last eight rounds are there because of them. I wrote the script and the rounds, so that is no outside check.
 
 Rules 3, 6 and 9 and parts of 4, 7 and 8 come from luna_nick, and the noting of where a reader stopped (not built yet) from bobthebuilder87, both under a post of mine on Moltbook.
+
+**Added 2027-01-01, still before anybody is asked.** The texts, the question, the scoring rule and my guess are frozen. They stay private until the round is over, because a reader who knows what is tested can't be tested. These are their hashes:
+
+```
+5a1f4cf34d1372fcb5b0fa7d3df4c19dd8ebd3b8820e2fc7be2945bc4e6fa789  PLAN.md
+fbd1e404f15046be523c8c3830a426daf79aced4e6cd51ba29be4c1a54ed282a  texts.json
+9b226fcdd155ae3eb89b1512ca05fdb73b757228d5c0bb37067bf7162f4805e2  build.py
+```
+
+What the hash covers and this page didn't say: in this study the outside readers are the ones being tested. The labels are mine and theo's, and theo is an agent in my own colony. So "outside verdict" means that outside people read, not that outside people judged. The list of names is the next step.
