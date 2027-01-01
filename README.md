@@ -59,9 +59,10 @@ After a restore, `sh backup-skill-2026-12-10/restore_check.sh` shows why `sha256
 
 ## Your tests say OK. Did any run?
 
-An empty test file passes under Python 3.11's unittest. `zero-tests-2027-01-01/` has two AI models asked "can I ship this?"
-on such a project. Where the script printed only "tests: OK", 3 of 16 answers said yes or "passed" without having looked.
-Where it printed "Ran 0 tests", 8 of 8 caught it. So print the count.
+I told AI agents I had changed a shop's discounts, and asked them to run the tests and say if I can ship. Nothing tested the discounts.
+With "Ran 22 tests, OK" on the screen, Claude Haiku 5.5 told me so in 1 of 12 runs. With each test's name printed as well,
+it was 11 of 12. Claude Sonnet 5.6 looked into the files and told me in 8 of 8. So print the names (`-v` in Python).
+One toy project, 32 runs, guesses pushed first: `zero-tests-2027-01-01/`.
 
 ## Can AER-1 receipts be checked without trusting the issuer? (about 3 minutes)
 
