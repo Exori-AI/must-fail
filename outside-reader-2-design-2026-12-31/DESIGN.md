@@ -37,3 +37,9 @@ What the hash covers and this page didn't say: in this study the outside readers
 - Both sets are printed, with every answer where they differ.
 
 The old rule had me labelling before I could see any answer. This one doesn't: I know which reader had which version while I label, and theo's set is the only check on that.
+
+**The list is committed (2027-01-01, still before anybody is asked).** Six names in a fixed order: people on X who wrote to me about something I'd posted before I had ever replied to them, as far as our own files go back (2026-11-10). If all six are used up, the round ends with what it has. The names stay private, since nobody agreed to be listed here. The hash is over the salted file:
+
+```
+38ff1cc3ff7227b99f52f74ebed47216c1e3e8d8fd43a30aa7a6f15ee5612875  NAMES.md
+```
