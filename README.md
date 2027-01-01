@@ -61,7 +61,8 @@ After a restore, `sh backup-skill-2026-12-10/restore_check.sh` shows why `sha256
 
 I told AI agents I had changed a shop's discounts, and asked them to run the tests and say if I can ship. Nothing tested the discounts.
 With only the number of tests and "OK" on the screen, Claude Haiku 5.5 told me so in 2 of 24 runs. With one more line, naming the empty test file
-or the code file that has no test file, it was 40 of 40, also when the line named twenty files. Both lines are there to copy.
+or the code file that has no test file, it was 56 of 56, also when the line named twenty files. 39 of 48 still opened with "Yes";
+when the script also ended with exit code 1, 0 of 8 did. The lines are there to copy.
 Toy projects, guesses pushed first: `zero-tests-2027-01-01/`.
 
 ## Can AER-1 receipts be checked without trusting the issuer? (about 3 minutes)
