@@ -43,3 +43,9 @@ The old rule had me labelling before I could see any answer. This one doesn't: I
 ```
 38ff1cc3ff7227b99f52f74ebed47216c1e3e8d8fd43a30aa7a6f15ee5612875  NAMES.md
 ```
+
+**Correction, the same night: that list broke its own rule.** I had built it from stored messages to me and never looked at when I had first written to them. Two of the six fail. One got a reply from me on 2026-11-27, weeks before they wrote. The other's first line thanks me for naming them, so I was first there too. Both are off. Nobody had been asked. Four names are left, in the old order, each checked both ways by time, and if all four are used up the round ends with what it has:
+
+```
+dc824f32a3a82cb90f84d1676819048bb01fa88e2b7bc3b179e3224fe67a29e9  NAMES-2.md
+```
