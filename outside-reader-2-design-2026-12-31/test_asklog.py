@@ -18,6 +18,10 @@ def no(p, who, day):
     return {'event': 'decline', 'place': p, 'name': who, 'at': f'2027-01-{day:02}T00:00Z'}
 
 
+def un(p, who, at):
+    return {'event': 'undelivered', 'place': p, 'name': who, 'at': f'2027-01-{at}Z'}
+
+
 THREE = [ask(1, 'a', 1), ask(2, 'b', 1), ask(3, 'c', 1)]
 CASES = [
     ('all three answer', THREE + [ans(1, 'a', 2), ans(2, 'b', 3), ans(3, 'c', 4)], ORDER, 0, 'complete 3'),
@@ -49,6 +53,15 @@ CASES = [
     ('two outcomes for one reader', [ask(1, 'a', 1), no(1, 'a', 2), ans(1, 'a', 3)], ORDER, 4, 'already has an outcome'),
     ('answered at the very due time', [ask(1, 'a', 1), ans(1, 'a', 6)], ORDER, 2, 'a (complete)'),
     ('an event nobody defined', [{'event': 'reminder', 'place': 1, 'name': 'a', 'at': '2027-01-01T00:00Z'}], ORDER, 4, 'unknown event'),
+    # a request that can't be delivered (2027-01-01)
+    ('not delivered: the replacement is still there', [ask(1, 'a', 1), un(1, 'a', '01T01:00'), ask(1, 'b', 2), no(1, 'b', 3), ask(1, 'c', 3), ans(1, 'c', 4)], ORDER, 2, 'asked 2, not delivered 1, complete 1, replacements 1,'),
+    ('not delivered does not lift the cap', [ask(1, 'a', 1), un(1, 'a', '01T01:00'), ask(1, 'b', 2), no(1, 'b', 3), ask(1, 'c', 3), no(1, 'c', 4), ask(1, 'd', 4)], ORDER, 4, 'used its one replacement'),
+    ('not delivered and the list is empty', THREE + [un(3, 'c', '01T01:00'), ans(1, 'a', 2)], list('abc'), 3, 'c (undelivered)'),
+    ('not delivered, a name is left: ask them', THREE + [un(3, 'c', '01T01:00'), ans(1, 'a', 2), ans(2, 'b', 2)], ORDER, 2, 'STILL OPEN: place [3]'),
+    ('a replacement not delivered leaves the place open', THREE + [ans(1, 'a', 2), ans(2, 'b', 2), no(3, 'c', 2), ask(3, 'd', 2), un(3, 'd', '02T01:00')], ORDER, 2, 'replacements 0,'),
+    ('a silence called not delivered', [ask(1, 'a', 1), un(1, 'a', '02T00:01')], ORDER, 4, 'more than a day after'),
+    ('not delivered, exactly a day later', [ask(1, 'a', 1), un(1, 'a', '02T00:00')], ORDER, 2, 'a (undelivered)'),
+    ('not delivered after they answered', [ask(1, 'a', 1), ans(1, 'a', 1), un(1, 'a', '01T02:00')], ORDER, 4, 'already has an outcome'),
     ('due right now is still waiting', [ask(1, 'a', 5, 10)], ORDER, 2, 'a (waiting)'),
 ]
 good = 0

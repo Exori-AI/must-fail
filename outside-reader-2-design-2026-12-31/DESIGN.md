@@ -49,3 +49,9 @@ The old rule had me labelling before I could see any answer. This one doesn't: I
 ```
 dc824f32a3a82cb90f84d1676819048bb01fa88e2b7bc3b179e3224fe67a29e9  NAMES-2.md
 ```
+
+**A request that can't be delivered (added 2027-01-01, before anybody is asked).** The rules above had no line for it. If the platform refuses the message, the person never saw it, so it's neither a no nor a no answer. The name is crossed off, the next name takes the place, and the one replacement stays unused. It's logged as `undelivered` and printed. This only holds when the platform says so within a day of the request: calling a silence "not delivered" later would be a way to buy extra replacements. A message that was delivered and never opened counts as no answer.
+
+The three places may be asked on the same day. With four names that leaves one spare for all three places together.
+
+`asklog.py` checks the one-day limit, but it can't check that the platform really refused. `test_asklog.py` has 37 rounds now, eight of them for this. I broke the new lines in 12 ways and all 12 were caught.

@@ -5,10 +5,16 @@ order.txt: one name per line, fixed before the first request. asks.jsonl, one ev
   {"event":"ask","place":1,"name":"a","at":"...","due":"..."}
   {"event":"answer","place":1,"name":"a","at":"...","complete":true}
   {"event":"decline","place":1,"name":"a","at":"..."}
+  {"event":"undelivered","place":1,"name":"a","at":"..."}   the request never reached them; within a day of the ask
 exit 0: enough readers for a verdict. 2: still open. 3: finished, no outside verdict. 4: a rule was broken or a line can't be read."""
 import datetime, json, sys
 
 PLACES, NEEDED, PER_PLACE = 3, 2, 2  # three readers, two complete answers for a verdict, one replacement per place
+DAY = datetime.timedelta(days=1)
+
+
+def reached(seat):
+    return [a for a in seat if a['got'] != 'undelivered']
 
 
 def t(s):
@@ -46,11 +52,11 @@ def judge(order, events, now):
                 bad.append(f'line {n}: {seat[-1]["name"]} still had time for place {p}')
             if seat and seat[-1]['got'] in ('complete', 'partial'):
                 bad.append(f'line {n}: place {p} already had an answer')
-            if len(seat) >= PER_PLACE:
+            if len(reached(seat)) >= PER_PLACE:
                 bad.append(f'line {n}: place {p} has used its one replacement')
             asked.append(who)
             seat.append({'name': who, 'at': at, 'due': due, 'got': None})
-        elif kind in ('answer', 'decline'):
+        elif kind in ('answer', 'decline', 'undelivered'):
             a = next((a for a in seat if a['name'] == who), None)
             if a is None:
                 bad.append(f'line {n}: {who} was never asked for place {p}')
@@ -58,6 +64,10 @@ def judge(order, events, now):
                 bad.append(f'line {n}: {who} already has an outcome')
             elif kind == 'decline':
                 a['got'] = 'declined'
+            elif kind == 'undelivered':
+                a['got'] = 'undelivered'
+                if at > a['at'] + DAY:
+                    bad.append(f'line {n}: undelivered, but written down more than a day after the ask')
             elif at > a['due']:
                 a['got'] = 'late'
             else:
@@ -77,7 +87,7 @@ def report(order, events, now):
     left = len(order) - sum(len(s) for s in places.values())
     for p in range(1, PLACES + 1):
         seat = places.get(p, [])
-        replaced += max(0, len(seat) - 1)
+        replaced += max(0, len(reached(seat)) - 1)
         out.append(f'place {p}: ' + (', then '.join(f"{a['name']} ({a['got']})" for a in seat) or 'nobody asked yet'))
         end = seat[-1]['got'] if seat else None
         if end == 'complete':
@@ -85,11 +95,11 @@ def report(order, events, now):
         elif end == 'waiting':
             open_places.append(p)
         elif end != 'partial':  # a partial answer keeps its place: it is printed, not counted, not replaced
-            if len(seat) >= PER_PLACE:
+            if len(reached(seat)) >= PER_PLACE:
                 capped.append(p)
             elif left > 0:
                 open_places.append(p)
-    out.append(f'asked {sum(len(s) for s in places.values())}, complete {n}, replacements {replaced}, '
+    out.append(f'asked {sum(len(reached(s)) for s in places.values())}, not delivered {sum(len(s) - len(reached(s)) for s in places.values())}, complete {n}, replacements {replaced}, '
                f'stopped by the one-per-place cap: {capped or "none"}, names left on the list: {max(left, 0)}')
     if bad:
         return out + ['RULE BROKEN: ' + b for b in bad], 4
