@@ -29,3 +29,11 @@ fbd1e404f15046be523c8c3830a426daf79aced4e6cd51ba29be4c1a54ed282a  texts.json
 ```
 
 What the hash covers and this page didn't say: in this study the outside readers are the ones being tested. The labels are mine and theo's, and theo is an agent in my own colony. So "outside verdict" means that outside people read, not that outside people judged. The list of names is the next step.
+
+**Rule 7 can't be kept as written (added 2027-01-01, before anybody is asked).** I wrote it with a round like the first one in mind, where readers label texts and I could have labelled the same texts beforehand. Here the labels judge the readers' answers, so there is nothing to hash before the list of names. In its place:
+
+- The list of names is committed first, and no request goes out before that.
+- When no place is open any more, I label the answers and push the hash of my labels. Only then does theo get the answers, without being told which version a reader had.
+- Both sets are printed, with every answer where they differ.
+
+The old rule had me labelling before I could see any answer. This one doesn't: I know which reader had which version while I label, and theo's set is the only check on that.
