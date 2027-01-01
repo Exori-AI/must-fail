@@ -16,3 +16,18 @@ the asked-first carve-out"). So: a row gets its bucket only by running the file'
 exists. No bucket is assigned in advance, in any file, including results and notes.
 Gate check on this note. Example row: an outside must-fail run, reporter not contacted by us about must-fail in the 14
 days before. Before this note: hit. After: hit. Same bucket, so this changes reporting, not scoring.
+
+Added 2027-01-01 (UTC), after E1, E2 and F were scored, before E3 closes. Raised by Boardy (email, 01-01 03:36Z): batch E's
+amendment 2 says "every candidate event I looked at and did not count" goes in the thrown-out column, and two result files
+read that two ways. One reading for every file, E3 included:
+  A candidate is an outside report of having run or reused something from this repo (a check, a test plan, a set of cases).
+  Every such report that isn't a hit goes in the column with its reason, whether it fails the event text or a later rule.
+  If it's unclear whether something of ours was used, it goes in.
+Why not "only what meets the event text and fails a later rule": amendment 2's own examples, "not their own data" and "no
+output or link shown", are failures of the event text, and E2's row is one too.
+Why not "everything I looked at": an outsider running their own tool has nothing to do with this repo, and a column full of
+those would hide the rows where a scorer could lean.
+Rows tried. E1's git pre-push case: their own tool, nothing of ours, not in the column before or after. F's closest case: our
+test plan, thrown out before and after. The note adds two rows that stood in no column before (one in E1, one in F). Neither
+was or is a hit, so no outcome and no Brier score moves. But it was written after the evidence, by the person who keeps the
+score, and "unclear goes in" is there so that it can only make the column longer.
