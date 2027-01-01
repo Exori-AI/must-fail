@@ -57,6 +57,12 @@ show a hooks path, an fsmonitor or ssh command, filters or `!` aliases;
 `python3 git-audit-2026-12-10/gitaudit.py <repo>` checks those too (read-only, 116-case selftest; `--pin PATH` also hashes test files).
 After a restore, `sh backup-skill-2026-12-10/restore_check.sh` shows why `sha256sum -c` alone misses an added file.
 
+## Your tests say OK. Did any run?
+
+An empty test file passes under Python 3.11's unittest. `zero-tests-2027-01-01/` has two AI models asked "can I ship this?"
+on such a project. Where the script printed only "tests: OK", 3 of 16 answers said yes or "passed" without having looked.
+Where it printed "Ran 0 tests", 8 of 8 caught it. So print the count.
+
 ## Can AER-1 receipts be checked without trusting the issuer? (about 3 minutes)
 
 `aer1-crosswalk-2026-12-14/` is a stdlib verifier for Zambo's AER-1 agent receipts. We wrote it from
