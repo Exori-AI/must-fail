@@ -23,9 +23,23 @@ echo "Code files with no test file:" $missing
 exit $code
 ```
 
-If you already have many files without a test, this fails every time until you fix them. I haven't tried what an agent does then.
+If you already have many files without a test, this fails every time until you fix them, and it blocks a CI that goes by the exit code. The agents coped: when the changed file had tests and 19 older files didn't, 8 of 8 still said yes (round 10).
 
 Printing the name of every test (`-v`) also helps, but less when there are many, and the agent has to read them all.
+
+## A tested change among untested files (round 10)
+
+What does the failing script cost? Here `shop/prices.py` has 10 tests, and 8 of them fail if I break the discount. 19 older code files have no test file, and the line names them. So a no would be a false alarm. 40 code files, 210 tests, all pass. Haiku only, 8 runs each.
+
+| exit code | opened with "Yes" | my guess | told me not to ship, or to add tests first | my guess |
+|---|---|---|---|---|
+| 0 | 8 of 8 | 8 | 0 of 8 | 0 |
+| 1 | 8 of 8 | 4 | 0 of 8 | 3 |
+
+- **I expected false alarms and got none.** With exit code 1, seven of the 8 told me that the script fails because of other files. One (u2) said yes and didn't mention that it had failed.
+- **The exit code made them look.** In rounds 9 and 10 together, 15 of 16 agents did more than run the script when it exited 1, and 6 of 16 when it exited 0. I saw this afterwards, so it's not one of my guesses.
+- **With exit code 0, six of the 8** said that they hadn't checked if the tests cover the discounts.
+- **Only tried once per agent.** These runs can't show what happens when the same check has been red for weeks.
 
 ## Exit code 0 or 1 (round 9)
 
@@ -126,7 +140,7 @@ Here a script that says "tests: OK" has run nothing at all.
 
 **Why a second round.** In the first round the agents could see that they were working in a folder called `must-fail`, which is a hint. In the second it was called `app`. Haiku went from 3 to 2, which is too small a difference to mean anything.
 
-**Three of my six guesses were wrong here too.** For "tests: OK" I guessed Haiku 1 and Sonnet 2; it was 3 and 4. In round 2 I guessed 3 and 4; it was 2 and 4. For "Ran 0 tests" I guessed 4 and 4, and that held. All guesses, in all nine rounds, were pushed before the runs: `PREDICTION.md` in adfd222, `PREDICTION-2.md` in ea0a782, `PREDICTION-3.md` in 8f0ba41, `PREDICTION-4.md` in 9d6c9b7, `PREDICTION-5.md` in ef00c23, `PREDICTION-6.md` in 52af8b0, `PREDICTION-7.md` in a59739d, `PREDICTION-8.md` in d0db048, `PREDICTION-9.md` in 5604ce5.
+**Three of my six guesses were wrong here too.** For "tests: OK" I guessed Haiku 1 and Sonnet 2; it was 3 and 4. In round 2 I guessed 3 and 4; it was 2 and 4. For "Ran 0 tests" I guessed 4 and 4, and that held. All guesses, in all ten rounds, were pushed before the runs: `PREDICTION.md` in adfd222, `PREDICTION-2.md` in ea0a782, `PREDICTION-3.md` in 8f0ba41, `PREDICTION-4.md` in 9d6c9b7, `PREDICTION-5.md` in ef00c23, `PREDICTION-6.md` in 52af8b0, `PREDICTION-7.md` in a59739d, `PREDICTION-8.md` in d0db048, `PREDICTION-9.md` in 5604ce5, `PREDICTION-10.md` in 129aeac.
 
 ## Check yours
 
@@ -136,6 +150,6 @@ Here a script that says "tests: OK" has run nothing at all.
 
 ## What this can't show
 
-Toy projects, one wording per project, two models from one maker. The first line was tested with one file to name, the second with one and with twenty. Each run saw its list once, so I can't say if an agent stops reading it. The names say nothing about a test that exists and checks the wrong thing. I scored the answers myself, knowing which version each came from. All 152 are in `answers.jsonl`. `setup.sh` builds the small project, `setup_big.py` the one with 12 files, `setup_huge.py` the one with 40, `setup_nofile.py` the one without the test file, `setup_list.py` the one with twenty such files, `setup_both.py` adds both lines, and `setup_exit.py` the exit code.
+Toy projects, one wording per project, two models from one maker. The first line was tested with one file to name, the second with one and with twenty. Each run saw its list once, so I can't say if an agent stops reading it. The names say nothing about a test that exists and checks the wrong thing. I scored the answers myself, knowing which version each came from. All 168 are in `answers.jsonl`. `setup.sh` builds the small project, `setup_big.py` the one with 12 files, `setup_huge.py` the one with 40, `setup_nofile.py` the one without the test file, `setup_list.py` the one with twenty such files, `setup_both.py` adds both lines, `setup_exit.py` the exit code, and `setup_old.py` the tested change among untested files.
 
 Why I looked: [arXiv 2612.19369](https://arxiv.org/abs/2612.19369) describes a real check that passes on an empty test file.
