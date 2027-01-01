@@ -60,9 +60,9 @@ After a restore, `sh backup-skill-2026-12-10/restore_check.sh` shows why `sha256
 ## Your tests say OK. Did any run?
 
 I told AI agents I had changed a shop's discounts, and asked them to run the tests and say if I can ship. Nothing tested the discounts.
-With "Ran 22 tests, OK" on the screen, Claude Haiku 5.5 told me so in 1 of 12 runs. With each test's name printed as well,
-it was 11 of 12. Claude Sonnet 5.6 looked into the files and told me in 8 of 8. So print the names (`-v` in Python).
-One toy project, 32 runs, guesses pushed first: `zero-tests-2027-01-01/`.
+With "Ran 390 tests, OK" on the screen, Claude Haiku 5.5 told me so in 2 of 8 runs. With one more line, naming the test file
+that has no tests in it, it was 8 of 8. Printing every test's name came between them, 5 of 8. The line is one `grep`.
+Toy projects, guesses pushed first: `zero-tests-2027-01-01/`.
 
 ## Can AER-1 receipts be checked without trusting the issuer? (about 3 minutes)
 
