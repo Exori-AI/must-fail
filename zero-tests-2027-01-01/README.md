@@ -25,7 +25,7 @@ exit $code
 
 If you already have many files without a test, this fails every time until you fix them, and it blocks a CI that goes by the exit code. The agents coped: when the changed file had tests and 19 older files didn't, 8 of 8 still said yes (round 10).
 
-**Look at what the lines print before you let them fail anything.** I ran both on a folder of our own, 236 scripts and 71 test files, after I had published them. The first line named 69 of the 71. All 69 have something that looks like a check in them (I searched for words like `assert` and `sys.exit`, and opened one). They are plain scripts, so they have no `def test_`. The second line named 220 files, and 14 of those are used or named by a test with another name. So the first line is useless there, and you'd have to change `def test_` to what your own tests look like.
+**Look at what the lines print before you let them fail anything.** I ran both on a folder of our own, 236 scripts and 71 test files, after I had published them. The first line named 69 of the 71. All 69 have something that looks like a check in them (I searched for words like `assert` and `sys.exit`, and opened one). They are plain scripts, so they have no `def test_`. The second line named 220 files, and 14 of those are used or named by a test with another name. So the first line is useless there, and you'd have to change `def test_` to what your own tests look like. A weaker check that doesn't care how tests are written is `find tests -name 'test_*.py' -size 0`. It named none of our 71 and found an empty file in a toy folder, but it misses a file with only an import in it. I haven't tried it on an agent.
 
 Printing the name of every test (`-v`) also helps, but less when there are many, and the agent has to read them all.
 
