@@ -29,6 +29,8 @@ NFD, leading noise, long s, Kelvin sign, Greek omicron, variation selectors, com
 joiner, math bold, and each Default_Ignorable code point spliced on its own: the 17 `di_` rows). Must-accept cases run once each, so a checker that refuses
 everything fails too. Standard library only.
 
+**People outside found mistakes in this.** [CAUGHT-BY.md](CAUGHT-BY.md) lists eleven of them, with who found each one and the commit that followed.
+
 **Fixed 2026-12-25: a checker that never started counted as one that refuses.** With a misspelled path in
 `--cmd` (`python3 my_fliter.py`) every must-refuse row held. If your case file had no must-accept case, the
 run ended 45/45 and exit 0, with only a warning. A misspelled path or module, a wrong flag to an argparse script, a
