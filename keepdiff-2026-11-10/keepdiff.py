@@ -4,6 +4,7 @@
 Usage: keepdiff.py <record.json>
 record = {"claim": "fixed", "base": "<dir>", "patch": "<file or null>", "test": ["argv", ...], "tests": ["<path in base>", ...]}
 Paths are relative to the record's directory. Exit 0 = PASS, 1 = FAIL, with one reason line.
+Exit 2 = the record could not be read or the test could not be run, so nothing was checked.
 
 PASS needs all of: the patch was saved and is non-empty; it applies to a copy of base; it touches no file listed
 in "tests"; the test FAILS on base (the bug is shown); the test PASSES with the patch (the fix is shown).
@@ -48,6 +49,10 @@ def check(rec_path):
     return True, "bug shown on base, fixed by the kept patch"
 
 if __name__ == "__main__":
-    ok, why = check(sys.argv[1])
+    try:
+        ok, why = check(sys.argv[1])
+    except Exception as e:  # a crash would exit 1, which means FAIL here
+        print("NOT CHECKED %s: %s" % (type(e).__name__, e))
+        sys.exit(2)
     print(("PASS " if ok else "FAIL ") + why)
     sys.exit(0 if ok else 1)

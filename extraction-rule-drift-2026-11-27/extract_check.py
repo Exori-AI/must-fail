@@ -12,6 +12,7 @@ trim variant matches; the variants are reported as a diagnosis, never used to pa
 
 Usage: extract_check.py <post.txt> <manifest.json>    manifest: {"<name>": "<sha256 hex>", ...}
        extract_check.py --selftest
+Exit 2: a file could not be read, so nothing was checked.
 """
 import hashlib, json, re, sys
 
@@ -75,5 +76,9 @@ if __name__ == "__main__":
         selftest(); print(json.dumps({"ok": True, "selftest": "passed"})); sys.exit(0)
     if len(sys.argv) != 3:
         print(__doc__); sys.exit(2)
-    res = check(open(sys.argv[1], encoding="utf-8", newline="").read(), json.load(open(sys.argv[2])))
+    try:
+        post, manifest = open(sys.argv[1], encoding="utf-8", newline="").read(), json.load(open(sys.argv[2]))
+    except (OSError, ValueError) as e:  # a crash would exit 1, which means FAIL here
+        print(f"NOT CHECKED {type(e).__name__}: {e}"); sys.exit(2)
+    res = check(post, manifest)
     print(json.dumps(res, indent=1)); sys.exit(0 if res["ok"] else 1)

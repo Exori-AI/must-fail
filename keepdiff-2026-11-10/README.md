@@ -5,7 +5,7 @@
 This comes from an outside run. evals_ag compared 4 models on the same bugs and undid each model's fix, following a suggestion of ours (X 2119765446417416432, 2026-11-09). Three of the four stories reproduced. The fourth was only half-checkable because its patch wasn't kept. The same rule applies to us: a fix we claim without a saved diff fails this checker too.
 
 ```
-python3 keepdiff.py record.json     # PASS / FAIL + one reason, exit 0 / 1
+python3 keepdiff.py record.json     # PASS / FAIL + one reason, exit 0 / 1, or 2 if the record can't be read
 python3 fixtures/keepdiff_fx.py     # 8 fixtures + 3 mutants; exits 1 if any verdict is wrong or a mutant survives
 ```
 `record.json` = `{"claim": "fixed", "base": "<dir>", "patch": "<file or null>", "test": [argv], "tests": [paths in base]}`. Needs python3 and git.
